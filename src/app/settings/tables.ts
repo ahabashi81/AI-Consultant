@@ -1,0 +1,111 @@
+export type FieldType = "text" | "int" | "float" | "bool";
+export interface Field { name: string; label: string; type: FieldType; wide?: boolean; step?: string }
+export interface TableCfg { model: string; idField: string; title: string; help: string; fields: Field[]; canAdd: boolean; blank?: Record<string, unknown> }
+
+export const tables = {
+  segment: {
+    model: "segment", idField: "id", title: "Target segments (TAM)", canAdd: true,
+    help: "TAM = Σ selected accounts × annual consulting spend per account.",
+    fields: [
+      { name: "name", label: "Segment", type: "text", wide: true },
+      { name: "fullUniverse", label: "Full universe", type: "int" },
+      { name: "selectedAccounts", label: "Selected for TAM", type: "int" },
+      { name: "spendPerAccount", label: "Spend / account (SAR)", type: "float" },
+      { name: "rationale", label: "Rationale", type: "text", wide: true },
+    ],
+    blank: { name: "New segment", fullUniverse: 0, selectedAccounts: 0, spendPerAccount: 0, rationale: "" },
+  },
+  role: {
+    model: "role", idField: "id", title: "Initial team", canAdd: true,
+    help: "Monthly cost is the allocated monthly cost to the unit. Billable share = portion of the FTE that delivers client work (0–1).",
+    fields: [
+      { name: "name", label: "Role", type: "text", wide: true },
+      { name: "staffing", label: "Staffing", type: "text" },
+      { name: "fte", label: "FTE", type: "float", step: "0.05" },
+      { name: "monthlyCost", label: "Monthly cost (SAR)", type: "float" },
+      { name: "deliveryShare", label: "Billable share", type: "float", step: "0.05" },
+      { name: "permanent", label: "Permanent", type: "bool" },
+    ],
+    blank: { name: "New role", staffing: "", fte: 1, monthlyCost: 0, deliveryShare: 0, permanent: false },
+  },
+  service: {
+    model: "service", idField: "id", title: "Services & pricing", canAdd: true,
+    help: "Fees per engagement in SAR. Mix % is the expected share of revenue (normalised automatically).",
+    fields: [
+      { name: "name", label: "Service", type: "text", wide: true },
+      { name: "scope", label: "Scope", type: "text", wide: true },
+      { name: "priorityClients", label: "Priority clients", type: "text" },
+      { name: "feeLow", label: "Fee low (SAR)", type: "float" },
+      { name: "feeHigh", label: "Fee high (SAR)", type: "float" },
+      { name: "durationWeeks", label: "Weeks", type: "float" },
+      { name: "mixPct", label: "Mix %", type: "float" },
+    ],
+    blank: { name: "New service", scope: "", priorityClients: "", feeLow: 0, feeHigh: 0, durationWeeks: 6, mixPct: 0 },
+  },
+  yearPlan: {
+    model: "yearPlan", idField: "year", title: "Revenue targets by year", canAdd: false,
+    help: "Base-case revenue targets from the study. Scenarios scale these by their revenue factor.",
+    fields: [
+      { name: "revenueTarget", label: "Revenue target (SAR)", type: "float" },
+      { name: "engagementsLow", label: "Engagements (low)", type: "int" },
+      { name: "engagementsHigh", label: "Engagements (high)", type: "int" },
+      { name: "focus", label: "Strategic focus", type: "text", wide: true },
+    ],
+  },
+  scenario: {
+    model: "scenario", idField: "id", title: "Scenarios", canAdd: false,
+    help: "Revenue factor multiplies the yearly targets; fee factor multiplies service fees. Utilization and win rate in %.",
+    fields: [
+      { name: "name", label: "Name", type: "text" },
+      { name: "revenueFactor", label: "Revenue factor", type: "float", step: "0.05" },
+      { name: "utilization", label: "Utilization %", type: "float" },
+      { name: "winRate", label: "Win rate %", type: "float" },
+      { name: "feeFactor", label: "Fee factor", type: "float", step: "0.05" },
+      { name: "description", label: "Description", type: "text", wide: true },
+    ],
+  },
+  risk: {
+    model: "risk", idField: "id", title: "Risk register", canAdd: true,
+    help: "Likelihood and impact on a 1–5 scale.",
+    fields: [
+      { name: "title", label: "Risk", type: "text", wide: true },
+      { name: "category", label: "Category", type: "text" },
+      { name: "likelihood", label: "Likelihood", type: "int" },
+      { name: "impact", label: "Impact", type: "int" },
+      { name: "mitigation", label: "Mitigation", type: "text", wide: true },
+      { name: "owner", label: "Owner", type: "text" },
+    ],
+    blank: { title: "New risk", category: "", likelihood: 3, impact: 3, mitigation: "", owner: "" },
+  },
+  kpi: {
+    model: "kpi", idField: "id", title: "KPIs & gate targets", canAdd: true,
+    help: "Gate 1 Jun 2027 · Gate 2 Dec 2027 · Gate 3 Jun 2028 · Gate 4 Dec 2028.",
+    fields: [
+      { name: "name", label: "KPI", type: "text", wide: true },
+      { name: "unit", label: "Unit", type: "text" },
+      { name: "gate1", label: "Gate 1", type: "float" },
+      { name: "gate2", label: "Gate 2", type: "float" },
+      { name: "gate3", label: "Gate 3", type: "float" },
+      { name: "gate4", label: "Gate 4", type: "float" },
+      { name: "note", label: "Note", type: "text" },
+    ],
+    blank: { name: "New KPI", unit: "", gate1: 0, gate2: 0, gate3: 0, gate4: 0, note: "" },
+  },
+  competitor: {
+    model: "competitor", idField: "id", title: "Competitors", canAdd: true,
+    help: "Scores 1–5. Tick 'Nabeh' for Nabeh's own row (highlighted on charts).",
+    fields: [
+      { name: "name", label: "Name", type: "text", wide: true },
+      { name: "type", label: "Type", type: "text" },
+      { name: "strengths", label: "Strengths", type: "text", wide: true },
+      { name: "weaknesses", label: "Weaknesses", type: "text", wide: true },
+      { name: "priceLevel", label: "Price", type: "int" },
+      { name: "aiDelivery", label: "AI delivery", type: "int" },
+      { name: "localPresence", label: "Local", type: "int" },
+      { name: "isNabeh", label: "Nabeh", type: "bool" },
+    ],
+    blank: { name: "New competitor", type: "", strengths: "", weaknesses: "", priceLevel: 3, aiDelivery: 3, localPresence: 3, isNabeh: false },
+  },
+} satisfies Record<string, TableCfg>;
+
+export type TableKey = keyof typeof tables;
