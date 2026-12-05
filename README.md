@@ -37,7 +37,9 @@ You need **Node.js 22.13 or newer** (Node 24 LTS recommended) and **Git**.
    npm start
    ```
 
-3. Open <http://localhost:3000> in your browser.
+3. Open <http://localhost:3027> in your browser.
+
+   The site uses port **3027** (set in `package.json`). To use another port for one run: `npx next start -p 4000`.
 
 The database file `data/nabeh.db` is created automatically on first start and filled with the study values. For day-to-day editing of the code you can use `npm run dev` instead of `npm run build` + `npm start`.
 
