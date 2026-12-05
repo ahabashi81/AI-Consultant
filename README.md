@@ -68,6 +68,17 @@ Then open <http://localhost:3027>. Useful commands:
 
 Your edits are kept in the Docker volume `nabeh-data`, so they survive restarts and rebuilds. Set the Settings password with a `.env` file next to `docker-compose.yml` (`SETTINGS_PASSWORD="..."`); the default is `nabeh2027`. To use a different port, change the left side of `"3027:3027"` in `docker-compose.yml`.
 
+### Docker development mode (no rebuilds)
+
+`docker-compose.yml` builds a fixed image, so code changes need `docker compose up -d --build`. While pages are still being added, use development mode instead: the container reads the code straight from this folder and reloads automatically.
+
+```powershell
+docker compose down                                  # stop the production container (same port)
+docker compose -f docker-compose.dev.yml up -d       # start dev mode once
+```
+
+Open <http://localhost:3027>. After any code change (for example a `git pull`), just refresh the browser. The first start takes a minute or two while packages install. Dev mode uses the same `nabeh-data` volume, so your Settings edits carry over. Stop it with `docker compose -f docker-compose.dev.yml down`.
+
 ### Settings password
 
 The Settings page asks for the password in `.env`:

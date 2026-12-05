@@ -1,0 +1,30 @@
+# Development mode: the container reads the code straight from this folder and
+# reloads on every change, so new or edited pages appear without rebuilding.
+#   Start:  docker compose -f docker-compose.dev.yml up -d
+#   Stop:   docker compose -f docker-compose.dev.yml down
+# Uses the same database volume (nabeh-data) as docker-compose.yml.
+# Stop the production container first (docker compose down): both use port 3027.
+services:
+  web-dev:
+    image: node:24-alpine
+    container_name: nabeh-ai-consulting-dev
+    working_dir: /app
+    command: sh -c "npm install --no-audit --no-fund && npx next dev --webpack -p 3027 -H 0.0.0.0"
+    ports:
+      - "3027:3027"
+    environment:
+      SETTINGS_PASSWORD: ${SETTINGS_PASSWORD:-nabeh2027}
+      DATABASE_FILE: /app/data/nabeh.db
+      WATCHPACK_POLLING: "true"       # detect file changes on Windows/macOS bind mounts
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app                         # live code from this folder
+      - node_modules:/app/node_modules # Linux packages kept inside Docker
+      - next-cache:/app/.next
+      - nabeh-data:/app/data           # same data as the production setup
+    restart: unless-stopped
+
+volumes:
+  nabeh-data:
+  node_modules:
+  next-cache:
