@@ -107,3 +107,10 @@ export const competitors = [
   { name: "Thiqah", type: "Government-owned business services", strengths: "Government entity access, digital transformation delivery", weaknesses: "Broad portfolio; AI advisory depth still building", priceLevel: 3, aiDelivery: 2, localPresence: 5, isNabeh: false },
   { name: "Local AI firms & boutiques", type: "Specialist AI / data firms", strengths: "Agile, low cost, technical depth", weaknesses: "Limited strategy and governance credentials", priceLevel: 2, aiDelivery: 3, localPresence: 3, isNabeh: false },
 ];
+
+// Nabeh's consulting service lines shown on the first page (provided by Nabeh).
+export const offerings = [
+  { name: "NAII Assessment & Enablement", summary: "Get government entities ready for SDAIA's National AI Index and close the gaps.", scope: "Assess current readiness against the relevant National AI Index requirements, identify gaps, and support a prioritized improvement roadmap and evidence preparation.", targetClients: "Government entities" },
+  { name: "AI Readiness, Strategy & Roadmap", summary: "Know where you stand on AI and where to go next.", scope: "Assess organizational AI maturity across strategy, data, technology, people, governance, and operating model; define AI vision, priorities, initiatives, roadmap, and investment considerations.", targetClients: "Government, semi-government, and private sector" },
+  { name: "AI Use-Case Discovery & Business Value", summary: "Find the AI use cases worth investing in, with the numbers to back them.", scope: "Identify and prioritize AI use cases; assess business value, feasibility, risks, and develop indicative business cases to support investment decisions.", targetClients: "All target segments" },
+];

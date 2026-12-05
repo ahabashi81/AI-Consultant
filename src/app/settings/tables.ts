@@ -3,6 +3,17 @@ export interface Field { name: string; label: string; type: FieldType; wide?: bo
 export interface TableCfg { model: string; idField: string; title: string; help: string; fields: Field[]; canAdd: boolean; blank?: Record<string, unknown> }
 
 export const tables = {
+  offering: {
+    model: "offering", idField: "id", title: "Consulting services (first page)", canAdd: true,
+    help: "Summary is shown on the card; the detailed scope appears when hovering over a service.",
+    fields: [
+      { name: "name", label: "Service", type: "text", wide: true },
+      { name: "summary", label: "Short description", type: "text", wide: true },
+      { name: "scope", label: "Detailed scope (hint)", type: "text", wide: true },
+      { name: "targetClients", label: "Target clients", type: "text", wide: true },
+    ],
+    blank: { name: "New service", summary: "", scope: "", targetClients: "" },
+  },
   segment: {
     model: "segment", idField: "id", title: "Target segments (TAM)", canAdd: true,
     help: "TAM = Σ selected accounts × annual consulting spend per account.",

@@ -3,7 +3,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const items = [
-  { href: "/", label: "Executive summary" },
+  { href: "/", label: "Nabeh AI Consulting" },
+  { href: "/summary", label: "Executive summary" },
   { href: "/market", label: "Market opportunity" },
   { href: "/services", label: "Services & pricing" },
   { href: "/go-to-market", label: "Go-to-market & competition" },

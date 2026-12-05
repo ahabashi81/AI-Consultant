@@ -8,6 +8,7 @@ Every number in the study is stored in a local SQLite database and can be edited
 
 | # | Page | What management sees |
 |---|------|----------------------|
+| 0 | Nabeh AI Consulting (home) | The three consulting services (hover for scope), target companies by classification, existing customers |
 | 1 | Executive summary | Verdict, headline KPIs, revenue vs cost chart, market layers, why now / what must be true / main risks |
 | 2 | Market opportunity | Bottom-up TAM by segment, SAM, SOM, account counts, market drivers with sources |
 | 3 | Services & pricing | Six service lines, indicative fee ranges, mix, engagements per year |

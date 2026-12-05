@@ -27,3 +27,6 @@ export function pickScenario(inp: Inputs, key?: string | string[]): Scenario {
 export const loadRisks = async () => all<RiskRow>("risk");
 export const loadKpis = async () => all<KpiRow>("kpi");
 export const loadCompetitors = async () => all<CompetitorRow>("competitor");
+
+export interface OfferingRow { id: number; name: string; summary: string; scope: string; targetClients: string }
+export const loadOfferings = async () => all<OfferingRow>("offering");

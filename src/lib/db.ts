@@ -2,7 +2,7 @@ import "server-only";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
-import { seedAll } from "../../db/seed-lib.mjs";
+import { seedAll, seedMissing } from "../../db/seed-lib.mjs";
 
 // One SQLite file, created and seeded with the study defaults on first use.
 const file = resolve(process.env.DATABASE_FILE || resolve(process.cwd(), "data", "nabeh.db"));
@@ -16,12 +16,13 @@ function open(): DatabaseSync {
   db.exec(readFileSync(resolve(process.cwd(), "db", "schema.sql"), "utf8"));
   const count = db.prepare("SELECT COUNT(*) AS n FROM setting").get() as { n: number };
   if (isNew || count.n === 0) seedAll(db);
+  else seedMissing(db);
   return db;
 }
 
 export const db = (): DatabaseSync => (g.nabehDb ??= open());
 
-export const TABLES = ["setting", "segment", "role", "service", "yearPlan", "scenario", "risk", "kpi", "competitor"] as const;
+export const TABLES = ["setting", "segment", "role", "service", "yearPlan", "scenario", "risk", "kpi", "competitor", "offering"] as const;
 export type Table = (typeof TABLES)[number];
 const BOOL_COLS = new Set(["permanent", "isNabeh"]);
 
