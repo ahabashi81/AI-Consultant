@@ -143,17 +143,17 @@ export const tables = {
   },
   entity: {
     model: "entity", idField: "id", title: "Saudi entities directory", canAdd: true,
-    help: "The named target entities shown on the 'الجهات في السعودية' page.",
+    help: "The named target entities shown on the 'Entities in Saudi Arabia' page.",
     fields: [
-      { name: "sector", label: "القطاع", type: "text" },
-      { name: "name", label: "اسم الجهة", type: "text", wide: true },
-      { name: "classification", label: "التصنيف", type: "text" },
-      { name: "domain", label: "المجال", type: "text" },
-      { name: "useCases", label: "حالات الاستخدام", type: "text", wide: true },
-      { name: "priority", label: "الأولوية", type: "text" },
-      { name: "website", label: "الموقع", type: "text" },
+      { name: "sector", label: "Sector", type: "text" },
+      { name: "name", label: "Entity", type: "text", wide: true },
+      { name: "classification", label: "Classification", type: "text" },
+      { name: "domain", label: "Domain", type: "text" },
+      { name: "useCases", label: "Use cases", type: "text", wide: true },
+      { name: "priority", label: "Priority", type: "text" },
+      { name: "website", label: "Website", type: "text" },
     ],
-    blank: { sector: "", name: "جهة جديدة", classification: "", domain: "", useCases: "", priority: "", website: "" },
+    blank: { sector: "", name: "New entity", classification: "", domain: "", useCases: "", priority: "", website: "" },
   },
 } satisfies Record<string, TableCfg>;
 

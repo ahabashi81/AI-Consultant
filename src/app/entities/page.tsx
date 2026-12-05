@@ -1,44 +1,59 @@
-import { loadEntities } from "@/lib/data";
+import { loadEntities, loadEntityStats } from "@/lib/data";
 import { num } from "@/lib/format";
+import { sectorEn, priorityEn } from "@/lib/entity-labels";
 import EntityDirectory from "@/components/EntityDirectory";
 import { HBar } from "@/components/charts";
-import { Card } from "@/components/ui";
+import { Card, Stat, PageHeader, Note } from "@/components/ui";
 
 export const dynamic = "force-dynamic";
 
 export default async function Entities() {
-  const entities = await loadEntities();
+  const [entities, stats] = await Promise.all([loadEntities(), loadEntityStats()]);
   const sectors = [...new Set(entities.map((e) => e.sector))];
+  const priorities = [...new Set(entities.map((e) => e.priority))];
   const tier1 = entities.filter((e) => /Tier 1/i.test(e.priority)).length;
-  const veryHigh = entities.filter((e) => e.priority.includes("مرتفعة جداً")).length;
+  const veryHigh = entities.filter((e) => e.priority.includes("جداً")).length;
+  const bySector = sectors.map((s) => ({ label: sectorEn(s), value: entities.filter((e) => e.sector === s).length }));
+  const avg = (r: { minCount: number; maxCount: number }) => (r.minCount + r.maxCount) / 2;
+  const tMin = stats.reduce((a, r) => a + r.minCount, 0), tMax = stats.reduce((a, r) => a + r.maxCount, 0), tAvg = stats.reduce((a, r) => a + avg(r), 0);
 
   return (
-    <div dir="rtl" lang="ar" className="rtl">
-      <header className="page-header">
-        <div>
-          <p className="eyebrow">Saudi entities directory</p>
-          <h1>الجهات في السعودية</h1>
-          <p className="lead">دليل الجهات المستهدفة لخدمات استشارات الذكاء الاصطناعي في السوق السعودي (2026)، مع التصنيف المؤسسي والمجال وأبرز حالات الاستخدام المقترحة وأولوية الاستهداف.</p>
-        </div>
-      </header>
+    <>
+      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026), with their classification, domain, suggested AI use cases and targeting priority, plus the official references behind the market totals." />
 
       <div className="grid g4">
-        <div className="stat"><span className="stat-label">إجمالي الجهات</span><span className="stat-value">{num(entities.length)}</span><span className="stat-sub">في {sectors.length} قطاعات</span></div>
-        <div className="stat"><span className="stat-label">أولوية Tier 1</span><span className="stat-value">{num(tier1)}</span><span className="stat-sub">منها {num(veryHigh)} بأولوية مرتفعة جداً</span></div>
-        <div className="stat"><span className="stat-label">أولوية Tier 2</span><span className="stat-value">{num(entities.length - tier1)}</span><span className="stat-sub">متوسطة إلى مرتفعة</span></div>
-        <div className="stat"><span className="stat-label">أكبر قطاع</span><span className="stat-value" style={{ fontSize: 20 }}>{sectors.map((s) => [s, entities.filter((e) => e.sector === s).length] as const).sort((a, b) => b[1] - a[1])[0]?.[0]?.replace(/^\d+\.\s*/, "")}</span></div>
+        <Stat label="Named entities" value={num(entities.length)} sub={`Across ${sectors.length} sectors`} />
+        <Stat label="Tier 1 priority" value={num(tier1)} sub={`${num(veryHigh)} rated very high`} />
+        <Stat label="Tier 2 priority" value={num(entities.length - tier1)} sub="Medium to high" />
+        <Stat label="Largest sector" value={[...bySector].sort((a, b) => b.value - a.value)[0]?.label ?? "-"} />
       </div>
 
       <div className="grid g2">
-        <Card title="عدد الجهات حسب القطاع">
-          <div dir="ltr"><HBar data={sectors.map((s) => ({ label: s.replace(/^\d+\.\s*/, ""), value: entities.filter((e) => e.sector === s).length }))} format="num" /></div>
+        <Card title="Named entities by sector">
+          <HBar data={bySector} format="num" />
         </Card>
-        <Card title="حسب أولوية الاستهداف">
-          <div dir="ltr"><HBar data={[...new Set(entities.map((e) => e.priority))].map((p) => ({ label: p, value: entities.filter((e) => e.priority === p).length }))} format="num" color="#3A93D9" /></div>
+        <Card title="Named entities by priority">
+          <HBar data={priorities.map((p) => ({ label: priorityEn(p), value: entities.filter((e) => e.priority === p).length }))} format="num" color="#3A93D9" />
         </Card>
       </div>
 
-      <EntityDirectory entities={entities} sectors={sectors} />
-    </div>
+      <EntityDirectory entities={entities.map((e) => ({ ...e, sectorLabel: sectorEn(e.sector), priorityLabel: priorityEn(e.priority) }))} />
+
+      <div style={{ height: 18 }} />
+      <Card title="Entities by category and references" subtitle="Market totals shown on the home page, with the official reference for each category">
+        <div className="table-wrap">
+          <table>
+            <thead><tr><th>Sector</th><th>Category</th><th className="n">Min</th><th className="n">Max</th><th className="n">Average</th><th>Reference</th></tr></thead>
+            <tbody>
+              {stats.map((r) => (
+                <tr key={r.id}><td>{r.sector}</td><td><b>{r.subcategory}</b></td><td className="n">{num(r.minCount)}</td><td className="n">{num(r.maxCount)}</td><td className="n">{num(avg(r))}</td><td>{r.url ? <a href={r.url} target="_blank" rel="noreferrer">{r.source}</a> : r.source}</td></tr>
+              ))}
+              <tr className="total"><td colSpan={2}>Total</td><td className="n">{num(tMin)}</td><td className="n">{num(tMax)}</td><td className="n">{num(tAvg)}</td><td></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <Note>Source: Nabeh&apos;s Saudi AI market target summary and entities directory (2026), compiled from the official references listed. Edit in Settings.</Note>
+      </Card>
+    </>
   );
 }

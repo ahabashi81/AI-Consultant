@@ -203,6 +203,8 @@ textarea { min-height: 38px; resize: vertical; }
 .rtl th, .rtl td { text-align: right; }
 .rtl .eyebrow { letter-spacing: .04em; }
 .rtl ul.clean { padding-left: 0; padding-right: 18px; }
+td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
+.entity-table td[dir="auto"] { font-family: "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif; }
 .filters { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 14px; }
 .filters input { flex: 1 1 260px; }
 .filters select { flex: 0 1 220px; width: auto; }

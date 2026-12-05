@@ -8,7 +8,7 @@ Every number in the study is stored in a local SQLite database and can be edited
 
 | # | Page | What management sees |
 |---|------|----------------------|
-| 0 | Nabeh AI Consulting (home) | The three consulting services (hover for scope), target companies by classification, existing customers |
+| 0 | Nabeh AI Consulting (home) | The three consulting services (hover for scope), Saudi target entities, high-purchasing-power core, existing customers |
 | 1 | Executive summary | Verdict, headline KPIs, revenue vs cost chart, market layers, why now / what must be true / main risks |
 | 2 | Market opportunity | Bottom-up TAM by segment, SAM, SOM, account counts, market drivers with sources |
 | 3 | Services & pricing | Six service lines, indicative fee ranges, mix, engagements per year |
@@ -18,7 +18,7 @@ Every number in the study is stored in a local SQLite database and can be edited
 | 7 | Risks, KPIs & gates | Risk heat map and register, KPI targets for four six-month decision gates |
 | 8 | Recommendation | Decision requested, budget asks, first 90 days, conditions and stop triggers |
 | 9 | Assumptions & sources | Every model input labelled Study or Planning, caveats, source links |
-| 10 | الجهات في السعودية | Directory of 92 named Saudi target entities (Arabic) with search and sector/priority filters |
+| 10 | Entities in Saudi Arabia | Directory of 92 named Saudi target entities with search and sector/priority filters, plus the references behind the market totals |
 | ⚙ | Settings | Password-protected editor for every number (and text) in the model |
 
 Scenario tabs (Conservative / Base / Optimistic) at the top of most pages switch the whole page.
