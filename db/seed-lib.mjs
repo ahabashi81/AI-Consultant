@@ -1,11 +1,13 @@
 // Shared by `npm run db:reset`, first start-up, and the "Reset" button in Settings.
 import * as d from "./defaults.mjs";
+import * as e from "./entities.mjs";
 
 const TABLES = {
   setting: d.settings, segment: d.segments, role: d.roles, service: d.services, yearPlan: d.yearPlans,
   scenario: d.scenarios, risk: d.risks, kpi: d.kpis, competitor: d.competitors, offering: d.offerings,
+  entityStat: e.entityStats, samCore: e.samCore, entity: e.entities,
 };
-const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering"]);
+const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity"]);
 
 const val = (v) => (typeof v === "boolean" ? (v ? 1 : 0) : v);
 

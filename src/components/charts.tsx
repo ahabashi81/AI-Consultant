@@ -24,7 +24,7 @@ export function HBar({ data, format = "sar", height, color = C.purple }: { data:
   const f = (v: number) => (format === "sar" ? m(v) : Math.round(v).toLocaleString("en-US"));
   return (
     <Frame height={height ?? Math.max(160, data.length * 56 + 30)}>
-      <BarChart data={data} layout="vertical" margin={{ left: 8, right: 110, top: 4, bottom: 4 }}>
+      <BarChart data={data} layout="vertical" margin={{ left: 20, right: 110, top: 4, bottom: 4 }}>
         <CartesianGrid horizontal={false} stroke={GRID} />
         <XAxis type="number" tick={AXIS} tickFormatter={format === "sar" ? axisSar : undefined} axisLine={false} tickLine={false} />
         <YAxis type="category" dataKey="label" width={190} tick={AXIS} axisLine={false} tickLine={false} />

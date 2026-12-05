@@ -13,6 +13,7 @@ const items = [
   { href: "/risks", label: "Risks, KPIs & gates" },
   { href: "/recommendation", label: "Recommendation" },
   { href: "/sources", label: "Assumptions & sources" },
+  { href: "/entities", label: "الجهات في السعودية" },
 ];
 
 export default function Nav() {

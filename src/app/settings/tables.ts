@@ -117,6 +117,44 @@ export const tables = {
     ],
     blank: { name: "New competitor", type: "", strengths: "", weaknesses: "", priceLevel: 3, aiDelivery: 3, localPresence: 3, isNabeh: false },
   },
+  entityStat: {
+    model: "entityStat", idField: "id", title: "Saudi entities by category (home page)", canAdd: true,
+    help: "Number of entities per category (min and max). The average and totals are calculated automatically.",
+    fields: [
+      { name: "sector", label: "Sector", type: "text" },
+      { name: "subcategory", label: "Category", type: "text", wide: true },
+      { name: "minCount", label: "Min", type: "float" },
+      { name: "maxCount", label: "Max", type: "float" },
+      { name: "source", label: "Source", type: "text" },
+      { name: "url", label: "Source URL", type: "text" },
+    ],
+    blank: { sector: "", subcategory: "New category", minCount: 0, maxCount: 0, source: "", url: "" },
+  },
+  samCore: {
+    model: "samCore", idField: "id", title: "High-purchasing-power core (SAM) by sector", canAdd: true,
+    help: "Core target entities with high purchasing power, min and max per sector.",
+    fields: [
+      { name: "sector", label: "Sector", type: "text", wide: true },
+      { name: "minCount", label: "Min", type: "float" },
+      { name: "maxCount", label: "Max", type: "float" },
+      { name: "sources", label: "Sources", type: "text", wide: true },
+    ],
+    blank: { sector: "New sector", minCount: 0, maxCount: 0, sources: "" },
+  },
+  entity: {
+    model: "entity", idField: "id", title: "Saudi entities directory", canAdd: true,
+    help: "The named target entities shown on the 'الجهات في السعودية' page.",
+    fields: [
+      { name: "sector", label: "القطاع", type: "text" },
+      { name: "name", label: "اسم الجهة", type: "text", wide: true },
+      { name: "classification", label: "التصنيف", type: "text" },
+      { name: "domain", label: "المجال", type: "text" },
+      { name: "useCases", label: "حالات الاستخدام", type: "text", wide: true },
+      { name: "priority", label: "الأولوية", type: "text" },
+      { name: "website", label: "الموقع", type: "text" },
+    ],
+    blank: { sector: "", name: "جهة جديدة", classification: "", domain: "", useCases: "", priority: "", website: "" },
+  },
 } satisfies Record<string, TableCfg>;
 
 export type TableKey = keyof typeof tables;

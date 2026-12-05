@@ -18,6 +18,7 @@ Every number in the study is stored in a local SQLite database and can be edited
 | 7 | Risks, KPIs & gates | Risk heat map and register, KPI targets for four six-month decision gates |
 | 8 | Recommendation | Decision requested, budget asks, first 90 days, conditions and stop triggers |
 | 9 | Assumptions & sources | Every model input labelled Study or Planning, caveats, source links |
+| 10 | الجهات في السعودية | Directory of 92 named Saudi target entities (Arabic) with search and sector/priority filters |
 | ⚙ | Settings | Password-protected editor for every number (and text) in the model |
 
 Scenario tabs (Conservative / Base / Optimistic) at the top of most pages switch the whole page.
