@@ -1,0 +1,16 @@
+services:
+  web:
+    build: .
+    image: nabeh-ai-consulting:latest
+    container_name: nabeh-ai-consulting
+    ports:
+      - "3027:3027"
+    environment:
+      # Password for the Settings page. Override it in a .env file next to this file.
+      SETTINGS_PASSWORD: ${SETTINGS_PASSWORD:-nabeh2027}
+    volumes:
+      - nabeh-data:/app/data   # keeps your edited numbers between restarts
+    restart: unless-stopped
+
+volumes:
+  nabeh-data:

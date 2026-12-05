@@ -45,6 +45,28 @@ The database file `data/nabeh.db` is created automatically on first start and fi
 
 To stop the site, press `Ctrl + C` in the terminal. To start it again later: `cd AI-Consultant` then `npm start`.
 
+### Run with Docker (alternative)
+
+If you have Docker Desktop installed, you don't need Node.js:
+
+```powershell
+cd C:\dev\AI-Consultant
+docker compose up -d --build
+```
+
+Then open <http://localhost:3027>. Useful commands:
+
+| Task | Command |
+|------|---------|
+| Stop the site | `docker compose down` |
+| Start it again | `docker compose up -d` |
+| Rebuild after `git pull` | `docker compose up -d --build` |
+| View logs | `docker compose logs -f` |
+| Back up the database | `docker compose cp web:/app/data/nabeh.db ./nabeh-backup.db` |
+| Wipe all edits (fresh study defaults) | `docker compose down -v` then `docker compose up -d` |
+
+Your edits are kept in the Docker volume `nabeh-data`, so they survive restarts and rebuilds. Set the Settings password with a `.env` file next to `docker-compose.yml` (`SETTINGS_PASSWORD="..."`); the default is `nabeh2027`. To use a different port, change the left side of `"3027:3027"` in `docker-compose.yml`.
+
 ### Settings password
 
 The Settings page asks for the password in `.env`:
