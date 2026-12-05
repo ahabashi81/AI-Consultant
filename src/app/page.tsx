@@ -12,6 +12,11 @@ export default async function Overview() {
   const tot = (rows: { minCount: number; maxCount: number }[]) => ({ min: rows.reduce((a, r) => a + r.minCount, 0), max: rows.reduce((a, r) => a + r.maxCount, 0), avg: rows.reduce((a, r) => a + avg(r), 0) });
   const st = tot(stats);
   const sectors = [...new Set(stats.map((r) => r.sector))].map((s) => ({ label: s, value: stats.filter((r) => r.sector === s).reduce((a, r) => a + avg(r), 0) }));
+  const sectorRefs = sectors.map((s) => {
+    const seen = new Map<string, string>();
+    stats.filter((r) => r.sector === s.label && r.source).forEach((r) => { if (!seen.has(r.source)) seen.set(r.source, r.url ?? ""); });
+    return { sector: s.label, refs: [...seen].map(([source, url]) => ({ source, url })) };
+  });
   const range = (a: number, b: number) => (a === b ? num(a) : `${num(a)}–${num(b)}`);
   const customers = inp.settings.existingCustomers ?? 0;
 
@@ -45,6 +50,20 @@ export default async function Overview() {
       </div>
       <Card title="Entities by sector" subtitle="Average of min and max per sector">
         <HBar data={sectors} format="num" />
+        <div style={{ marginTop: 14, borderTop: "1px solid #E4E2F0", paddingTop: 12, fontSize: 13 }}>
+          <strong style={{ display: "block", marginBottom: 6 }}>References</strong>
+          {sectorRefs.map((g) => (
+            <div key={g.sector} style={{ marginBottom: 4, lineHeight: 1.6 }}>
+              <span style={{ color: "#6B6785" }}>{g.sector}: </span>
+              {g.refs.map((r, i) => (
+                <span key={r.source}>
+                  {i > 0 && " · "}
+                  {r.url ? <>{r.source} (<a href={r.url} target="_blank" rel="noreferrer">{r.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</a>)</> : r.source}
+                </span>
+              ))}
+            </div>
+          ))}
+        </div>
       </Card>
     </>
   );
