@@ -127,8 +127,9 @@ export const tables = {
       { name: "maxCount", label: "Max", type: "float" },
       { name: "source", label: "Source", type: "text" },
       { name: "url", label: "Source URL", type: "text" },
+      { name: "included", label: "Show on site", type: "bool" },
     ],
-    blank: { sector: "", subcategory: "New category", minCount: 0, maxCount: 0, source: "", url: "" },
+    blank: { sector: "", subcategory: "New category", minCount: 0, maxCount: 0, source: "", url: "", included: true },
   },
   samCore: {
     model: "samCore", idField: "id", title: "High-purchasing-power core (SAM) by sector", canAdd: true,
@@ -152,8 +153,9 @@ export const tables = {
       { name: "useCases", label: "Use cases", type: "text", wide: true },
       { name: "priority", label: "Priority", type: "text" },
       { name: "website", label: "Website", type: "text" },
+      { name: "included", label: "Show on site", type: "bool" },
     ],
-    blank: { sector: "", name: "New entity", classification: "", domain: "", useCases: "", priority: "", website: "" },
+    blank: { sector: "", name: "New entity", classification: "", domain: "", useCases: "", priority: "", website: "", included: true },
   },
 } satisfies Record<string, TableCfg>;
 

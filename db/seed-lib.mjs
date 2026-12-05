@@ -41,3 +41,15 @@ export function seedAll(db) {
     throw e;
   }
 }
+
+/** Upgrades databases created by earlier versions. Safe to run on every start. */
+export function migrate(db) {
+  const hasCol = (table, col) => db.prepare(`PRAGMA table_info("${table}")`).all().some((c) => c.name === col);
+  for (const [table, key, rows] of [["entityStat", "subcategory", e.entityStats], ["entity", "name", e.entities]]) {
+    if (hasCol(table, "included")) continue;
+    db.exec(`ALTER TABLE "${table}" ADD COLUMN included INTEGER NOT NULL DEFAULT 1`);
+    const upd = db.prepare(`UPDATE "${table}" SET included = 0 WHERE "${key}" = ?`);
+    for (const r of rows) if (r.included === false) upd.run(r[key]);
+    if (table === "entityStat") db.exec(`UPDATE "entityStat" SET sector = 'Telecom' WHERE sector = 'Telecom & technology'`);
+  }
+}

@@ -31,9 +31,9 @@ export const loadCompetitors = async () => all<CompetitorRow>("competitor");
 export interface OfferingRow { id: number; name: string; summary: string; scope: string; targetClients: string }
 export const loadOfferings = async () => all<OfferingRow>("offering");
 
-export interface EntityStatRow { id: number; sector: string; subcategory: string; minCount: number; maxCount: number; source: string; url: string }
+export interface EntityStatRow { id: number; sector: string; subcategory: string; minCount: number; maxCount: number; source: string; url: string; included: boolean }
 export interface SamCoreRow { id: number; sector: string; minCount: number; maxCount: number; sources: string }
-export interface EntityRow { id: number; sector: string; name: string; classification: string; domain: string; useCases: string; priority: string; website: string }
-export const loadEntityStats = async () => all<EntityStatRow>("entityStat");
+export interface EntityRow { id: number; sector: string; name: string; classification: string; domain: string; useCases: string; priority: string; website: string; included: boolean }
+export const loadEntityStats = async () => all<EntityStatRow>("entityStat").filter((r) => r.included);
 export const loadSamCore = async () => all<SamCoreRow>("samCore");
-export const loadEntities = async () => all<EntityRow>("entity");
+export const loadEntities = async () => all<EntityRow>("entity").filter((r) => r.included);

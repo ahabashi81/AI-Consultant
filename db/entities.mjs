@@ -1,6 +1,8 @@
 // Saudi target entities (provided by Nabeh, Dec 2026).
 // Source files: Saudi_AI_Market_Target_Summary_2026.xlsx and Saudi_AI_Target_Entities_Directory_2026.xlsx
 
+// included = false: excluded from the site (technology companies, cloud providers and systems integrators), per Nabeh, Dec 2026.
+
 export const entityStats = [
  {
   "sector": "Government",
@@ -8,7 +10,8 @@ export const entityStats = [
   "minCount": 25,
   "maxCount": 25,
   "source": "Council of Ministers / National Unified Portal",
-  "url": "https://www.my.gov.sa"
+  "url": "https://www.my.gov.sa",
+  "included": true
  },
  {
   "sector": "Government",
@@ -16,7 +19,8 @@ export const entityStats = [
   "minCount": 120,
   "maxCount": 140,
   "source": "Digital Government Authority (DGA)",
-  "url": "https://dga.gov.sa"
+  "url": "https://dga.gov.sa",
+  "included": true
  },
  {
   "sector": "Semi-government & Vision 2030 projects",
@@ -24,7 +28,8 @@ export const entityStats = [
   "minCount": 95,
   "maxCount": 103,
   "source": "Public Investment Fund (PIF)",
-  "url": "https://www.pif.gov.sa"
+  "url": "https://www.pif.gov.sa",
+  "included": true
  },
  {
   "sector": "Semi-government & Vision 2030 projects",
@@ -32,7 +37,8 @@ export const entityStats = [
   "minCount": 5,
   "maxCount": 5,
   "source": "Saudi Vision 2030",
-  "url": "https://www.vision2030.gov.sa"
+  "url": "https://www.vision2030.gov.sa",
+  "included": true
  },
  {
   "sector": "Banking & financial",
@@ -40,7 +46,8 @@ export const entityStats = [
   "minCount": 15,
   "maxCount": 15,
   "source": "Saudi Central Bank (SAMA)",
-  "url": "https://www.sama.gov.sa"
+  "url": "https://www.sama.gov.sa",
+  "included": true
  },
  {
   "sector": "Banking & financial",
@@ -48,7 +55,8 @@ export const entityStats = [
   "minCount": 24,
   "maxCount": 24,
   "source": "Saudi Central Bank (SAMA)",
-  "url": "https://www.sama.gov.sa"
+  "url": "https://www.sama.gov.sa",
+  "included": true
  },
  {
   "sector": "Banking & financial",
@@ -56,7 +64,8 @@ export const entityStats = [
   "minCount": 26,
   "maxCount": 26,
   "source": "Insurance Authority (IA)",
-  "url": "https://www.ia.gov.sa"
+  "url": "https://www.ia.gov.sa",
+  "included": true
  },
  {
   "sector": "Banking & financial",
@@ -64,23 +73,26 @@ export const entityStats = [
   "minCount": 220,
   "maxCount": 220,
   "source": "Fintech Saudi",
-  "url": "https://fintechsaudi.com"
+  "url": "https://fintechsaudi.com",
+  "included": true
  },
  {
-  "sector": "Telecom & technology",
+  "sector": "Telecom",
   "subcategory": "Telecom infrastructure operators and MVNOs",
   "minCount": 10,
   "maxCount": 12,
   "source": "Communications, Space & Technology Commission (CST)",
-  "url": "https://www.cst.gov.sa"
+  "url": "https://www.cst.gov.sa",
+  "included": true
  },
  {
-  "sector": "Telecom & technology",
+  "sector": "Telecom",
   "subcategory": "All licensed and registered entities (telecom, technology, cloud, space)",
   "minCount": 1178,
   "maxCount": 1178,
   "source": "Communications, Space & Technology Commission (CST)",
-  "url": "https://www.cst.gov.sa"
+  "url": "https://www.cst.gov.sa",
+  "included": false
  },
  {
   "sector": "Large private sector",
@@ -88,7 +100,8 @@ export const entityStats = [
   "minCount": 245,
   "maxCount": 273,
   "source": "Saudi Exchange",
-  "url": "https://www.saudiexchange.sa"
+  "url": "https://www.saudiexchange.sa",
+  "included": true
  },
  {
   "sector": "Large private sector",
@@ -96,7 +109,8 @@ export const entityStats = [
   "minCount": 100,
   "maxCount": 100,
   "source": "Saudi Exchange",
-  "url": "https://www.saudiexchange.sa"
+  "url": "https://www.saudiexchange.sa",
+  "included": true
  },
  {
   "sector": "Large private sector",
@@ -104,7 +118,8 @@ export const entityStats = [
   "minCount": 100,
   "maxCount": 150,
   "source": "Ministry of Commerce (MC)",
-  "url": "https://mc.gov.sa"
+  "url": "https://mc.gov.sa",
+  "included": true
  }
 ];
 
@@ -149,7 +164,8 @@ export const entities = [
   "domain": "الحكومة والخدمات الأمنية",
   "useCases": "أتمتة الخدمات، الهوية الرقمية، التحليل التنبؤي",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.moi.gov.sa"
+  "website": "https://www.moi.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -158,7 +174,8 @@ export const entities = [
   "domain": "الرعاية الصحية",
   "useCases": "التشخيص الذكي، إدارة الموارد، وكلاء خدمة المرضى",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.moh.gov.sa"
+  "website": "https://www.moh.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -167,7 +184,8 @@ export const entities = [
   "domain": "العدل والقضاء",
   "useCases": "تلخيص القضايا، البحث القانوني الذكي (RAG)، الأتمتة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.moj.gov.sa"
+  "website": "https://www.moj.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -176,7 +194,8 @@ export const entities = [
   "domain": "العمل والتنمية",
   "useCases": "تحليل سوق العمل، أتمتة الدعم، الامتثال",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.hrsd.gov.sa"
+  "website": "https://www.hrsd.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -185,7 +204,8 @@ export const entities = [
   "domain": "الطاقة",
   "useCases": "نمذجة الطاقة، استشراف الطلب، حوكمة البيانات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.moenergy.gov.sa"
+  "website": "https://www.moenergy.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -194,7 +214,8 @@ export const entities = [
   "domain": "التجارة والأعمال",
   "useCases": "الرقابة الذكية، كشف التستر التجاري، خدمة المستثمرين",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://mc.gov.sa"
+  "website": "https://mc.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -203,7 +224,8 @@ export const entities = [
   "domain": "البلديات والإسكان",
   "useCases": "المدن الذكية، الرقابة البصرية للمخالفات، التخطيط العمراني",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://momah.gov.sa"
+  "website": "https://momah.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -212,7 +234,8 @@ export const entities = [
   "domain": "النقل واللوجستيات",
   "useCases": "إدارة الحركة المرورية، سلاسل الإمداد الذكية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://mot.gov.sa"
+  "website": "https://mot.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -221,7 +244,8 @@ export const entities = [
   "domain": "المالية",
   "useCases": "التنبؤ المالي، كفاءة الإنفاق، تحليل البيانات المالية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.mof.gov.sa"
+  "website": "https://www.mof.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -230,7 +254,8 @@ export const entities = [
   "domain": "الاستثمار",
   "useCases": "ذكاء الأعمال للمستثمرين، أتمتة التراخيص",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://misa.gov.sa"
+  "website": "https://misa.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -239,7 +264,8 @@ export const entities = [
   "domain": "المالية والجمارك",
   "useCases": "كشف التهرب الضريبي، الفوترة الذكية، التخليص الآلي",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://zatca.gov.sa"
+  "website": "https://zatca.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -248,7 +274,8 @@ export const entities = [
   "domain": "الأسواق المالية",
   "useCases": "مراقبة التداولات، كشف الاحتيال المالي، تحليل الإفصاحات",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://cma.org.sa"
+  "website": "https://cma.org.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -257,7 +284,8 @@ export const entities = [
   "domain": "الصحة والرقابة",
   "useCases": "تقييم المخاطر، أتمتة الفسح والتسجيل، الرقابة الذكية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.sfda.gov.sa"
+  "website": "https://www.sfda.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -266,7 +294,8 @@ export const entities = [
   "domain": "المواصفات والجودة",
   "useCases": "فحص المطابقة الذكي، معالجة اللوائح الفنية",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.saso.gov.sa"
+  "website": "https://www.saso.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -275,7 +304,8 @@ export const entities = [
   "domain": "المشتريات والمشاريع",
   "useCases": "تحليل العقود والمناقصات، تحسين كفاءة الإنفاق",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://expro.gov.sa"
+  "website": "https://expro.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -284,7 +314,8 @@ export const entities = [
   "domain": "البيانات والذكاء الاصطناعي",
   "useCases": "المنصات الوطنية، نماذج اللغة العربية، الحوكمة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://sdaia.gov.sa"
+  "website": "https://sdaia.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -293,7 +324,8 @@ export const entities = [
   "domain": "التحول الرقمي",
   "useCases": "قياس النضج الرقمي، معايير التجربة الرقمية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://dga.gov.sa"
+  "website": "https://dga.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -302,7 +334,8 @@ export const entities = [
   "domain": "الأمن السيبراني",
   "useCases": "حوكمة ضوابط أمن الذكاء الاصطناعي (AICC)، الرصد الذكي",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://nca.gov.sa"
+  "website": "https://nca.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -311,7 +344,8 @@ export const entities = [
   "domain": "التمويل العقاري",
   "useCases": "التقييم الائتماني الذكي، خدمة المستفيدين",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://redf.gov.sa"
+  "website": "https://redf.gov.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -320,7 +354,8 @@ export const entities = [
   "domain": "التوظيف والتدريب",
   "useCases": "مواءمة الوظائف بالذكاء الاصطناعي، التوجيه المهني",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.hrdf.org.sa"
+  "website": "https://www.hrdf.org.sa",
+  "included": true
  },
  {
   "sector": "1. القطاع الحكومي",
@@ -329,7 +364,8 @@ export const entities = [
   "domain": "التمويل الصناعي",
   "useCases": "تقييم جدوى المشاريع، تحليل المخاطر الصناعية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.sidf.gov.sa"
+  "website": "https://www.sidf.gov.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -338,7 +374,8 @@ export const entities = [
   "domain": "المدن الذكية والتقنية",
   "useCases": "الأنظمة المعرفية، المدن الإدراكية، الأتمتة الشاملة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.neom.com"
+  "website": "https://www.neom.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -347,7 +384,8 @@ export const entities = [
   "domain": "السياحة المتجددة",
   "useCases": "تجربة الضيوف الذكية، الاستدامة البيئية، إدارة المرافق",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.redseaglobal.com"
+  "website": "https://www.redseaglobal.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -356,7 +394,8 @@ export const entities = [
   "domain": "التطوير الثقافي والعقاري",
   "useCases": "إدارة الوجهات الذكية، خدمة الزوار، تحليل البيانات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.diriyah.sa"
+  "website": "https://www.diriyah.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -365,7 +404,8 @@ export const entities = [
   "domain": "الترفيه والرياضة",
   "useCases": "تخصيص تجربة الزوار، إدارة الحشود، الأتمتة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://qiddiya.com"
+  "website": "https://qiddiya.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -374,7 +414,8 @@ export const entities = [
   "domain": "التطوير العقاري",
   "useCases": "إدارة المشاريع الذكية، خدمة العملاء، تسعير العقارات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.roshn.sa"
+  "website": "https://www.roshn.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -383,7 +424,8 @@ export const entities = [
   "domain": "التطوير الحضري",
   "useCases": "التخطيط الحضري الذكي، النقل العام، المرصد الحضري",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.rcrc.gov.sa"
+  "website": "https://www.rcrc.gov.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -392,7 +434,8 @@ export const entities = [
   "domain": "السياحة والتراث",
   "useCases": "حماية التراث بالرؤية الحاسوبية، السياحة الذكية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.rcu.gov.sa"
+  "website": "https://www.rcu.gov.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -401,7 +444,8 @@ export const entities = [
   "domain": "الاستثمار",
   "useCases": "تحليل الصفقات، حوكمة المحفظة الاستثمارية، الأتمتة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.pif.gov.sa"
+  "website": "https://www.pif.gov.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -410,7 +454,8 @@ export const entities = [
   "domain": "الذكاء الاصطناعي",
   "useCases": "بناء حلول الذكاء الاصطناعي المتقدمة، الشراكات التقنية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://scai.sa"
+  "website": "https://scai.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -419,7 +464,8 @@ export const entities = [
   "domain": "الذكاء الاصطناعي والبنية التحتية",
   "useCases": "تطوير النماذج اللغوية الضخمة، مراكز بيانات الذكاء الاصطناعي",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.pif.gov.sa"
+  "website": "https://www.pif.gov.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -428,7 +474,8 @@ export const entities = [
   "domain": "الحلول الرقمية",
   "useCases": "تطوير المنتجات الرقمية الذكية، الرؤية الحاسوبية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.elm.sa"
+  "website": "https://www.elm.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -437,7 +484,8 @@ export const entities = [
   "domain": "خدمات الأعمال الذكية",
   "useCases": "تحليل بيانات الأعمال، أتمتة الخدمات الحكومية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.thiqah.sa"
+  "website": "https://www.thiqah.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -446,7 +494,8 @@ export const entities = [
   "domain": "السلامة المرورية والتقنية",
   "useCases": "الرؤية الحاسوبية، تحليل المرور، المدن الآمنة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://tahakom.com"
+  "website": "https://tahakom.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -455,7 +504,8 @@ export const entities = [
   "domain": "الأمن السيبراني والتقنية",
   "useCases": "الأمن السيبراني المدعوم بالذكاء الاصطناعي، السحابة الآمنة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://site.sa"
+  "website": "https://site.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -464,7 +514,8 @@ export const entities = [
   "domain": "الطاقة والبتروكيماويات",
   "useCases": "الصيانة التنبؤية، تحسين الإنتاج، نماذج الطاقة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.aramco.com"
+  "website": "https://www.aramco.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -473,7 +524,8 @@ export const entities = [
   "domain": "البتروكيماويات",
   "useCases": "تحسين سلاسل الإمداد، التصنيع الذكي، البحث والتطوير",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.sabic.com"
+  "website": "https://www.sabic.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -482,7 +534,8 @@ export const entities = [
   "domain": "التعدين",
   "useCases": "الاستكشاف الذكي، السلامة الصناعية، الصيانة التنبؤية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.maaden.com.sa"
+  "website": "https://www.maaden.com.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -491,7 +544,8 @@ export const entities = [
   "domain": "المرافق والطاقة",
   "useCases": "الشبكات الذكية، التنبؤ بالأحمال، خدمة المشتركين",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.se.com.sa"
+  "website": "https://www.se.com.sa",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -500,7 +554,8 @@ export const entities = [
   "domain": "الطيران",
   "useCases": "التسعير الديناميكي، خدمة المسافرين، جدولة العمليات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.saudia.com"
+  "website": "https://www.saudia.com",
+  "included": true
  },
  {
   "sector": "2. شبه الحكومي ومشاريع الرؤية",
@@ -509,7 +564,8 @@ export const entities = [
   "domain": "الصناعات الدفاعية",
   "useCases": "الأنظمة الذكية، التصنيع المتقدم، سلاسل الإمداد",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.sami.com.sa"
+  "website": "https://www.sami.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -518,7 +574,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "التقييم الائتماني، كشف الاحتيال، مساعدو خدمة العملاء",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.alahli.com"
+  "website": "https://www.alahli.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -527,7 +584,8 @@ export const entities = [
   "domain": "المصرفية الإسلامية",
   "useCases": "الأتمتة الشاملة، التسويق المخصص، إدارة المخاطر",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.alrajhibank.com.sa"
+  "website": "https://www.alrajhibank.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -536,7 +594,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "المصرفية المفتوحة، التحليل التنبؤي، امتثال ساما",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.riyadbank.com"
+  "website": "https://www.riyadbank.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -545,7 +604,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "الخدمات المصرفية للشركات، مكافحة غسل الأموال (AML)",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.sab.com"
+  "website": "https://www.sab.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -554,7 +614,8 @@ export const entities = [
   "domain": "المصرفية الإسلامية",
   "useCases": "الوكلاء الأذكياء للعملاء، أتمتة العمليات الداخلية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.alinma.com"
+  "website": "https://www.alinma.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -563,7 +624,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "إدارة الثروات الذكية، تحليل المخاطر الائتمانية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.bsf.sa"
+  "website": "https://www.bsf.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -572,7 +634,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "تحسين تجربة العملاء، أتمتة القروض، الامتثال",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.anb.com.sa"
+  "website": "https://www.anb.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -581,7 +644,8 @@ export const entities = [
   "domain": "المصرفية الإسلامية",
   "useCases": "الحوالات الذكية، خدمة العملاء، تحليل البيانات",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.bankalbilad.com"
+  "website": "https://www.bankalbilad.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -590,7 +654,8 @@ export const entities = [
   "domain": "المصرفية الإسلامية",
   "useCases": "الخدمات الرقمية، أتمتة الإجراءات، إدارة المخاطر",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.bankaljazira.com"
+  "website": "https://www.bankaljazira.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -599,7 +664,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "تحليل بيانات الشركات، خدمة العملاء الذكية",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.saib.com.sa"
+  "website": "https://www.saib.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -608,7 +674,8 @@ export const entities = [
   "domain": "المصرفية",
   "useCases": "المصرفية الرقمية (ميم)، تحليل الاستثمارات",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.gib.com"
+  "website": "https://www.gib.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -617,7 +684,8 @@ export const entities = [
   "domain": "المصرفية الرقمية",
   "useCases": "بنك رقمي بالكامل يعتمد على AI في التقييم والخدمة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://stcbank.com.sa"
+  "website": "https://stcbank.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -626,7 +694,8 @@ export const entities = [
   "domain": "المصرفية الرقمية",
   "useCases": "بنية سحابية حديثة، وكلاء محادثة، تقييم ائتماني فوري",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://d360.com"
+  "website": "https://d360.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -635,7 +704,8 @@ export const entities = [
   "domain": "المصرفية الرقمية",
   "useCases": "تخصيص المنتجات المالية، أتمتة الامتثال والعمليات",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://visionbank.com.sa"
+  "website": "https://visionbank.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -644,7 +714,8 @@ export const entities = [
   "domain": "المصرفية الرقمية",
   "useCases": "الخدمات المصرفية الذكية للأفراد والمنشآت",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.sama.gov.sa"
+  "website": "https://www.sama.gov.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -653,7 +724,8 @@ export const entities = [
   "domain": "التأمين",
   "useCases": "تسوية المطالبات آلياً، كشف الاحتيال التأميني، التسعير",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.tawuniya.com"
+  "website": "https://www.tawuniya.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -662,7 +734,8 @@ export const entities = [
   "domain": "التأمين الصحي",
   "useCases": "الموافقات الطبية الذكية، تحليل البيانات الصحية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://bupa.com.sa"
+  "website": "https://bupa.com.sa",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -671,7 +744,8 @@ export const entities = [
   "domain": "التأمين",
   "useCases": "أتمتة الاكتتاب، خدمة العملاء، كشف الاحتيال",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.alrajhitakaful.com"
+  "website": "https://www.alrajhitakaful.com",
+  "included": true
  },
  {
   "sector": "3. القطاع البنكي والمالي",
@@ -680,7 +754,8 @@ export const entities = [
   "domain": "المدفوعات",
   "useCases": "رصد الاحتيال اللحظي في المدفوعات، تحليل التدفقات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://saudipayments.com"
+  "website": "https://saudipayments.com",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -689,7 +764,8 @@ export const entities = [
   "domain": "الاتصالات والخدمات الرقمية",
   "useCases": "تحسين الشبكات (Self-Healing)، منتجات AI لقطاع الأعمال",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.stc.com.sa"
+  "website": "https://www.stc.com.sa",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -698,7 +774,8 @@ export const entities = [
   "domain": "تقنية المعلومات",
   "useCases": "تقديم حلول الذكاء الاصطناعي والسحابة للجهات الحكومية والخاصة",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://solutions.com.sa"
+  "website": "https://solutions.com.sa",
+  "included": false
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -707,7 +784,8 @@ export const entities = [
   "domain": "مراكز البيانات",
   "useCases": "مراكز بيانات مهيأة لأحمال الذكاء الاصطناعي (AI-Ready)",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://center3.com"
+  "website": "https://center3.com",
+  "included": false
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -716,7 +794,8 @@ export const entities = [
   "domain": "الاتصالات",
   "useCases": "تحليل بيانات المشتركين، خدمة العملاء، حلول B2B",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.mobily.com.sa"
+  "website": "https://www.mobily.com.sa",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -725,7 +804,8 @@ export const entities = [
   "domain": "الاتصالات",
   "useCases": "شبكات 5G الذكية، أتمتة خدمة العملاء، الحوسبة السحابية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://sa.zain.com"
+  "website": "https://sa.zain.com",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -734,7 +814,8 @@ export const entities = [
   "domain": "الاتصالات والنطاق العريض",
   "useCases": "خدمات الربط الذكي للشركات، الأمن السيبراني",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://salam.sa"
+  "website": "https://salam.sa",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -743,7 +824,8 @@ export const entities = [
   "domain": "الاتصالات والخدمات التقنية",
   "useCases": "التحول الرقمي للمنشآت، حلول الذكاء الاصطناعي",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.go.com.sa"
+  "website": "https://www.go.com.sa",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -752,7 +834,8 @@ export const entities = [
   "domain": "أبراج الاتصالات",
   "useCases": "الصيانة التنبؤية للأبراج، إدارة الطاقة الذكية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://tawal.com.sa"
+  "website": "https://tawal.com.sa",
+  "included": true
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -761,7 +844,8 @@ export const entities = [
   "domain": "تكامل الأنظمة ومراكز البيانات",
   "useCases": "مشاريع الذكاء الاصطناعي الحكومية، الحوسبة السحابية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.mis.com.sa"
+  "website": "https://www.mis.com.sa",
+  "included": false
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -770,7 +854,8 @@ export const entities = [
   "domain": "التشغيل التقني وتجربة العملاء",
   "useCases": "مراكز الاتصال الذكية (AI Contact Centers)، التحول الرقمي",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.2p.com.sa"
+  "website": "https://www.2p.com.sa",
+  "included": false
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -779,7 +864,8 @@ export const entities = [
   "domain": "الاستشارات والتقنية",
   "useCases": "تطوير المنصات الحكومية، تحليل البيانات والذكاء الاصطناعي",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://azm.sa"
+  "website": "https://azm.sa",
+  "included": false
  },
  {
   "sector": "4. قطاع الاتصالات والتقنية",
@@ -788,7 +874,8 @@ export const entities = [
   "domain": "السحابة ومراكز البيانات",
   "useCases": "السحابة السيادية، استضافة نماذج الذكاء الاصطناعي",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.detasad.com"
+  "website": "https://www.detasad.com",
+  "included": false
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -797,7 +884,8 @@ export const entities = [
   "domain": "الرعاية الصحية",
   "useCases": "التشخيص الطبي بالذكاء الاصطناعي، أتمتة المستشفيات",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://hmg.com"
+  "website": "https://hmg.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -806,7 +894,8 @@ export const entities = [
   "domain": "الرعاية الصحية",
   "useCases": "تحليل السجلات الطبية، إدارة الموارد، خدمة المرضى",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.mouwasat.com"
+  "website": "https://www.mouwasat.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -815,7 +904,8 @@ export const entities = [
   "domain": "الرعاية الصحية",
   "useCases": "الرعاية الذكية، الأتمتة الإدارية والطبية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://fakeeh.care"
+  "website": "https://fakeeh.care",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -824,7 +914,8 @@ export const entities = [
   "domain": "الرعاية الصحية",
   "useCases": "تحسين تجربة المريض، التحليل التنبؤي للعمليات",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.dallah-hospital.com"
+  "website": "https://www.dallah-hospital.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -833,7 +924,8 @@ export const entities = [
   "domain": "الصيدليات والتجزئة الصحية",
   "useCases": "التخصيص الفائق للعملاء، إدارة المخزون، الرعاية عن بُعد",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.nahdi.sa"
+  "website": "https://www.nahdi.sa",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -842,7 +934,8 @@ export const entities = [
   "domain": "الصيدليات والتوزيع",
   "useCases": "التنبؤ بالطلب الدوائي، أتمتة سلاسل الإمداد",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.al-dawaa.com"
+  "website": "https://www.al-dawaa.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -851,7 +944,8 @@ export const entities = [
   "domain": "الأغذية والمشروبات",
   "useCases": "التنبؤ بالطلب، سلاسل الإمداد الذكية، التصنيع المؤتمت",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.almarai.com"
+  "website": "https://www.almarai.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -860,7 +954,8 @@ export const entities = [
   "domain": "الأغذية والتجزئة",
   "useCases": "تحليل سلوك المستهلك، تحسين الإنتاج والتوزيع",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.savola.com"
+  "website": "https://www.savola.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -869,7 +964,8 @@ export const entities = [
   "domain": "التجزئة",
   "useCases": "التسعير الذكي، إدارة المخزون، مساعدو التسوق",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.jarir.com"
+  "website": "https://www.jarir.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -878,7 +974,8 @@ export const entities = [
   "domain": "التجزئة الاستهلاكية",
   "useCases": "تحليل سلة المشتريات، ولاء العملاء، سلسلة الإمداد",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.othaimmarkets.com"
+  "website": "https://www.othaimmarkets.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -887,7 +984,8 @@ export const entities = [
   "domain": "التجزئة الاستهلاكية",
   "useCases": "التنبؤ بالمبيعات، إدارة الفروع، العروض المخصصة",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.panda.com.sa"
+  "website": "https://www.panda.com.sa",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -896,7 +994,8 @@ export const entities = [
   "domain": "التجزئة والمراكز التجارية",
   "useCases": "تحليل حركة الزوار، التسويق الذكي، التجارة الإلكترونية",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://cenomi.com"
+  "website": "https://cenomi.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -905,7 +1004,8 @@ export const entities = [
   "domain": "النقل البحري واللوجستيات",
   "useCases": "تحسين مسارات السفن، استهلاك الوقود، الصيانة التنبؤية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.bahri.sa"
+  "website": "https://www.bahri.sa",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -914,7 +1014,8 @@ export const entities = [
   "domain": "المناولة الأرضية واللوجستيات",
   "useCases": "أتمتة المستودعات، تتبع الشحنات، جدولة العمليات",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.sal.sa"
+  "website": "https://www.sal.sa",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -923,7 +1024,8 @@ export const entities = [
   "domain": "الطيران",
   "useCases": "التسعير الديناميكي، خدمة المسافرين، كفاءة التشغيل",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.flynas.com"
+  "website": "https://www.flynas.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -932,7 +1034,8 @@ export const entities = [
   "domain": "الطاقة المتجددة وتحلية المياه",
   "useCases": "تحسين أداء محطات الطاقة الشمسية والتحلية بالذكاء الاصطناعي",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://www.acwapower.com"
+  "website": "https://www.acwapower.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -941,7 +1044,8 @@ export const entities = [
   "domain": "التطوير العقاري",
   "useCases": "تحليل السوق العقاري، إدارة المبيعات والعملاء",
   "priority": "متوسطة - مرتفعة (Tier 2)",
-  "website": "https://www.daralarkan.com"
+  "website": "https://www.daralarkan.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -950,7 +1054,8 @@ export const entities = [
   "domain": "الاستثمار والصناعة والمقاولات",
   "useCases": "حوكمة البيانات عبر الشركات التابعة، الأتمتة المالية",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.muhaidib.com"
+  "website": "https://www.muhaidib.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -959,7 +1064,8 @@ export const entities = [
   "domain": "الاستثمار والتجارة والصناعة",
   "useCases": "تحليل الأداء الاستثماري، أتمتة العمليات المشتركة",
   "priority": "مرتفعة (Tier 1)",
-  "website": "https://www.olayan.com"
+  "website": "https://www.olayan.com",
+  "included": true
  },
  {
   "sector": "5. القطاع الخاص (الشركات الكبرى)",
@@ -968,6 +1074,7 @@ export const entities = [
   "domain": "السيارات والطاقة والتمويل",
   "useCases": "التمويل الذكي، تجربة العملاء، الصيانة التنبؤية",
   "priority": "مرتفعة جداً (Tier 1)",
-  "website": "https://alj.com"
+  "website": "https://alj.com",
+  "included": true
  }
 ];

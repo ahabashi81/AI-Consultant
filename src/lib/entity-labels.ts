@@ -3,7 +3,7 @@ const SECTORS: Record<string, string> = {
   "1": "Government",
   "2": "Semi-government & Vision 2030 projects",
   "3": "Banking & financial",
-  "4": "Telecom & technology",
+  "4": "Telecom",
   "5": "Large private sector",
 };
 export const sectorEn = (s: string) => SECTORS[s.trim().match(/^(\d+)\./)?.[1] ?? ""] ?? s;

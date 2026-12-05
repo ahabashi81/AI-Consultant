@@ -19,7 +19,7 @@ export default async function Entities() {
 
   return (
     <>
-      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026), with their classification, domain, suggested AI use cases and targeting priority, plus the official references behind the market totals." />
+      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026), excluding technology companies, cloud providers and systems integrators, with their classification, domain, suggested AI use cases and targeting priority, plus the official references behind the market totals." />
 
       <div className="grid g4">
         <Stat label="Named entities" value={num(entities.length)} sub={`Across ${sectors.length} sectors`} />
