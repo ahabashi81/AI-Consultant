@@ -5,9 +5,9 @@ import * as e from "./entities.mjs";
 const TABLES = {
   setting: d.settings, segment: d.segments, role: d.roles, service: d.services, yearPlan: d.yearPlans,
   scenario: d.scenarios, risk: d.risks, kpi: d.kpis, competitor: d.competitors, offering: d.offerings,
-  entityStat: e.entityStats, samCore: e.samCore, entity: e.entities,
+  entityStat: e.entityStats, samCore: e.samCore, entity: e.entities, sectorSpend: d.sectorSpend,
 };
-const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity"]);
+const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend"]);
 
 const val = (v) => (typeof v === "boolean" ? (v ? 1 : 0) : v);
 
@@ -24,6 +24,13 @@ export function seedMissing(db) {
   for (const [table, rows] of Object.entries(TABLES)) {
     const n = db.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get().n;
     if (n === 0) insertRows(db, table, rows);
+  }
+  // Settings added in later versions
+  const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
+  const missing = d.settings.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));
+  for (const r of missing) {
+    const cols = Object.keys(r);
+    db.prepare(`INSERT INTO setting (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => r[c]));
   }
 }
 

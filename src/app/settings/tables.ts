@@ -26,6 +26,16 @@ export const tables = {
     ],
     blank: { name: "New segment", fullUniverse: 0, selectedAccounts: 0, spendPerAccount: 0, rationale: "" },
   },
+  sectorSpend: {
+    model: "sectorSpend", idField: "id", title: "Market opportunity1: spend per account by sector", canAdd: true,
+    help: "Sector names must match the sectors in \"Entities in Saudi Arabia\" categories. TAM = accounts allocated to the sector × spend per account.",
+    fields: [
+      { name: "sector", label: "Sector", type: "text", wide: true },
+      { name: "spendPerAccount", label: "Spend / account (SAR)", type: "float" },
+      { name: "rationale", label: "Rationale", type: "text", wide: true },
+    ],
+    blank: { sector: "New sector", spendPerAccount: 0, rationale: "" },
+  },
   role: {
     model: "role", idField: "id", title: "Initial team", canAdd: true,
     help: "Monthly cost is the allocated monthly cost to the unit. Billable share = portion of the FTE that delivers client work (0–1).",

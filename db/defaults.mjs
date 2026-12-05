@@ -7,6 +7,11 @@ export const settings = [
   { key: "samAccounts", value: 700, label: "SAM: serviceable accounts", group: "Market", unit: "accounts", note: "study" },
   { key: "blendedSpend", value: 150000, label: "SAM: blended annual spend per account", group: "Market", unit: "SAR", note: "study" },
   { key: "somPct", value: 10, label: "SOM: target capture of SAM by 2030", group: "Market", unit: "%", note: "study" },
+  // Market opportunity1 (new entity numbers)
+  { key: "m1Accounts", value: 1000, label: "Target accounts (≈ average of all Saudi entities on the first page)", group: "Market opportunity1", unit: "accounts", note: "planning" },
+  { key: "m1SamAccounts", value: 350, label: "SAM: serviceable accounts (35% of target, same ratio as the study's 700 of 2,000)", group: "Market opportunity1", unit: "accounts", note: "planning" },
+  { key: "m1BlendedSpend", value: 150000, label: "SAM: blended annual spend per account", group: "Market opportunity1", unit: "SAR", note: "study" },
+  { key: "m1SomPct", value: 10, label: "SOM: target capture of SAM by 2030", group: "Market opportunity1", unit: "%", note: "study" },
   { key: "existingCustomers", value: 227, label: "Nabeh existing customer relationships", group: "Market", unit: "customers", note: "study" },
 
   // Cost envelope (study)
@@ -113,4 +118,13 @@ export const offerings = [
   { name: "NAII Assessment & Enablement", summary: "Get government entities ready for SDAIA's National AI Index and close the gaps.", scope: "Assess current readiness against the relevant National AI Index requirements, identify gaps, and support a prioritized improvement roadmap and evidence preparation.", targetClients: "Government entities" },
   { name: "AI Readiness, Strategy & Roadmap", summary: "Know where you stand on AI and where to go next.", scope: "Assess organizational AI maturity across strategy, data, technology, people, governance, and operating model; define AI vision, priorities, initiatives, roadmap, and investment considerations.", targetClients: "Government, semi-government, and private sector" },
   { name: "AI Use-Case Discovery & Business Value", summary: "Find the AI use cases worth investing in, with the numbers to back them.", scope: "Identify and prioritize AI use cases; assess business value, feasibility, risks, and develop indicative business cases to support investment decisions.", targetClients: "All target segments" },
+];
+
+// Market opportunity1: annual AI consulting spend per account, by sector of the Saudi entities data.
+export const sectorSpend = [
+  { sector: "Government", spendPerAccount: 250000, rationale: "Study's government spend level; priority for NAII, readiness, strategy and governance" },
+  { sector: "Semi-government & Vision 2030 projects", spendPerAccount: 250000, rationale: "Study's government & quasi-government spend level; giga-projects and PIF companies" },
+  { sector: "Banking & financial", spendPerAccount: 200000, rationale: "Study's large private-sector spend level; regulated, data-rich sector" },
+  { sector: "Telecom", spendPerAccount: 200000, rationale: "Study's large private-sector spend level" },
+  { sector: "Large private sector", spendPerAccount: 200000, rationale: "Study's large private-sector spend level; listed and large companies" },
 ];

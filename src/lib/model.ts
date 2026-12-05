@@ -34,6 +34,31 @@ export function market(inp: Inputs) {
   return { segments: segs, tam, sam, som, somPct, samAccounts, selectedAccounts, fullUniverse };
 }
 
+/** Market opportunity1: sizes the market from the Saudi entities data (sector averages) scaled to a target account count. */
+export interface SectorUniverse { sector: string; universe: number }
+export interface SectorSpend { sector: string; spendPerAccount: number; rationale: string }
+export function market1(settings: Record<string, number>, universe: SectorUniverse[], spend: SectorSpend[]) {
+  const fullUniverse = universe.reduce((a, u) => a + u.universe, 0);
+  const accounts = s(settings, "m1Accounts");
+  // Allocate the target accounts across sectors by their share of the universe (largest remainder, so it sums exactly).
+  const raw = universe.map((u) => (fullUniverse ? (accounts * u.universe) / fullUniverse : 0));
+  const alloc = raw.map(Math.floor);
+  let left = Math.round(accounts) - alloc.reduce((a, b) => a + b, 0);
+  raw.map((r, i) => ({ i, f: r - Math.floor(r) })).sort((a, b) => b.f - a.f).forEach(({ i }) => { if (left > 0) { alloc[i]++; left--; } });
+  const segments = universe.map((u, i) => {
+    const sp = spend.find((x) => x.sector === u.sector);
+    const spendPerAccount = sp?.spendPerAccount ?? 0;
+    return { name: u.sector, fullUniverse: u.universe, selectedAccounts: alloc[i], spendPerAccount, rationale: sp?.rationale ?? "", tam: alloc[i] * spendPerAccount };
+  });
+  const tam = segments.reduce((a, g) => a + g.tam, 0);
+  const selectedAccounts = segments.reduce((a, g) => a + g.selectedAccounts, 0);
+  const samAccounts = s(settings, "m1SamAccounts");
+  const blendedSpend = s(settings, "m1BlendedSpend");
+  const sam = samAccounts * blendedSpend;
+  const somPct = s(settings, "m1SomPct");
+  return { segments, tam, sam, som: sam * (somPct / 100), somPct, samAccounts, blendedSpend, selectedAccounts, fullUniverse };
+}
+
 export function costBasis(inp: Inputs) {
   const set = inp.settings;
   const overheadPct = mid(s(set, "overheadLowPct"), s(set, "overheadHighPct"));

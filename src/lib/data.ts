@@ -37,3 +37,6 @@ export interface EntityRow { id: number; sector: string; name: string; classific
 export const loadEntityStats = async (all_ = false) => all<EntityStatRow>("entityStat").filter((r) => all_ || r.included);
 export const loadSamCore = async () => all<SamCoreRow>("samCore");
 export const loadEntities = async (all_ = false) => all<EntityRow>("entity").filter((r) => all_ || r.included);
+
+export interface SectorSpendRow { id: number; sector: string; spendPerAccount: number; rationale: string }
+export const loadSectorSpend = async () => all<SectorSpendRow>("sectorSpend");

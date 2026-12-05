@@ -6,6 +6,7 @@ const items = [
   { href: "/", label: "Nabeh AI Consulting" },
   { href: "/summary", label: "Executive summary" },
   { href: "/market", label: "Market opportunity" },
+  { href: "/market1", label: "Market opportunity1" },
   { href: "/services", label: "Services & pricing" },
   { href: "/go-to-market", label: "Go-to-market & competition" },
   { href: "/team", label: "Team & hiring plan" },
