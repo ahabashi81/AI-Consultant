@@ -30,7 +30,33 @@ function Section({ id, n, title, children }: { id: string; n: number; title: str
   );
 }
 
-const ratingTone = (r: string) => (r === "Very High" ? "cco-rate-vh" : r === "High" ? "cco-rate-h" : "cco-rate-f");
+
+const RATING: Record<string, { score: number; color: string }> = {
+  "Very High": { score: 5, color: "#1E7F55" },
+  High: { score: 4, color: "#3A6FD9" },
+  Favorable: { score: 4, color: "#C96A1E" },
+};
+const STEP_COLORS = ["#5B4BC4", "#6A5FD6", "#6A85FF", "#4FA3E0", "#2E9E6F"];
+const STEP_ICONS = ["target", "chart", "compass", "puzzle", "flag"] as const;
+const SC_ICONS = ["trend", "shield", "star", "handshake", "coins"] as const;
+type IconName = (typeof STEP_ICONS)[number] | (typeof SC_ICONS)[number];
+
+const ICONS: Record<IconName, React.ReactNode> = {
+  target: <><circle cx="12" cy="12" r="9" /><circle cx="12" cy="12" r="5" /><circle cx="12" cy="12" r="1.5" /></>,
+  chart: <><path d="M4 20V10" /><path d="M10 20V4" /><path d="M16 20v-7" /><path d="M22 20H2" /></>,
+  compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5z" /></>,
+  puzzle: <><path d="M4 7h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z" /></>,
+  flag: <><path d="M5 21V4" /><path d="M5 4h11l-2 4 2 4H5" /></>,
+  trend: <><path d="m3 17 6-6 4 4 8-8" /><path d="M15 7h6v6" /></>,
+  shield: <><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z" /><path d="m9 12 2 2 4-4" /></>,
+  star: <><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" /></>,
+  handshake: <><path d="m11 17 2 2a1.4 1.4 0 0 0 2-2" /><path d="m14 14 2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2L10 7" /><path d="M21 13 18 10" /><path d="M3 13l5 5" /><path d="M3 7l3-3 4 3" /></>,
+  coins: <><ellipse cx="9" cy="7" rx="6" ry="3" /><path d="M3 7v5c0 1.7 2.7 3 6 3s6-1.3 6-3V7" /><path d="M9 15v2c0 1.7 2.7 3 6 3s6-1.3 6-3v-5c0-1.7-2.7-3-6-3" /></>,
+};
+function Icon({ name }: { name: IconName }) {
+  return <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>{ICONS[name]}</svg>;
+}
+
 
 export default function CcoStudy() {
   return (
@@ -59,21 +85,59 @@ export default function CcoStudy() {
         </div>
       </Section>
 
-      <Section id="method" n={2} title="Study methodology & CCO decision framework">
+      <Section id="method" n={2} title="Study methodology & decision framework">
         <h3 className="cco-h3">2.1 Five-step standard market study methodology</h3>
-        <ol className="cco-steps">
-          {methodSteps.map((s, i) => <li key={s.title}><span>{i + 1}</span><b>{s.title}</b><p>{s.body}</p></li>)}
+        <p className="cco-lead">A structured path from defining the offer to a go / no-go decision. Each step answers one question and feeds the next.</p>
+        <ol className="mx-flow">
+          {methodSteps.map((s, i) => (
+            <li key={s.title} className="mx-step" style={{ "--mx-c": STEP_COLORS[i] } as React.CSSProperties}>
+              <div className="mx-node"><Icon name={STEP_ICONS[i]} /><span className="mx-num">{i + 1}</span></div>
+              <div className="mx-card">
+                <span className="mx-kicker">Step {i + 1}</span>
+                <b>{s.title}</b>
+                <p>{s.body}</p>
+              </div>
+            </li>
+          ))}
         </ol>
-        <h3 className="cco-h3">2.2 CCO commercial decision scorecard</h3>
-        <div className="card table-wrap">
-          <table>
-            <thead><tr><th>Evaluation criterion</th><th>Core commercial question</th><th>Rating</th><th>KSA market attractiveness &amp; evidence</th></tr></thead>
-            <tbody>
-              {scorecard.map((r) => (
-                <tr key={r.criterion}><td><b>{r.criterion}</b></td><td>{r.question}</td><td><span className={`cco-rate ${ratingTone(r.rating)}`}>{r.rating}</span></td><td>{r.evidence} <Src ids={r.src} /></td></tr>
-              ))}
-            </tbody>
-          </table>
+
+        <h3 className="cco-h3">2.2 Commercial decision scorecard</h3>
+        <div className="sc-wrap">
+          <div className="sc-summary">
+            <span className="sc-summary-kicker">Overall market attractiveness</span>
+            <b className="sc-summary-verdict">Strong</b>
+            <div className="sc-summary-meter" aria-hidden>
+              {scorecard.map((r) => <i key={r.criterion} style={{ height: `${RATING[r.rating]?.score * 20}%`, background: RATING[r.rating]?.color }} />)}
+            </div>
+            <ul className="sc-summary-legend">
+              {Object.entries(RATING).map(([k, v]) => {
+                const n = scorecard.filter((r) => r.rating === k).length;
+                return n ? <li key={k}><i style={{ background: v.color }} />{n} × {k}</li> : null;
+              })}
+            </ul>
+            <p>All five criteria are rated favorable or better.</p>
+          </div>
+          <div className="sc-list">
+            {scorecard.map((r, i) => {
+              const rt = RATING[r.rating] ?? { score: 3, color: "#8A72FB" };
+              return (
+                <div key={r.criterion} className="sc-row">
+                  <div className="sc-icon" style={{ background: `${rt.color}18`, color: rt.color }}><Icon name={SC_ICONS[i]} /></div>
+                  <div className="sc-body">
+                    <div className="sc-head">
+                      <b>{r.criterion}</b>
+                      <span className="sc-badge" style={{ background: `${rt.color}1F`, color: rt.color }}>{r.rating}</span>
+                    </div>
+                    <p className="sc-q">{r.question}</p>
+                    <p className="sc-ev">{r.evidence} <Src ids={r.src} /></p>
+                  </div>
+                  <div className="sc-meter" title={`${r.rating}: ${rt.score} of 5`}>
+                    {[1, 2, 3, 4, 5].map((n) => <i key={n} style={{ background: n <= rt.score ? rt.color : "#ECE9F6" }} />)}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
         </div>
       </Section>
 
