@@ -1,5 +1,5 @@
 // Content of "Market Opportunity & Feasibility Study: Launching an AI Consulting Unit in Saudi Arabia (2026)",
-// supplied by Anas on 6 Dec 2026. Figures are reproduced as given in the study.
+// supplied on 6 Dec 2026. Figures are reproduced as given in the study.
 export const SAR_PER_USD = 3.75;
 
 export type SourceId = "mnm" | "imarc" | "gvr" | "sdaia" | "nca" | "dga" | "pif" | "sama" | "cst" | "tadawul" | "mc" | "ia";
@@ -18,13 +18,14 @@ export const ccoSources: { id: SourceId; n: number; name: string; title: string;
 ];
 
 export const ccoSections = [
-  { id: "overview", label: "Overview" },
-  { id: "method", label: "Methodology" },
-  { id: "scope", label: "Scope & offerings" },
+  { id: "summary", label: "Summary" },
   { id: "sizing", label: "Market sizing" },
+  { id: "scope", label: "Scope & offerings" },
   { id: "competition", label: "Competition & pricing" },
   { id: "swot", label: "SWOT" },
+  { id: "costs", label: "Team & costs" },
   { id: "roadmap", label: "Recommendation" },
+  { id: "method", label: "Methodology" },
   { id: "references", label: "Sources" },
 ];
 
@@ -151,4 +152,33 @@ export const costSummary = [
   { label: "Core + Non-Headcount Monthly Burn", value: "SAR 83,000 – 93,000 / month" },
   { label: "Monthly Burn When On-Demand Specialists Are Active", value: "SAR 105,000 – 131,000 / month" },
   { label: "Total Estimated Initial Operating Cost (First 6 Months)", value: "SAR 598,000 – 738,000" },
+];
+
+// Decision scorecard with a visible metric and target per criterion.
+// Targets marked "threshold" are planning thresholds used to judge the metric; the rest come from the study's own plan.
+export const decisionScores: {
+  criterion: string; question: string; rating: string; metric: string; metricLabel: string;
+  target: string; status: string; tone: "good" | "gap" | "plan";
+  bar?: { value: number; max: number; marker: number; valueLabel: string; markerLabel: string };
+  src: SourceId[];
+}[] = [
+  { criterion: "Demand Volume & Growth", question: "Are there recurring budgets and accelerating demand?", rating: "Very High",
+    metric: "29.1%", metricLabel: "annual growth of the KSA AI market (CAGR), with 97% public-sector AI adoption",
+    target: "Threshold: ≥ 15% annual growth", status: "Above threshold", tone: "good",
+    bar: { value: 29.1, max: 35, marker: 15, valueLabel: "29.1%", markerLabel: "15%" }, src: ["mnm", "sdaia"] },
+  { criterion: "Regulatory Tailwinds", question: "Does compliance drive mandatory consulting spend?", rating: "Very High",
+    metric: "37%", metricLabel: "compliance gap: 63% of entities fully compliant across 47 regulatory instruments",
+    target: "Mandate: 100% compliance", status: "Gap = advisory demand", tone: "gap",
+    bar: { value: 63, max: 100, marker: 100, valueLabel: "63% compliant", markerLabel: "100%" }, src: ["sdaia"] },
+  { criterion: "Differentiation & Edge", question: "Can we win against Big-4 and local tech vendors?", rating: "High",
+    metric: "30–40%", metricLabel: "more agile pricing than Big-4, with vendor-agnostic advice and local regulatory depth",
+    target: "Threshold: ≥ 30% below Big-4 fees", status: "On threshold", tone: "good",
+    bar: { value: 35, max: 50, marker: 30, valueLabel: "30–40%", markerLabel: "30%" }, src: [] },
+  { criterion: "Customer Acquisition (CAC)", question: "Can we leverage our existing client relationships?", rating: "Favorable",
+    metric: "15–20", metricLabel: "existing clients to cross-sell AI Readiness & Governance assessments, which lowers CAC",
+    target: "Gate 1: close 2–3 contracts (SAR 600K–1.2M) in months 3–4", status: "Target to prove", tone: "plan",
+    bar: { value: 3, max: 20, marker: 2, valueLabel: "2–3 of 15–20", markerLabel: "Gate 1" }, src: [] },
+  { criterion: "Unit Economics & Margin", question: "Does consulting improve overall company gross margin?", rating: "High",
+    metric: "SAR 450K–750K", metricLabel: "average deal size; pure advisory yields higher margins than hardware/license reselling",
+    target: "Year-1: 8–15 contracts = SAR 5.63M–11.25M", status: "Target to prove", tone: "plan", src: [] },
 ];
