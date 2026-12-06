@@ -209,3 +209,24 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .filters input { flex: 1 1 260px; }
 .filters select { flex: 0 1 220px; width: auto; }
 .filter-count { color: var(--muted); font-size: 13px; white-space: nowrap; }
+
+/* Market opportunity1 (simple view) */
+.m1-step { display: flex; align-items: center; gap: 10px; color: var(--ink); font-size: 20px; margin: 30px 0 12px; }
+.m1-step span { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg, #6A85FF, #8A72FB); color: #fff; font-size: 14px; display: inline-flex; align-items: center; justify-content: center; }
+.m1-avg { background: linear-gradient(135deg, #382E68, #5B4BA8); color: #fff; border-radius: var(--radius); padding: 28px; display: flex; flex-direction: column; justify-content: center; gap: 6px; box-shadow: var(--shadow); }
+.m1-avg-label { font-size: 13px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; font-weight: 600; }
+.m1-avg-value { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.m1-avg-sub { font-size: 14px; opacity: .85; }
+.m1-layers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+@media (max-width: 800px) { .m1-layers { grid-template-columns: 1fr; } }
+.m1-layer { background: #fff; border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow); border: 1px solid #ECE9F6; border-top: 6px solid; display: flex; flex-direction: column; gap: 6px; text-align: center; }
+.m1-tam { border-top-color: #382E68; }
+.m1-sam { border-top-color: #6A85FF; }
+.m1-som { border-top-color: #8A72FB; }
+.m1-layer-tag { font-size: 22px; font-weight: 800; color: var(--ink); letter-spacing: .04em; }
+.m1-layer-name { font-size: 13px; color: var(--muted); }
+.m1-layer-value { font-size: 34px; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; margin: 8px 0; }
+.m1-layer-def { font-size: 14px; }
+.m1-layer-calc { font-size: 13px; color: var(--muted); background: #F3F2FA; border-radius: 8px; padding: 6px 10px; margin-top: 6px; }
+.m1-avg-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 18px; align-items: start; }
+@media (max-width: 900px) { .m1-avg-row { grid-template-columns: 1fr; } }
