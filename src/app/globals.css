@@ -326,3 +326,22 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .cco-ref-n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; }
 @media (max-width: 1100px) { .cco-kpis, .cco-pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cco-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cco-charts { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .cco-kpis, .cco-pillars, .cco-bench, .cco-tiers, .cco-swot, .cco-phases, .cco-steps { grid-template-columns: 1fr; } .cco-hero h1 { font-size: 24px; } }
+
+.cco-cost-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 16px; }
+@media (max-width: 1100px) { .cco-cost-grid { grid-template-columns: 1fr; } }
+.cco-cost-head { display: flex; flex-direction: column; gap: 4px; margin-bottom: 6px; }
+.cco-cost-head b { font-size: 13.5px; color: var(--ink); }
+.cco-cost-tag { align-self: flex-start; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; color: #fff; }
+.cco-c-core { background: #5B4BC4; } .cco-c-od { background: #3A93D9; } .cco-c-opex { background: #E07B39; }
+.cco-cost-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+.cco-cost-table td { padding: 7px 0; border-bottom: 1px solid #F0EDF8; vertical-align: top; }
+.cco-cost-table td small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+.cco-cost-table td.n { text-align: right; white-space: nowrap; padding-left: 12px; font-weight: 600; }
+.cco-cost-summary { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+@media (max-width: 900px) { .cco-cost-summary { grid-template-columns: 1fr; } }
+.cco-cost-summary > div { background: #fff; border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); border: 1px solid #ECE9F6; display: flex; flex-direction: column; gap: 4px; }
+.cco-cost-summary span { font-size: 12.5px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .03em; }
+.cco-cost-summary b { font-size: 21px; color: var(--ink); }
+.cco-cost-summary .cco-cost-total { background: linear-gradient(135deg, #382E68, #5B4BA8); }
+.cco-cost-summary .cco-cost-total span { color: #D6D0F5; }
+.cco-cost-summary .cco-cost-total b { color: #fff; }

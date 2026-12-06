@@ -29,8 +29,8 @@ export const ccoSections = [
 ];
 
 export const heroKpis: { label: string; value: string; sar: string; body: string; src: SourceId[] }[] = [
-  { label: "KSA AI market size (2026)", value: "$3.57 Billion", sar: "SAR 13.40B", body: "Growing at 29.1% CAGR to reach $21.39B by 2031.", src: ["mnm"] },
-  { label: "Consulting Total Addressable Market (TAM)", value: "$357M – $536M", sar: "SAR 1.34B – 2.01B", body: "Core AI strategy, governance, readiness & architecture advisory (modeled at 10%–15% of enterprise AI market).", src: ["mnm"] },
+  { label: "KSA AI market size (2026)", value: "SAR 13.40B", sar: "$3.57B", body: "Projected to reach SAR 80.21B ($21.39B) by 2031 at 29.1% CAGR.", src: ["mnm"] },
+  { label: "Consulting Total Addressable Market (TAM)", value: "SAR 1.34B – 2.01B", sar: "$357M – $536M", body: "Core AI strategy, governance, readiness & architecture advisory (modeled at 10%–15% of enterprise AI market).", src: ["mnm"] },
   { label: "Government AI adoption rate", value: "97%", sar: "90% have formal AI strategies", body: "97% of Saudi government entities actively adopt AI; 90% have formal AI strategies.", src: ["sdaia"] },
   { label: "Regulatory compliance gap", value: "47 instruments", sar: "Only 63% fully compliant", body: "47 national AI/Data regulatory instruments active, yet only 63% of entities have achieved full compliance, creating immediate advisory demand.", src: ["sdaia"] },
 ];
@@ -44,7 +44,7 @@ export const methodSteps = [
 ];
 
 export const scorecard: { criterion: string; question: string; rating: string; evidence: string; src: SourceId[] }[] = [
-  { criterion: "Demand Volume & Growth", question: "Are there recurring budgets and accelerating demand?", rating: "Very High", evidence: "29.1% CAGR + 97% public-sector AI adoption.", src: ["mnm", "sdaia"] },
+  { criterion: "Demand Volume & Growth", question: "Are there recurring budgets and accelerating demand?", rating: "Very High", evidence: "29.1% CAGR (SAR 13.40B in 2026 to SAR 80.21B by 2031) + 97% public-sector AI adoption.", src: ["mnm", "sdaia"] },
   { criterion: "Regulatory Tailwinds", question: "Does compliance drive mandatory consulting spend?", rating: "Very High", evidence: "47 regulatory instruments & a 37% compliance gap (63% compliant vs. 100% mandated) drive immediate GRC advisory.", src: ["sdaia"] },
   { criterion: "Differentiation & Edge", question: "Can we win against Big-4 and local tech vendors?", rating: "High", evidence: "Vendor-agnostic advisory bridging strategy, NCA/SDAIA governance, and practical architecture at agile pricing.", src: [] },
   { criterion: "Customer Acquisition (CAC)", question: "Can we leverage our existing client relationships?", rating: "Favorable", evidence: "Cross-selling AI Readiness & Governance assessments to existing accounts drastically lowers CAC.", src: [] },
@@ -59,20 +59,20 @@ export const pillars = [
 ];
 
 export const benchmarks: { label: string; value: string; sar: string; note: string; src: SourceId }[] = [
-  { label: "Core Commercial Software & Services Baseline", value: "$1.43B", sar: "SAR 5.36B", note: "in 2026", src: "imarc" },
-  { label: "Enterprise AI Market Baseline (Selected Benchmark)", value: "$3.57B", sar: "SAR 13.40B", note: "in 2026, reaching $21.39B by 2031 at 29.1% CAGR", src: "mnm" },
-  { label: "Broad Infrastructure & Hardware-Inclusive Market", value: "$13.27B", sar: "SAR 49.76B", note: "in 2026", src: "gvr" },
+  { label: "Core Commercial Software & Services Baseline", value: "SAR 5.36B", sar: "$1.43B", note: "in 2026", src: "imarc" },
+  { label: "Enterprise AI Market Baseline (Selected Benchmark)", value: "SAR 13.40B", sar: "$3.57B", note: "in 2026, reaching SAR 80.21B ($21.39B) by 2031 at 29.1% CAGR", src: "mnm" },
+  { label: "Broad Infrastructure & Hardware-Inclusive Market", value: "SAR 49.77B", sar: "$13.27B", note: "in 2026", src: "gvr" },
 ];
 
 export const tiers: { tier: string; name: string; def: string; usd: string; sar: string; basis: string; src: SourceId[] }[] = [
-  { tier: "TAM", name: "Total Addressable Market", def: "Total annual KSA spend on AI consulting (strategy, governance, readiness, architecture design).", usd: "$357M – $536M", sar: "SAR 1.34B – 2.01B", basis: "Modeled at 10%–15% advisory share of the $3.57B KSA AI market.", src: ["mnm"] },
+  { tier: "TAM", name: "Total Addressable Market", def: "Total annual KSA spend on AI consulting (strategy, governance, readiness, architecture design).", usd: "$357M – $536M", sar: "SAR 1.34B – 2.01B", basis: "Modeled at 10%–15% advisory share of the SAR 13.40B ($3.57B) KSA AI market.", src: ["mnm"] },
   { tier: "SAM", name: "Serviceable Addressable Market", def: "Consulting spend across ~600–750 high-purchasing-power KSA target entities matching our scope.", usd: "$140M – $220M", sar: "SAR 525M – 825M", basis: "Derived from official registries: DGA, PIF, SAMA, IA, CST, Saudi Exchange.", src: ["dga", "pif", "sama", "cst", "tadawul"] },
-  { tier: "SOM", name: "Serviceable Obtainable Market (Year 1)", def: "Realistic Year-1 revenue target for the new consulting unit.", usd: "$1.5M – $3.0M", sar: "SAR 5.6M – 11.25M", basis: "Operational target: 8 to 15 consulting engagements at SAR 450K–750K average deal size.", src: [] },
+  { tier: "SOM", name: "Serviceable Obtainable Market (Year 1)", def: "Realistic Year-1 revenue target for the new consulting unit.", usd: "$1.5M – $3.0M", sar: "SAR 5.63M – 11.25M", basis: "Operational target: 8 to 15 consulting contracts at SAR 450K – 750K average deal size.", src: [] },
 ];
 
 // Chart 1 (USD billions), as given in the study.
 export const trajectory = [
-  { year: "2026", usd: 3.57 }, { year: "2027", usd: 4.61 }, { year: "2028", usd: 5.95 },
+  { year: "2026", usd: 3.5735 }, { year: "2027", usd: 4.61 }, { year: "2028", usd: 5.95 },
   { year: "2029", usd: 7.68 }, { year: "2030", usd: 9.92 }, { year: "2031", usd: 21.39 },
 ];
 // Chart 2 (midpoints, USD millions).
@@ -133,4 +133,22 @@ export const phases = [
   { phase: "Phase 1", title: "Foundation & Playbook Packaging", months: "Months 1–2", items: ["Finalize the 4 service packages (prioritizing AI Readiness and SDAIA/NCA Governance).", "Ring-fence a lean core team (1 Unit Lead / Principal Architect + 2 Senior Consultants) utilizing existing internal talent.", "Build standardized assessment toolkits and executive pitch decks."], gate: "" },
   { phase: "Phase 2", title: "Warm Account Activation", months: "Months 3–4", items: ["Pitch AI Readiness & Governance Assessments to 15–20 existing company clients."], gate: "Gate 1 Target: Close 2–3 initial advisory contracts (SAR 600K–1.2M) to validate pricing and generate local case studies." },
   { phase: "Phase 3", title: "Open-Market Scale-Up", months: "Months 5–6", items: ["Expand outreach to Tier-1 target accounts (Banks, Telecoms, Semi-Gov) and strategic RFPs."], gate: "Gate 2 Trigger: Unlock incremental headcount hiring only once qualified pipeline coverage exceeds 3x quarterly revenue target." },
+];
+
+// Section 7: team & initial operating costs (SAR), supplied by Anas on 6 Dec 2026.
+export const coreTeam = [
+  { role: "AI Consulting Practice Lead", fte: "0.5 FTE shared initially", monthly: 18000 },
+  { role: "AI Strategy & Readiness Consultant", fte: "1.0 FTE core", monthly: 28000 },
+  { role: "AI Governance & Compliance Specialist", fte: "0.5 FTE shared", monthly: 15000 },
+  { role: "BD / Presales & PMO Support", fte: "0.25 FTE shared", monthly: 7000 },
+];
+export const onDemand = [
+  { role: "AI / Enterprise Solution Architect", monthly: "SAR 12,000 – 20,000 / month when active", six: "~SAR 60,000 – 100,000 over 6 months", low: 60000, high: 100000 },
+  { role: "Specialized SME / Agentic & Sector Engineer", monthly: "SAR 10,000 – 18,000 / month when active", six: "~SAR 40,000 – 80,000 over 6 months", low: 40000, high: 80000 },
+];
+export const nonHeadcount = { label: "AI/LLM sandbox, assessment frameworks, and GTM materials", monthly: "SAR 15,000 – 25,000 / month", six: "~SAR 90,000 – 150,000 over 6 months", low: 90000, high: 150000 };
+export const costSummary = [
+  { label: "Core + Non-Headcount Monthly Burn", value: "SAR 83,000 – 93,000 / month" },
+  { label: "Monthly Burn When On-Demand Specialists Are Active", value: "SAR 105,000 – 131,000 / month" },
+  { label: "Total Estimated Initial Operating Cost (First 6 Months)", value: "SAR 598,000 – 738,000" },
 ];

@@ -1,8 +1,11 @@
 import {
   ccoSources, ccoSections, heroKpis, methodSteps, scorecard, pillars, benchmarks, tiers, trajectory, funnel,
-  samEntities, readiness, competitors, packages, swot, phases, type SourceId,
+  samEntities, readiness, competitors, packages, swot, phases, coreTeam, onDemand, nonHeadcount, costSummary, type SourceId,
 } from "@/lib/cco-study";
-import { TrajectoryChart, FunnelChart, EntitiesDonut, ReadinessChart } from "@/components/cco-charts";
+import { TrajectoryChart, FunnelChart, EntitiesDonut, ReadinessChart, CostChart } from "@/components/cco-charts";
+
+const sarN = (v: number) => "SAR " + v.toLocaleString("en-US");
+const coreMonthly = coreTeam.reduce((a, r) => a + r.monthly, 0);
 
 export const metadata = { title: "AI Consulting Unit: Market Study (CCO)" };
 
@@ -106,8 +109,8 @@ export default function CcoStudy() {
             <div key={t.tier} className={`cco-tier cco-tier-${t.tier.toLowerCase()}`}>
               <span className="cco-tier-tag">{t.tier}</span>
               <span className="cco-tier-name">{t.name}</span>
-              <span className="cco-tier-usd">{t.usd}</span>
-              <span className="cco-tier-sar">{t.sar}</span>
+              <span className="cco-tier-usd">{t.sar}</span>
+              <span className="cco-tier-sar">{t.usd}</span>
               <p>{t.def}</p>
               <p className="cco-tier-basis"><b>Basis:</b> {t.basis}</p>
               <Src ids={t.src} />
@@ -118,13 +121,13 @@ export default function CcoStudy() {
         <div className="cco-charts">
           <div className="card">
             <h3 className="card-title">KSA AI market trajectory (2026–2031)</h3>
-            <p className="card-sub">USD billions · dashed line shows the trend (+29.1% CAGR) · hover for SAR</p>
+            <p className="card-sub">SAR billions · dashed line shows the trend (+29.1% CAGR) · hover for USD</p>
             <TrajectoryChart data={trajectory} />
             <Src ids={["mnm"]} />
           </div>
           <div className="card">
             <h3 className="card-title">Consulting market funnel: TAM → SAM → SOM</h3>
-            <p className="card-sub">Midpoints of each range</p>
+            <p className="card-sub">Midpoints of each range, in SAR</p>
             <FunnelChart data={funnel} />
           </div>
           <div className="card">
@@ -157,7 +160,7 @@ export default function CcoStudy() {
         <h3 className="cco-h3">5.2 Indicative consulting pricing packages (KSA market)</h3>
         <div className="card table-wrap">
           <table>
-            <thead><tr><th>Consulting package</th><th>Typical duration</th><th className="n">Target price range (SAR)</th><th className="n">Target price range (USD)</th><th>Strategic role</th></tr></thead>
+            <thead><tr><th>Consulting package</th><th>Typical duration</th><th className="n">Target price range (SAR)</th><th className="n">Equivalent (USD)</th><th>Strategic role</th></tr></thead>
             <tbody>
               {packages.map((p) => (
                 <tr key={p.name}><td><b>{p.name}</b></td><td>{p.duration}</td><td className="n"><b>{p.sar}</b></td><td className="n">{p.usd}</td><td>{p.role}</td></tr>
@@ -193,6 +196,35 @@ export default function CcoStudy() {
               {p.gate && <div className="cco-gate">{p.gate}</div>}
             </div>
           ))}
+        </div>
+
+        <h3 className="cco-h3">7.1 Team &amp; initial operating costs (first 6 months)</h3>
+        <div className="cco-cost-grid">
+          <div className="card">
+            <div className="cco-cost-head"><span className="cco-cost-tag cco-c-core">Always-On / Core Allocated Team</span><b>Monthly baseline = {sarN(coreMonthly)} / month | {sarN(coreMonthly * 6)} for 6 months</b></div>
+            <table className="cco-cost-table"><tbody>
+              {coreTeam.map((r) => <tr key={r.role}><td><b>{r.role}</b><small>{r.fte}</small></td><td className="n">{sarN(r.monthly)} / month</td></tr>)}
+            </tbody></table>
+            <div className="cco-cost-head" style={{ marginTop: 16 }}><span className="cco-cost-tag cco-c-od">On-Demand Specialists (Variable)</span><b>Activated only during active client engagements, PoCs, or architecture work</b></div>
+            <table className="cco-cost-table"><tbody>
+              {onDemand.map((r) => <tr key={r.role}><td><b>{r.role}</b><small>On-Demand</small></td><td className="n">{r.monthly}<small>{r.six}</small></td></tr>)}
+            </tbody></table>
+            <div className="cco-cost-head" style={{ marginTop: 16 }}><span className="cco-cost-tag cco-c-opex">Initial Non-Headcount OpEx</span></div>
+            <table className="cco-cost-table"><tbody>
+              <tr><td><b>{nonHeadcount.label}</b></td><td className="n">{nonHeadcount.monthly}<small>{nonHeadcount.six}</small></td></tr>
+            </tbody></table>
+          </div>
+          <div className="card">
+            <h3 className="card-title">6-month initial operating cost composition</h3>
+            <p className="card-sub">SAR · low and high estimates · hover for each component</p>
+            <CostChart data={[
+              { name: "Low estimate", core: coreMonthly * 6, od: onDemand.reduce((a, r) => a + r.low, 0), opex: nonHeadcount.low },
+              { name: "High estimate", core: coreMonthly * 6, od: onDemand.reduce((a, r) => a + r.high, 0), opex: nonHeadcount.high },
+            ]} />
+          </div>
+        </div>
+        <div className="cco-cost-summary">
+          {costSummary.map((c, i) => <div key={c.label} className={i === 2 ? "cco-cost-total" : ""}><span>{c.label}</span><b>{c.value}</b></div>)}
         </div>
       </Section>
 
