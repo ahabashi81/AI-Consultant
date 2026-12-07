@@ -40,7 +40,7 @@ export const benchmarkSources: BenchmarkSource[] = [
   },
   {
     id: "gov", publisher: "MarketsandMarkets", report: "Saudi Arabia AI Governance Market (2024–2029), TC 7355 SAU",
-    scope: "AI governance (niche)", scopeNote: "Tools and services to govern AI: closest to our advisory offer",
+    scope: "AI governance", scopeNote: "Tools and services to govern AI: closest to our advisory offer",
     color: "#2E9E6F",
     points: [{ year: 2024, usdM: 9.84, published: true }, { year: 2029, usdM: 67.71, published: true }],
     cagr: 47.1, cagrPeriod: "2024–2029", published: "Aug 2026",

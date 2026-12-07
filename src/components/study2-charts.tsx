@@ -35,7 +35,7 @@ export function YearBars({ data, color, height = 340, compact = false }: { data:
           }} />
           <Bar dataKey="usdM" radius={[4, 4, 0, 0]} barSize={compact ? 18 : 44} isAnimationActive={false}>
             {rows.map((d) => <Cell key={d.year} fill={color} fillOpacity={d.published ? 1 : 0.75} />)}
-            <LabelList dataKey="label" position="top" formatter={(v) => (v == null ? "" : Number(v).toLocaleString("en-US", { minimumFractionDigits: 1, maximumFractionDigits: 1 }))} style={{ fontSize: 13, fill: "#1F1A3A", fontWeight: 800 }} />
+            <LabelList dataKey="label" position="top" formatter={(v) => (v == null ? "" : usdText(Number(v)))} style={{ fontSize: 13, fill: "#1F1A3A", fontWeight: 800 }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -62,7 +62,7 @@ export function StartEndBars({ start, end, height = 260 }: { start: YearPoint; e
           }} />
           <Bar dataKey="usdM" barSize={56} isAnimationActive={false}>
             {rows.map((d) => <Cell key={d.year} fill={d.fill} />)}
-            <LabelList dataKey="usdM" position="top" formatter={(v) => Number(v).toLocaleString("en-US", { maximumFractionDigits: 2 })} style={{ fontSize: 14, fontWeight: 800, fill: "#4A4560" }} />
+            <LabelList dataKey="usdM" position="top" formatter={(v) => usdText(Number(v))} style={{ fontSize: 14, fontWeight: 800, fill: "#4A4560" }} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -162,6 +162,59 @@ export function GrowthCompare({ data }: { data: { name: string; stated: number; 
             <LabelList dataKey="stated" position="top" formatter={(v) => `${Number(v).toFixed(1)}%`} style={{ fontSize: 12.5, fill: "#2B2547", fontWeight: 700 }} />
           </Bar>
         </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+type OSeries = { key: string; name: string; color: string; points: { year: number; usdM: number; published: boolean }[] };
+
+const usdShort = (usdM: number) => (usdM >= 1000 ? `$${(usdM / 1000).toFixed(2)}B` : `$${usdM.toFixed(2)}M`);
+const axisUsd = (usdM: number) => (usdM >= 1000 ? `$${usdM / 1000}B` : `$${usdM}M`);
+
+/** Market size over time by market (USD, log scale), published points marked and labelled. */
+export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSeries[]; from: number; to: number; height?: number }) {
+  const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const rows = years.map((year) => {
+    const row: Record<string, number | boolean | null> = { year };
+    for (const s of series) {
+      const p = s.points.find((x) => x.year === year);
+      row[s.key] = p ? p.usdM : null;
+      row[`${s.key}_pub`] = p?.published ?? false;
+    }
+    return row;
+  });
+  return (
+    <div style={{ width: "100%", height }}>
+      <ResponsiveContainer>
+        <LineChart data={rows} margin={{ top: 26, right: 34, left: 4, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
+          <YAxis scale="log" domain={[5, 100000]} ticks={[10, 100, 1000, 10000, 100000]} allowDataOverflow tick={AXIS} tickFormatter={(v) => axisUsd(Number(v))} axisLine={false} tickLine={false} width={56} />
+          <Tooltip content={({ active, payload, label }) => {
+            if (!active || !payload?.length) return null;
+            const lines = payload.filter((p) => p.value != null).map((p) => {
+              const s = series.find((x) => x.key === p.dataKey)!;
+              const pub = (p.payload as Record<string, boolean>)[`${s.key}_pub`];
+              return `${s.name}: ${usdShort(Number(p.value))}${pub ? " · published" : " · estimate"}`;
+            });
+            return <Tip title={String(label)} lines={lines} />;
+          }} />
+          {series.map((s) => (
+            <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={3} connectNulls isAnimationActive={false}
+              dot={(props) => {
+                const { cx, cy, payload, key } = props as { cx: number; cy: number; payload: Record<string, unknown>; key: string };
+                if (cx == null || cy == null || payload[s.key] == null) return <g key={key} />;
+                if (!payload[`${s.key}_pub`]) return <circle key={key} cx={cx} cy={cy} r={2.5} fill="#fff" stroke={s.color} strokeWidth={1.5} />;
+                return (
+                  <g key={key}>
+                    <circle cx={cx} cy={cy} r={6} fill={s.color} stroke="#fff" strokeWidth={2} />
+                    <text x={cx} y={cy - 12} textAnchor="middle" fontSize={12} fontWeight={800} fill={s.color}>{usdShort(Number(payload[s.key]))}</text>
+                  </g>
+                );
+              }} />
+          ))}
+        </LineChart>
       </ResponsiveContainer>
     </div>
   );

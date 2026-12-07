@@ -1,5 +1,5 @@
-import { benchmarkSources, trajectory, impliedCagr, sarFromUsdM, usdText, SAR_PER_USD, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars, SizeBySource, Trajectories, GrowthCompare } from "@/components/study2-charts";
+import { benchmarkSources, trajectory, usdText, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { YearBars, StartEndBars, GrowthOutlook } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
@@ -7,30 +7,8 @@ const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
-function Snapshot({ s, title }: { s: BenchmarkSource; title: string }) {
-  const pts = sorted(s);
-  const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
-  const end = pts[pts.length - 1];
-  return (
-    <div className="snap snap-mini">
-      <div className="snap-title">{title}</div>
-      <div className="snap-chart snap-chart-mini">
-        <div className="snap-cagr"><span>CAGR {s.cagrPeriod}</span><b>{s.cagr}%</b></div>
-        <span className="snap-unit">USD MILLION</span>
-        <StartEndBars start={start} end={end} height={220} />
-      </div>
-      <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">Source: {s.site} · {s.published}</a>
-    </div>
-  );
-}
-
 export default function AiMarketStudy2() {
-  const imarc = benchmarkSources.find((s) => s.id === "imarc")!;
-  const mnm = benchmarkSources.find((s) => s.id === "mnm")!;
-  const gov = benchmarkSources.find((s) => s.id === "gov")!;
-  const at = (x: BenchmarkSource, y: number) => x.points.find((p) => p.year === y)?.usdM;
-  const govPts = sorted(gov);
-  const govFirst = govPts[0], govLast = govPts[govPts.length - 1];
+  const maxCagr = Math.max(...benchmarkSources.map((s) => s.cagr));
 
   return (
     <div className="cco">
@@ -46,7 +24,7 @@ export default function AiMarketStudy2() {
 
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>01</span>KSA AI market benchmarks</h2>
-        <p className="cco-lead">Three published market reports: the core AI software &amp; services market, the enterprise AI market, and the AI governance niche. Values in SAR (1 USD = {SAR_PER_USD} SAR), with the published USD figure underneath.</p>
+        <p className="cco-lead">Three published market reports: the core AI software &amp; services market, the enterprise AI market, and the AI governance market. Values in US dollars as published (M = million, B = billion).</p>
 
         <div className="bm-sources bm-sources-3">
           {benchmarkSources.map((s) => {
@@ -54,68 +32,46 @@ export default function AiMarketStudy2() {
             const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
             const end = pts[pts.length - 1];
             return (
-              <div key={s.id} className={`bm-card${s.kind === "niche" ? " bm-niche" : ""}`} style={{ "--bm-c": s.color } as React.CSSProperties}>
+              <div key={s.id} className={`bm-card bm-card-chart${s.kind === "niche" ? " bm-niche" : ""}`} style={{ "--bm-c": s.color } as React.CSSProperties}>
                 <span className="bm-scope">{s.scope}</span>
-                <div className="bm-pair">
-                  <div><span className="bm-y">{start.year}</span><b>{sarFromUsdM(start.usdM)}</b><small>{usdText(start.usdM)}</small></div>
-                  <span className="bm-arrow">→</span>
-                  <div><span className="bm-y">{end.year}</span><b>{sarFromUsdM(end.usdM)}</b><small>{usdText(end.usdM)}</small></div>
-                </div>
                 <div className="bm-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR <span>{s.cagrPeriod}</span></div>
+                <div className="bm-chart-in">
+                  {s.id === "imarc"
+                    ? <YearBars data={trajectory(s, 2025, 2034)} color="#2F6FAE" height={220} compact />
+                    : <StartEndBars start={start} end={end} height={220} />}
+                </div>
                 <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">{s.site} · {s.published}</a>
               </div>
             );
           })}
         </div>
 
-        <div className="bm-grid">
-          <div className="card">
-            <h3 className="card-title">Market size in 2026 by source</h3>
-            <p className="card-sub">Same year, two scopes: the gap is the definition of the market</p>
-            <SizeBySource data={[imarc, mnm].map((s) => ({ name: s.publisher, scope: s.scope, usdM: at(s, 2026)!, color: s.color }))} />
+        <div className="card bm-outlook">
+          <div className="bm-outlook-head">
+            <h3 className="card-title">Growth outlook by market</h3>
+            <p className="card-sub">Market size in US dollars (M = million, B = billion), log scale · large dots are published values, small dots are estimates between them</p>
           </div>
-          <div className="card">
-            <h3 className="card-title">Projected growth to 2034</h3>
-            <p className="card-sub">SAR billions, log scale · large dots are published values, small dots are estimates between them</p>
-            <Trajectories from={2025} to={2034} series={[imarc, mnm].map((s) => ({ key: s.id, name: s.publisher, color: s.color, points: trajectory(s, 2025, 2034) }))} />
-          </div>
-        </div>
-
-        <div className="bm-grid bm-grid-2">
-          <div className="card">
-            <h3 className="card-title">Annual growth rate (CAGR) by source</h3>
-            <p className="card-sub">As stated by each publisher</p>
-            <GrowthCompare data={benchmarkSources.map((s) => ({ name: s.kind === "niche" ? "AI governance" : s.id === "mnm" ? "Enterprise AI" : "Core AI", stated: s.cagr, implied: impliedCagr(s), color: s.color }))} />
-          </div>
-          <div className="card bm-gov">
-            <h3 className="card-title">AI governance: the advisory niche</h3>
-            <p className="card-sub">{gov.publisher} · {gov.published}</p>
-            <div className="bm-gov-bars">
-              {[govFirst, govLast].map((p) => (
-                <div key={p.year} className="bm-gov-col">
-                  <b>{sarFromUsdM(p.usdM)}</b>
-                  <div className="bm-gov-bar" style={{ height: `${(p.usdM / govLast.usdM) * 140}px` }} />
-                  <span>{p.year}</span>
-                </div>
-              ))}
-              <div className="bm-gov-mult"><b>×{(govLast.usdM / govFirst.usdM).toFixed(1)}</b><span>in 5 years</span><span className="bm-gov-cagr">{gov.cagr}% CAGR</span></div>
+          <div className="bm-outlook-body">
+            <div className="bm-outlook-chart">
+              <GrowthOutlook from={2024} to={2034} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectory(s, 2024, 2034) }))} />
             </div>
-            <p className="note">Fastest-growing of the three benchmarks. Small in value today, but it is the part of the market that buys governance frameworks, policies and compliance advice.</p>
-          </div>
-        </div>
-
-        <div className="bm-mini-row">
-          <div className="snap snap-mini">
-            <div className="snap-title">Saudi Arabia AI Market Forecast, 2025–2034</div>
-            <div className="snap-chart snap-chart-mini">
-              <div className="snap-cagr"><span>CAGR {imarc.cagrPeriod}</span><b>{imarc.cagr.toFixed(1)}%</b></div>
-              <span className="snap-unit">USD MILLION</span>
-              <YearBars data={trajectory(imarc, 2025, 2034)} color="#2F6FAE" height={220} compact />
+            <div className="bm-outlook-side">
+              <span className="bm-outlook-k">Annual growth rate (CAGR)</span>
+              {benchmarkSources.map((s) => {
+                const pts = sorted(s);
+                const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
+                const end = pts[pts.length - 1];
+                return (
+                  <div key={s.id} className="bm-outlook-row" style={{ "--bm-c": s.color } as React.CSSProperties}>
+                    <div className="bm-outlook-name"><i />{s.scope}</div>
+                    <div className="bm-outlook-val"><b>{s.cagr.toFixed(1)}%</b><span>{s.cagrPeriod}</span></div>
+                    <div className="bm-outlook-track"><div style={{ width: `${(s.cagr / maxCagr) * 100}%` }} /></div>
+                    <div className="bm-outlook-range">{usdText(start.usdM)} ({start.year}) → {usdText(end.usdM)} ({end.year})</div>
+                  </div>
+                );
+              })}
             </div>
-            <a className="bm-link" href={imarc.url} target="_blank" rel="noreferrer">Source: {imarc.site} · {imarc.published}</a>
           </div>
-          <Snapshot s={gov} title="Saudi Arabia AI Governance Market (2024–2029)" />
-          <Snapshot s={mnm} title="Saudi Arabia AI Market (2026–2031)" />
         </div>
       </section>
     </div>
