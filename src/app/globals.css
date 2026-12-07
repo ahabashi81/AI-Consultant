@@ -474,3 +474,30 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 @media (max-width: 1100px) { .bm-sources, .bm-insight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bm-grid, .bm-grid-3 { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .bm-sources, .bm-insight-grid { grid-template-columns: 1fr; } }
 .bm-pair b { font-size: 17px; white-space: nowrap; }
+
+/* Study2: three-source cards + publisher-style charts */
+.bm-sources-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.bm-sources-3 .bm-scope { font-size: 14px; }
+.bm-sources-3 .bm-pair b { font-size: 21px; }
+.bm-sources-3 .bm-cagr { padding: 12px 14px; }
+.bm-sources-3 .bm-cagr b { font-size: 22px; }
+.bm-chart-card { margin-bottom: 16px; }
+.bm-chart-title { margin: 0 0 2px; font-size: 22px; font-weight: 800; color: #1F1A3A; }
+.bm-chart-foot { display: flex; justify-content: space-between; gap: 16px; align-items: flex-end; font-size: 12.5px; color: var(--muted); margin-top: 6px; flex-wrap: wrap; }
+.snap { background: #DCE6F2; border-radius: var(--radius); padding: 12px; margin-bottom: 16px; box-shadow: var(--shadow); }
+.snap-title { font-size: 18px; font-weight: 700; color: #2B2547; padding: 4px 8px 10px; }
+.snap-body { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 12px; }
+.snap-chart { background: #fff; border-radius: 12px; display: grid; grid-template-columns: 170px 1fr; align-items: center; padding: 10px 16px; }
+.snap-cagr { display: flex; flex-direction: column; align-items: center; font-size: 17px; font-weight: 600; color: #2B2547; gap: 4px; }
+.snap-cagr b { font-size: 44px; color: #B3261E; line-height: 1.1; margin-top: 4px; }
+.snap-bars { display: flex; flex-direction: column; align-items: center; }
+.snap-unit { font-size: 16px; font-weight: 700; color: #1F5F99; }
+.snap-table { background: #fff; border-radius: 12px; padding: 14px 0 6px 16px; }
+.snap-table-head { font-size: 22px; font-weight: 700; color: #1F5F99; padding-bottom: 8px; border-bottom: 3px solid #1F5F99; margin-right: 0; }
+.snap-table table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.snap-table td { padding: 10px 10px 10px 8px; border-bottom: 1px solid #E5E5E5; color: #2B2547; vertical-align: top; }
+.snap-table tr:nth-child(odd) td { background: #F3F3F3; }
+.snap-table td small { display: block; font-size: 12px; color: var(--accent); font-weight: 600; }
+.snap .bm-link { display: block; padding: 10px 8px 2px; }
+@media (max-width: 1100px) { .bm-sources-3, .snap-body { grid-template-columns: 1fr; } }
+@media (max-width: 760px) { .snap-chart { grid-template-columns: 1fr; } }

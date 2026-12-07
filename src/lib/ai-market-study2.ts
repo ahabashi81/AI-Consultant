@@ -39,14 +39,6 @@ export const benchmarkSources: BenchmarkSource[] = [
     url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA", site: "marketsandmarkets.com", kind: "market",
   },
   {
-    id: "gvr", publisher: "Grand View Research", report: "Saudi Arabia AI Market Size, Share & Trends (2026–2033)",
-    scope: "Broad AI incl. infrastructure & hardware", scopeNote: "Widest definition of the AI market",
-    color: "#E07B39",
-    points: [{ year: 2025, usdM: 9263.9, published: true }, { year: 2026, usdM: 13271.7, published: true }, { year: 2033, usdM: 102801.7, published: true }],
-    cagr: 34.0, cagrPeriod: "2026–2033", published: "Mar 2026",
-    url: "https://www.grandviewresearch.com/industry-analysis/saudi-arabia-artificial-intelligence-market-report", site: "grandviewresearch.com", kind: "market",
-  },
-  {
     id: "gov", publisher: "MarketsandMarkets", report: "Saudi Arabia AI Governance Market (2024–2029), TC 7355 SAU",
     scope: "AI governance (niche)", scopeNote: "Tools and services to govern AI: closest to our advisory offer",
     color: "#2E9E6F",
@@ -54,14 +46,6 @@ export const benchmarkSources: BenchmarkSource[] = [
     cagr: 47.1, cagrPeriod: "2024–2029", published: "Aug 2026",
     url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia", site: "marketsandmarkets.com", kind: "niche",
   },
-];
-
-// Grand View Research segment leaders (2025 shares), as published.
-export const gvrSegments = [
-  { dimension: "Component", leader: "Services", share: 36.9, note: "Services also expected to grow fastest" },
-  { dimension: "Technology", leader: "Deep learning", share: 25.5, note: "Machine vision expected to grow fastest" },
-  { dimension: "Function", leader: "Operations", share: 20.3, note: "Sales & marketing expected to grow fastest" },
-  { dimension: "End use", leader: "Healthcare", share: 17.3, note: "Automotive & transportation fastest (36.6% CAGR)" },
 ];
 
 /** Year-by-year path between published points (geometric interpolation). Points between published years are estimates. */
