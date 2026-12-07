@@ -501,3 +501,13 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .snap .bm-link { display: block; padding: 10px 8px 2px; }
 @media (max-width: 1100px) { .bm-sources-3, .snap-body { grid-template-columns: 1fr; } }
 @media (max-width: 760px) { .snap-chart { grid-template-columns: 1fr; } }
+
+.bm-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bm-mini-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.snap-mini { margin-bottom: 0; display: flex; flex-direction: column; }
+.snap-mini .snap-title { font-size: 14.5px; padding: 4px 6px 10px; }
+.snap-chart-mini { display: flex; flex-direction: column; align-items: stretch; padding: 12px 12px 4px; flex: 1; }
+.snap-chart-mini .snap-cagr { flex-direction: row; justify-content: center; align-items: baseline; gap: 8px; font-size: 13px; }
+.snap-chart-mini .snap-cagr b { font-size: 28px; margin: 0; }
+.snap-chart-mini .snap-unit { text-align: center; font-size: 12px; margin-top: 2px; }
+@media (max-width: 1100px) { .bm-mini-row, .bm-grid-2 { grid-template-columns: 1fr; } }

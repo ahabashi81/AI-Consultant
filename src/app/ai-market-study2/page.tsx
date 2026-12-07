@@ -1,40 +1,23 @@
-import { benchmarkSources, trajectory, sarFromUsdM, usdText, SAR_PER_USD, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars } from "@/components/study2-charts";
+import { benchmarkSources, trajectory, impliedCagr, sarFromUsdM, usdText, SAR_PER_USD, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { YearBars, StartEndBars, SizeBySource, Trajectories, GrowthCompare } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
 const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
-const usdMn = (v: number) => `USD ${v.toLocaleString("en-US", { maximumFractionDigits: 2 })} MN`;
 
 function Snapshot({ s, title }: { s: BenchmarkSource; title: string }) {
   const pts = sorted(s);
   const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
   const end = pts[pts.length - 1];
   return (
-    <div className="snap">
+    <div className="snap snap-mini">
       <div className="snap-title">{title}</div>
-      <div className="snap-body">
-        <div className="snap-chart">
-          <div className="snap-cagr"><span>CAGR of</span><span>{s.cagrPeriod}</span><b>{s.cagr}%</b></div>
-          <div className="snap-bars">
-            <span className="snap-unit">USD MILLION</span>
-            <StartEndBars start={start} end={end} />
-          </div>
-        </div>
-        <div className="snap-table">
-          <div className="snap-table-head">MARKET SNAPSHOT</div>
-          <table>
-            <tbody>
-              <tr><td>Market Size in {start.year}</td><td>{usdMn(start.usdM)}<small>{sarFromUsdM(start.usdM)}</small></td></tr>
-              <tr><td>Market Forecast in {end.year}</td><td>{usdMn(end.usdM)}<small>{sarFromUsdM(end.usdM)}</small></td></tr>
-              <tr><td>CAGR</td><td>{s.cagr}%</td></tr>
-              <tr><td>Forecast Period</td><td>{s.cagrPeriod}</td></tr>
-              <tr><td>Units Considered</td><td>Value (USD MN)</td></tr>
-            </tbody>
-          </table>
-        </div>
+      <div className="snap-chart snap-chart-mini">
+        <div className="snap-cagr"><span>CAGR {s.cagrPeriod}</span><b>{s.cagr}%</b></div>
+        <span className="snap-unit">USD MILLION</span>
+        <StartEndBars start={start} end={end} height={220} />
       </div>
       <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">Source: {s.site} · {s.published}</a>
     </div>
@@ -45,7 +28,9 @@ export default function AiMarketStudy2() {
   const imarc = benchmarkSources.find((s) => s.id === "imarc")!;
   const mnm = benchmarkSources.find((s) => s.id === "mnm")!;
   const gov = benchmarkSources.find((s) => s.id === "gov")!;
-  const imarcPts = sorted(imarc);
+  const at = (x: BenchmarkSource, y: number) => x.points.find((p) => p.year === y)?.usdM;
+  const govPts = sorted(gov);
+  const govFirst = govPts[0], govLast = govPts[govPts.length - 1];
 
   return (
     <div className="cco">
@@ -83,18 +68,55 @@ export default function AiMarketStudy2() {
           })}
         </div>
 
-        <div className="card bm-chart-card">
-          <h3 className="bm-chart-title">Saudi Arabia Artificial Intelligence Market Forecast</h3>
-          <p className="card-sub">Size, 2025–2034 (USD Million) · {sarFromUsdM(imarcPts[0].usdM)} in {imarcPts[0].year} to {sarFromUsdM(imarcPts[imarcPts.length - 1].usdM)} in {imarcPts[imarcPts.length - 1].year} · {imarc.cagr}% CAGR {imarc.cagrPeriod}</p>
-          <YearBars data={trajectory(imarc, 2025, 2034)} color="#2F6FAE" />
-          <div className="bm-chart-foot">
-            <span>Published: 2025, 2026 and 2034. Years in between follow the published growth rate. The report also splits the market into narrow/weak and general/strong AI but does not publish the split as numbers.</span>
-            <a className="bm-link" href={imarc.url} target="_blank" rel="noreferrer">Source: {imarc.site} · {imarc.published}</a>
+        <div className="bm-grid">
+          <div className="card">
+            <h3 className="card-title">Market size in 2026 by source</h3>
+            <p className="card-sub">Same year, two scopes: the gap is the definition of the market</p>
+            <SizeBySource data={[imarc, mnm].map((s) => ({ name: s.publisher, scope: s.scope, usdM: at(s, 2026)!, color: s.color }))} />
+          </div>
+          <div className="card">
+            <h3 className="card-title">Projected growth to 2034</h3>
+            <p className="card-sub">SAR billions, log scale · large dots are published values, small dots are estimates between them</p>
+            <Trajectories from={2025} to={2034} series={[imarc, mnm].map((s) => ({ key: s.id, name: s.publisher, color: s.color, points: trajectory(s, 2025, 2034) }))} />
           </div>
         </div>
 
-        <Snapshot s={gov} title="SAUDI ARABIA Artificial Intelligence (AI) Governance Market (2024-2029): Size and Share" />
-        <Snapshot s={mnm} title="Saudi Arabia Artificial Intelligence (AI) Market (2026-2031): Size and Share" />
+        <div className="bm-grid bm-grid-2">
+          <div className="card">
+            <h3 className="card-title">Annual growth rate (CAGR) by source</h3>
+            <p className="card-sub">As stated by each publisher</p>
+            <GrowthCompare data={benchmarkSources.map((s) => ({ name: s.kind === "niche" ? "AI governance" : s.id === "mnm" ? "Enterprise AI" : "Core AI", stated: s.cagr, implied: impliedCagr(s), color: s.color }))} />
+          </div>
+          <div className="card bm-gov">
+            <h3 className="card-title">AI governance: the advisory niche</h3>
+            <p className="card-sub">{gov.publisher} · {gov.published}</p>
+            <div className="bm-gov-bars">
+              {[govFirst, govLast].map((p) => (
+                <div key={p.year} className="bm-gov-col">
+                  <b>{sarFromUsdM(p.usdM)}</b>
+                  <div className="bm-gov-bar" style={{ height: `${(p.usdM / govLast.usdM) * 140}px` }} />
+                  <span>{p.year}</span>
+                </div>
+              ))}
+              <div className="bm-gov-mult"><b>×{(govLast.usdM / govFirst.usdM).toFixed(1)}</b><span>in 5 years</span><span className="bm-gov-cagr">{gov.cagr}% CAGR</span></div>
+            </div>
+            <p className="note">Fastest-growing of the three benchmarks. Small in value today, but it is the part of the market that buys governance frameworks, policies and compliance advice.</p>
+          </div>
+        </div>
+
+        <div className="bm-mini-row">
+          <div className="snap snap-mini">
+            <div className="snap-title">Saudi Arabia AI Market Forecast, 2025–2034</div>
+            <div className="snap-chart snap-chart-mini">
+              <div className="snap-cagr"><span>CAGR {imarc.cagrPeriod}</span><b>{imarc.cagr.toFixed(1)}%</b></div>
+              <span className="snap-unit">USD MILLION</span>
+              <YearBars data={trajectory(imarc, 2025, 2034)} color="#2F6FAE" height={220} compact />
+            </div>
+            <a className="bm-link" href={imarc.url} target="_blank" rel="noreferrer">Source: {imarc.site} · {imarc.published}</a>
+          </div>
+          <Snapshot s={gov} title="Saudi Arabia AI Governance Market (2024–2029)" />
+          <Snapshot s={mnm} title="Saudi Arabia AI Market (2026–2031)" />
+        </div>
       </section>
     </div>
   );
