@@ -16,6 +16,7 @@ const items = [
   { href: "/sources", label: "Assumptions & sources" },
   { href: "/entities", label: "Entities in Saudi Arabia" },
   { href: "/ai-market-study", label: "AI Consultation market study" },
+  { href: "/ai-market-study2", label: "AI Consultation market study2" },
 ];
 
 export default function Nav() {
