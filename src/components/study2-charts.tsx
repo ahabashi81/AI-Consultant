@@ -1,0 +1,117 @@
+"use client";
+
+import {
+  Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis,
+} from "recharts";
+
+import { sarFromUsdM, usdText } from "@/lib/ai-market-study2";
+
+const RATE = 3.75;
+const GRID = "#E7E4F2";
+const AXIS = { fontSize: 12, fill: "#5E5878" };
+
+function Tip({ title, lines }: { title: string; lines: string[] }) {
+  return (
+    <div className="cco-tip">
+      <b>{title}</b>
+      {lines.map((l) => <span key={l}>{l}</span>)}
+    </div>
+  );
+}
+
+/** 2026 market size by source (SAR billions). */
+export function SizeBySource({ data }: { data: { name: string; scope: string; usdM: number; color: string }[] }) {
+  const rows = data.map((d) => ({ ...d, sarB: (d.usdM * RATE) / 1000 }));
+  return (
+    <div style={{ width: "100%", height: 260 }}>
+      <ResponsiveContainer>
+        <BarChart data={rows} layout="vertical" margin={{ left: 10, right: 90, top: 6, bottom: 6 }}>
+          <CartesianGrid horizontal={false} stroke={GRID} />
+          <XAxis type="number" tick={AXIS} tickFormatter={(v) => `${v}B`} axisLine={false} tickLine={false} />
+          <YAxis type="category" dataKey="name" width={150} tick={AXIS} axisLine={false} tickLine={false} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload }) => {
+            if (!active || !payload?.length) return null;
+            const d = payload[0].payload as (typeof rows)[number];
+            return <Tip title={d.name} lines={[`2026: ${sarFromUsdM(d.usdM)} (${usdText(d.usdM)})`, `Scope: ${d.scope}`]} />;
+          }} />
+          <Bar dataKey="sarB" barSize={30} radius={[0, 6, 6, 0]} isAnimationActive={false}>
+            {rows.map((d) => <Cell key={d.name} fill={d.color} />)}
+            <LabelList dataKey="usdM" position="right" formatter={(v) => sarFromUsdM(Number(v))} style={{ fontSize: 12.5, fill: "#2B2547", fontWeight: 700 }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+type Series = { key: string; name: string; color: string; points: { year: number; usdM: number; published: boolean }[] };
+
+/** Projected market size per source over time, log scale, published points marked. */
+export function Trajectories({ series, from, to }: { series: Series[]; from: number; to: number }) {
+  const years = Array.from({ length: to - from + 1 }, (_, i) => from + i);
+  const rows = years.map((year) => {
+    const row: Record<string, number | boolean | null> = { year };
+    for (const s of series) {
+      const p = s.points.find((x) => x.year === year);
+      row[s.key] = p ? (p.usdM * RATE) / 1000 : null;
+      row[`${s.key}_pub`] = p?.published ?? false;
+    }
+    return row;
+  });
+  return (
+    <div style={{ width: "100%", height: 360 }}>
+      <ResponsiveContainer>
+        <LineChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
+          <YAxis scale="log" domain={[3, 500]} ticks={[5, 10, 25, 50, 100, 250, 500]} allowDataOverflow tick={AXIS} tickFormatter={(v) => `${v}B`} axisLine={false} tickLine={false} width={48} />
+          <Tooltip content={({ active, payload, label }) => {
+            if (!active || !payload?.length) return null;
+            const lines = payload.filter((p) => p.value != null).map((p) => {
+              const s = series.find((x) => x.key === p.dataKey)!;
+              const pub = (p.payload as Record<string, boolean>)[`${s.key}_pub`];
+              const usdM = (Number(p.value) * 1000) / RATE;
+              return `${s.name}: ${sarFromUsdM(usdM)} (${usdText(usdM)})${pub ? " · published" : " · estimate"}`;
+            });
+            return <Tip title={String(label)} lines={lines} />;
+          }} />
+          <Legend wrapperStyle={{ fontSize: 12 }} />
+          {series.map((s) => (
+            <Line key={s.key} type="monotone" dataKey={s.key} name={s.name} stroke={s.color} strokeWidth={2.5} connectNulls isAnimationActive={false}
+              dot={(props) => {
+                const { cx, cy, payload, key } = props as { cx: number; cy: number; payload: Record<string, unknown>; key: string };
+                if (cx == null || cy == null || payload[s.key] == null) return <g key={key} />;
+                return payload[`${s.key}_pub`]
+                  ? <circle key={key} cx={cx} cy={cy} r={5.5} fill={s.color} stroke="#fff" strokeWidth={2} />
+                  : <circle key={key} cx={cx} cy={cy} r={2.5} fill="#fff" stroke={s.color} strokeWidth={1.5} />;
+              }} />
+          ))}
+        </LineChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Stated vs. implied CAGR per source. */
+export function GrowthCompare({ data }: { data: { name: string; stated: number; implied: number; color: string }[] }) {
+  return (
+    <div style={{ width: "100%", height: 260 }}>
+      <ResponsiveContainer>
+        <BarChart data={data} margin={{ top: 22, right: 10, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="name" tick={AXIS} axisLine={false} tickLine={false} interval={0} />
+          <YAxis tick={AXIS} tickFormatter={(v) => `${v}%`} axisLine={false} tickLine={false} width={40} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
+            if (!active || !payload?.length) return null;
+            const d = payload[0].payload as (typeof data)[number];
+            return <Tip title={String(label)} lines={[`Stated CAGR: ${d.stated.toFixed(1)}%`, `Implied by published values: ${d.implied.toFixed(1)}%`]} />;
+          }} />
+          <Bar dataKey="stated" barSize={42} radius={[6, 6, 0, 0]} isAnimationActive={false}>
+            {data.map((d) => <Cell key={d.name} fill={d.color} />)}
+            <LabelList dataKey="stated" position="top" formatter={(v) => `${Number(v).toFixed(1)}%`} style={{ fontSize: 12.5, fill: "#2B2547", fontWeight: 700 }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
