@@ -101,3 +101,44 @@ export const targetEntities = [
   { name: "Banking & financial", detail: "Banks, insurance & financial institutions", count: 65, source: "SAMA / IA" },
   { name: "Telecom & major cloud/IT", detail: "Operators and large providers", count: 40, source: "CST" },
 ];
+
+// Section 3: service offerings & pricing (Anas's packages, 9 Dec 2026). Prices are indicative estimates, not published tariffs.
+export type RefLink = { label: string; url: string };
+export const refs = {
+  sdaiaStateOfAi: { label: "SDAIA, State of AI in Saudi Arabia report (Asharq Al-Awsat coverage)", url: "https://english.aawsat.com/technology/5059010-sdaia-president-unveils-state-ai-saudi-arabia-report" },
+  mnmAi: { label: "MarketsandMarkets, Saudi Arabia AI market 2026–2031 (29.1% CAGR)", url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
+  mnmGov: { label: "MarketsandMarkets, Saudi Arabia AI governance market (47.1% CAGR)", url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
+  ncaAicc: { label: "NCA, AI Cybersecurity Controls (AICC)", url: "https://cdn.nca.gov.sa/api/files/public/upload/9ae38ab1-64b4-498e-ab30-f054d3a88adb_AI_Cybersecurity_Controls_EN.pdf" },
+} satisfies Record<string, RefLink>;
+
+export type Package = {
+  name: string; duration: string; weeksLow: number | null; weeksHigh: number | null;
+  sarLowK: number; sarHighK: number; perMonth: boolean; sar: string; usd: string;
+  scope: string; buyers: string; basis: string; refs: RefLink[]; color: string;
+};
+export const packages: Package[] = [
+  { name: "AI Maturity & Readiness Assessment", duration: "4–6 weeks", weeksLow: 4, weeksHigh: 6, sarLowK: 150, sarHighK: 300, perMonth: false,
+    sar: "SAR 150K – 300K", usd: "$40K – $80K",
+    scope: "Evaluate organizational data, technical, operating-model and governance readiness; identify quick-win, high-ROI use cases.",
+    buyers: "Mid-to-large enterprises and public / semi-public entities seeking a structured starting point (land & expand).",
+    basis: "Grounded in KSA AI readiness and adoption findings from SDAIA's State of AI report.",
+    refs: [refs.sdaiaStateOfAi], color: "#3A93D9" },
+  { name: "AI Strategy & Use-Case Roadmap", duration: "8–12 weeks", weeksLow: 8, weeksHigh: 12, sarLowK: 350, sarHighK: 750, perMonth: false,
+    sar: "SAR 350K – 750K", usd: "$93K – $200K",
+    scope: "Define a multi-year AI vision, a use-case portfolio ranked by business value and feasibility, investment phasing and KPIs.",
+    buyers: "Ministries, authorities, PIF / giga-project entities, banks and tier-1 private enterprises.",
+    basis: "Aligned with KSA enterprise AI market growth and national digital transformation priorities.",
+    refs: [refs.mnmAi], color: "#5B4BC4" },
+  { name: "AI Governance, Risk & Regulatory Compliance", duration: "8–16 weeks", weeksLow: 8, weeksHigh: 16, sarLowK: 400, sarHighK: 900, perMonth: false,
+    sar: "SAR 400K – 900K", usd: "$107K – $240K",
+    scope: "Establish AI governance structures, ethics and risk controls, data governance alignment and compliance readiness for national frameworks.",
+    buyers: "Regulated entities, financial institutions and organizations closing governance or compliance gaps.",
+    basis: "Anchored in Saudi AI governance market growth and the national frameworks from SDAIA and NCA.",
+    refs: [refs.mnmGov, refs.ncaAicc], color: "#2E9E6F" },
+  { name: "Executive AI Advisory Retainer", duration: "Monthly / quarterly", weeksLow: null, weeksHigh: null, sarLowK: 45, sarHighK: 90, perMonth: true,
+    sar: "SAR 45K – 90K", usd: "$12K – $24K",
+    scope: "Ongoing strategic counsel for AI committees, vendor / RFP technical evaluation, architecture oversight and executive decision support.",
+    buyers: "CxOs, AI steering committees and transformation leaders needing continuous independent advice.",
+    basis: "Structured as a vendor-agnostic advisory retainer.",
+    refs: [], color: "#B5468F" },
+];

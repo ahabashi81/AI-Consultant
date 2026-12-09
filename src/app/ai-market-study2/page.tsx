@@ -1,9 +1,9 @@
-import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, refs, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
-const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }];
+const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "offerings", label: "Service offerings & pricing" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -110,6 +110,72 @@ export default function AiMarketStudy2() {
             <h3 className="card-title">Target entities by sector</h3>
             <p className="card-sub">All 705 large entities in Saudi Arabia · the serviceable market (SAM) targets half of them (~353)</p>
             <SectorDonut data={targetEntities} />
+          </div>
+        </div>
+      </section>
+
+      <section id="offerings" className="cco-section">
+        <h2 className="cco-h2"><span>03</span>What we sell and at what price</h2>
+        <p className="cco-lead">Four core advisory packages, from a fast entry assessment to an ongoing executive retainer. Prices in Saudi riyals (SAR), with US dollars below; all prices are indicative estimates.</p>
+
+        <div className="pk-grid">
+          {packages.map((p, i) => (
+            <div key={p.name} className="pk-card" style={{ "--c": p.color } as React.CSSProperties}>
+              <div className="pk-head">
+                <span className="pk-num">{String(i + 1).padStart(2, "0")}</span>
+                <span className="pk-dur">{p.duration}</span>
+              </div>
+              <h3>{p.name}</h3>
+              <div className="pk-price"><b>{p.sar}{p.perMonth && <span> / month</span>}</b><small>{p.usd}{p.perMonth ? " per month" : ""}</small><em>Indicative estimate</em></div>
+              <dl>
+                <dt>Scope</dt><dd>{p.scope}</dd>
+                <dt>Target buyers</dt><dd>{p.buyers}</dd>
+                <dt>Basis</dt>
+                <dd>{p.basis}{p.refs.length > 0 && <span className="pk-refs">{p.refs.map((r) => <a key={r.url} href={r.url} target="_blank" rel="noreferrer">{r.label} ↗</a>)}</span>}{p.refs.length === 0 && <span className="pk-noref">No published reference</span>}</dd>
+              </dl>
+            </div>
+          ))}
+        </div>
+
+        <div className="card pk-compare">
+          <h3 className="card-title">Price range by package</h3>
+          <p className="card-sub">Indicative SAR range per engagement, on one scale</p>
+          <div className="pk-rows">
+            {packages.filter((p) => !p.perMonth).map((p) => {
+              const max = 1000;
+              return (
+                <div key={p.name} className="pk-row" style={{ "--c": p.color } as React.CSSProperties}>
+                  <span className="pk-row-name">{p.name}<small>{p.duration}</small></span>
+                  <div className="pk-track">
+                    <div className="pk-range" style={{ left: `${(p.sarLowK / max) * 100}%`, width: `${((p.sarHighK - p.sarLowK) / max) * 100}%` }} />
+                  </div>
+                  <span className="pk-row-val"><b>{p.sar}</b><small>{p.usd}</small></span>
+                </div>
+              );
+            })}
+            <div className="pk-scale"><span /><div><i>SAR 0</i><i>250K</i><i>500K</i><i>750K</i><i>1M</i></div><span /></div>
+          </div>
+          {packages.filter((p) => p.perMonth).map((p) => (
+            <div key={p.name} className="pk-retainer" style={{ "--c": p.color } as React.CSSProperties}><span>Plus, ongoing</span><b>{p.name}</b><em>{p.sar} per month</em><small>{p.usd} per month</small></div>
+          ))}
+        </div>
+
+        <div className="pk-note">
+          <h3>Sources &amp; pricing basis</h3>
+          <div className="pk-note-grid">
+            <div>
+              <b>Regulatory and market demand references</b>
+              <ul>
+                <li><a href={refs.sdaiaStateOfAi.url} target="_blank" rel="noreferrer">{refs.sdaiaStateOfAi.label}</a></li>
+                <li><a href={refs.ncaAicc.url} target="_blank" rel="noreferrer">{refs.ncaAicc.label}</a></li>
+                <li><a href={refs.mnmAi.url} target="_blank" rel="noreferrer">{refs.mnmAi.label}</a></li>
+                <li><a href={refs.mnmGov.url} target="_blank" rel="noreferrer">{refs.mnmGov.label}</a></li>
+              </ul>
+            </div>
+            <div>
+              <b>Pricing note</b>
+              <p>There is no official published price list for AI consulting in Saudi Arabia. All SAR ranges above are indicative commercial estimates based on engagement scope, duration and target unit economics.</p>
+            </div>
           </div>
         </div>
       </section>
