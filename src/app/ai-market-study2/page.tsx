@@ -126,8 +126,7 @@ export default function AiMarketStudy2() {
                 <span className="pk-dur">{p.duration}</span>
               </div>
               <h3>{p.name}</h3>
-              <div className="pk-price"><b>{p.sar}</b><small>{p.usd}</small><em>Indicative estimate</em></div>
-              <p className="pk-sum">{p.summary}</p>
+              <div className="pk-price"><b>{p.sar}</b><small>{p.usd}</small></div>
               <div className="pk-target"><span>Target</span><b>{p.target}</b></div>
             </div>
           ))}
