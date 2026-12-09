@@ -81,16 +81,17 @@ export const sarFromUsdM = (usdM: number) => {
 export const usdText = (usdM: number) => (usdM >= 1000 ? `$${(usdM / 1000).toFixed(2)}B` : `$${usdM.toFixed(2)}M`);
 
 // Section 2: market sizing for the AI consulting unit (Anas's figures, 9 Dec 2026). SAR primary, USD as given.
-export const sizingBase = { sarB: 13.4, usdB: 3.57, label: "Saudi enterprise AI market, 2026", sourceId: "mnm" };
+// 2027 = 2026 published value ($3.57B) grown one year at the published 29.1% CAGR.
+export const sizingBase = { sarB: 17.28, usdB: 4.61, label: "Saudi enterprise AI market, 2027 (2026 value of $3.57B grown at 29.1%)", sourceId: "mnm" };
 
 export type SizingTier = { tier: "TAM" | "SAM" | "SOM"; name: string; sar: string; usd: string; definition: string; basis: string; color: string };
 export const sizingTiers: SizingTier[] = [
-  { tier: "TAM", name: "Total AI consulting market in Saudi Arabia, 2026", sar: "SAR 1.34B – 2.01B", usd: "$357M – $536M", definition: "All spending on AI consulting across the Kingdom.", basis: "10%–15% of the SAR 13.40B enterprise AI market", color: "#382E68" },
-  { tier: "SAM", name: "Serviceable market: our target segment", sar: "SAR 525M – 825M", usd: "$140M – $220M", definition: "Large government, semi-government, banking, telecom and large private entities.", basis: "~600–750 large entities", color: "#5B4BC4" },
-  { tier: "SOM", name: "Realistic first-year target", sar: "SAR 5.63M – 11.25M", usd: "$1.5M – $3.0M", definition: "What Nabeh can win in the first 12 months.", basis: "8 to 15 consulting contracts", color: "#8A72FB" },
+  { tier: "TAM", name: "Total AI consulting market in Saudi Arabia, 2027", sar: "SAR 1.73B – 2.59B", usd: "$461M – $691M", definition: "All spending on AI consulting across the Kingdom.", basis: "10%–15% of the SAR 17.28B enterprise AI market", color: "#382E68" },
+  { tier: "SAM", name: "Serviceable market: our target segment", sar: "SAR 678M – 1.07B", usd: "$181M – $284M", definition: "Large government, semi-government, banking, telecom and large private entities.", basis: "705 large entities (see the chart)", color: "#5B4BC4" },
+  { tier: "SOM", name: "Realistic first-year target (2027)", sar: "SAR 5.63M – 11.25M", usd: "$1.5M – $3.0M", definition: "What Nabeh can win in the first 12 months.", basis: "8 to 15 consulting contracts", color: "#8A72FB" },
 ];
 
-// Target entities by sector (counts from the earlier study; they add up to 705).
+// Target entities by sector (counts from the earlier study; 705 in total, confirmed by Anas 9 Dec 2026).
 export const targetEntities = [
   { name: "Large private enterprises", detail: "TASI-listed & tier-1 family groups", count: 340, source: "Saudi Exchange / MC" },
   { name: "Government", detail: "Ministries, authorities & funds", count: 160, source: "DGA / my.gov.sa" },
