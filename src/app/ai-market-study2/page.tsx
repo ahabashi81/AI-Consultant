@@ -1,9 +1,9 @@
-import { benchmarkSources, trajectory, usdText, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars, GrowthOutlook } from "@/components/study2-charts";
+import { benchmarkSources, trajectory, usdText, sizingBase, sizingTiers, targetEntities, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
-const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }];
+const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -71,6 +71,45 @@ export default function AiMarketStudy2() {
                 );
               })}
             </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="sizing" className="cco-section">
+        <h2 className="cco-h2"><span>02</span>Market sizing: TAM, SAM and SOM</h2>
+        <p className="cco-lead">From the whole Saudi AI consulting market down to what Nabeh can realistically win in its first year. All values in Saudi riyals (SAR), with US dollars below (1 USD = 3.75 SAR).</p>
+
+        <div className="sz-grid">
+          <div className="card sz-funnel-card">
+            <div className="sz-base">
+              <span>Starting point</span>
+              <b>SAR {sizingBase.sarB.toFixed(2)}B</b>
+              <small>${sizingBase.usdB.toFixed(2)}B · {sizingBase.label}</small>
+            </div>
+            <div className="sz-funnel">
+              {sizingTiers.map((t, i) => (
+                <div key={t.tier} className="sz-row" style={{ "--c": t.color, "--w": `${100 - i * 12}%` } as React.CSSProperties}>
+                  <div className="sz-band-wrap">
+                    <div className="sz-band">
+                      <span className="sz-tag">{t.tier}</span>
+                      <b>{t.sar}</b>
+                      <small>{t.usd}</small>
+                    </div>
+                  </div>
+                  <div className="sz-text">
+                    <h4>{t.name}</h4>
+                    <p>{t.definition}</p>
+                    <span className="sz-basis">{t.basis}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="card">
+            <h3 className="card-title">Target entities by sector</h3>
+            <p className="card-sub">Large entities that make up the serviceable market (SAM)</p>
+            <SectorDonut data={targetEntities} />
           </div>
         </div>
       </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { sarFromUsdM, usdText } from "@/lib/ai-market-study2";
 
 const RATE = 3.75;
@@ -216,6 +216,44 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
           ))}
         </LineChart>
       </ResponsiveContainer>
+    </div>
+  );
+}
+
+const SECTOR_COLORS = ["#5B4BC4", "#E07B39", "#3A93D9", "#B5468F", "#2E9E6F"];
+
+/** Section 2: target entities by sector (donut + legend with count, share and source). */
+export function SectorDonut({ data }: { data: { name: string; detail: string; count: number; source: string }[] }) {
+  const total = data.reduce((a, d) => a + d.count, 0);
+  const rows = data.map((d, i) => ({ ...d, pct: (d.count / total) * 100, color: SECTOR_COLORS[i % SECTOR_COLORS.length] }));
+  return (
+    <div className="sz-donut">
+      <div className="sz-donut-chart">
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie data={rows} dataKey="count" nameKey="name" innerRadius="62%" outerRadius="96%" paddingAngle={2} stroke="#fff" strokeWidth={2} startAngle={90} endAngle={-270} isAnimationActive={false}>
+              {rows.map((d) => <Cell key={d.name} fill={d.color} />)}
+            </Pie>
+            <Tooltip content={({ active, payload }) => {
+              if (!active || !payload?.length) return null;
+              const d = payload[0].payload as (typeof rows)[number];
+              return <Tip title={d.name} lines={[d.detail, `${d.count} entities (${d.pct.toFixed(1)}%)`, `Source: ${d.source}`]} />;
+            }} />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="sz-donut-center"><b>{total}</b><span>target entities</span></div>
+      </div>
+      <ul className="sz-legend">
+        {rows.map((d) => (
+          <li key={d.name} style={{ "--c": d.color } as React.CSSProperties}>
+            <i />
+            <div><b>{d.name}</b><span>{d.detail} · {d.source}</span></div>
+            <strong>{d.count}</strong>
+            <em>{d.pct.toFixed(0)}%</em>
+            <div className="sz-legend-bar"><div style={{ width: `${d.pct}%` }} /></div>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
