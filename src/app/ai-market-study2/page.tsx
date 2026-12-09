@@ -1,4 +1,4 @@
-import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, sectionSources, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, serviceSources, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
@@ -151,9 +151,16 @@ export default function AiMarketStudy2() {
 
         <div className="pk-sources">
           <b>Sources</b>
-          <ul>
-            {sectionSources.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}
-          </ul>
+          <div className="pk-src-grid">
+            {serviceSources.map((g) => (
+              <div key={g.service} style={{ "--c": g.color } as React.CSSProperties}>
+                <h4>{g.service}</h4>
+                <ul>
+                  {g.links.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
     </div>

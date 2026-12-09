@@ -136,7 +136,26 @@ export const packages: Package[] = [
     target: "Government and private sector", color: "#2E9E6F" },
 ];
 
-export const sectionSources: RefLink[] = [
-  { label: "SDAIA, National AI Index (NAII) launch (Asharq Al-Awsat, Jul 2025)", url: "https://english.aawsat.com/node/5167662" },
-  refs.sdaiaStateOfAi, refs.ncaAicc, refs.mnmAi, refs.mnmGov,
+// Sources per service (searched 9 Dec 2026, English and Arabic). Only sources that support the service itself.
+export const serviceSources: { service: string; color: string; links: RefLink[] }[] = [
+  { service: "NAII Assessment & Enablement", color: "#5B4BC4", links: [
+    { label: "Asharq Al-Awsat: SDAIA launches the National AI Index to measure government AI readiness", url: "https://english.aawsat.com/node/5167662" },
+    { label: "Sabq (Arabic): SDAIA launches the National AI Index for government entities", url: "https://sabq.org/article/nbgCh-A" },
+    { label: "OECD.AI: National AI Index (NAII), Saudi Arabia", url: "https://oecd.ai/en/dashboards/policy-initiatives/national-ai-index-naii" },
+  ] },
+  { service: "AI Maturity & Readiness Assessment", color: "#3A93D9", links: [
+    { label: "Riyadh Daily: SDAIA launches the AI Adoption Framework", url: "https://alriyadhdaily.com/article/35efce565c04417ba68e43f57ca667bd" },
+    { label: "PwC Middle East: Saudi Arabia AI maturity and value", url: "https://pwc.com/m1/en/publications/saudi-arabia-ai-maturity-value.html" },
+    refs.sdaiaStateOfAi,
+  ] },
+  { service: "AI Strategy & Use-Case Roadmap", color: "#E07B39", links: [
+    { label: "Saudipedia: National Strategy for Data and AI (NSDAI)", url: "https://saudipedia.com/en/national-strategy-for-data-and-ai-nsdai" },
+    { label: "SDAIA: National Strategy for Data and AI (PDF, via OECD.AI)", url: "https://wp.oecd.ai/app/uploads/2021/12/Saudi_Arabia_National_Strategy_for_Data_and_AI_2020.pdf" },
+  ] },
+  { service: "AI Risk Framework Enablement", color: "#2E9E6F", links: [
+    { label: "Arab News: Saudi Arabia strengthens AI governance with a unified risk framework", url: "https://www.arabnews.com/article/saudi-arabia-strengthens-ai-governance-with-unified-risk-framework-3003753" },
+    { label: "Sabq (Arabic): SDAIA launches the National AI Risk Management Framework", url: "https://sabq.org/article/EyvTiJK" },
+    { label: "Baker McKenzie: SDAIA AI Ethics Principles 2.0", url: "https://insightplus.bakermckenzie.com/bm/data-technology/saudi-arabia-saudi-data-and-artificial-intelligence-authority-reveals-ai-ethics-principles-20" },
+    refs.ncaAicc,
+  ] },
 ];
