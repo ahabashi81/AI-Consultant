@@ -567,3 +567,5 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sz-legend-bar div{height:100%;background:var(--c);border-radius:4px}
 @media (max-width:1100px){.sz-grid{grid-template-columns:1fr}}
 @media (max-width:640px){.sz-row{grid-template-columns:1fr}}
+.bm-outlook-range b{color:var(--ink)}
+.bm-outlook-range small{display:block;font-size:11px;color:var(--muted);margin-top:2px}

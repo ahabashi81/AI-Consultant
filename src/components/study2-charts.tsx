@@ -1,7 +1,7 @@
 "use client";
 
 import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { sarFromUsdM, usdText } from "@/lib/ai-market-study2";
+import { sarFromUsdM, usdText, sarText } from "@/lib/ai-market-study2";
 
 const RATE = 3.75;
 const GRID = "#E7E4F2";
@@ -18,24 +18,40 @@ function Tip({ title, lines }: { title: string; lines: string[] }) {
 
 type YearPoint = { year: number; usdM: number; published: boolean };
 
+/** Bar-top label: SAR large, USD small beneath. */
+function sarUsdLabel(fill: string, size = 14) {
+  const SarUsdLabel = (props: unknown) => {
+    const { x, y, width, value } = props as { x: number; y: number; width: number; value: number | null };
+    if (value == null) return null;
+    const cx = Number(x) + Number(width) / 2;
+    return (
+      <text x={cx} y={Number(y) - 22} textAnchor="middle">
+        <tspan x={cx} fontSize={size} fontWeight={800} fill={fill}>{sarText(Number(value))}</tspan>
+        <tspan x={cx} dy={15} fontSize={11} fill="#6B6785">{usdText(Number(value))}</tspan>
+      </text>
+    );
+  };
+  return SarUsdLabel;
+}
+
 /** Market size per year (USD millions on the axis, as published), labels on the first and last published years. */
 export function YearBars({ data, color, height = 340, compact = false }: { data: YearPoint[]; color: string; height?: number; compact?: boolean }) {
   const rows = data.map((d) => ({ ...d, label: d.published && (d.year === data[0].year || d.year === data[data.length - 1].year) ? d.usdM : null }));
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
-        <BarChart data={rows} margin={{ top: 28, right: 10, left: compact ? 22 : 0, bottom: 0 }}>
+        <BarChart data={rows} margin={{ top: 44, right: 24, left: compact ? 30 : 0, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis dataKey="year" tick={{ ...AXIS, fontSize: compact ? 10 : 12 }} axisLine={false} tickLine={false} interval={0} />
           <YAxis hide={compact} tick={AXIS} axisLine={false} tickLine={false} width={56} tickFormatter={(v) => Number(v).toLocaleString("en-US")} />
           <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const d = payload[0].payload as (typeof rows)[number];
-            return <Tip title={String(label)} lines={[`USD ${d.usdM.toLocaleString("en-US", { maximumFractionDigits: 1 })} million`, sarFromUsdM(d.usdM), d.published ? "Published value" : "Estimate at the published growth rate"]} />;
+            return <Tip title={String(label)} lines={[sarText(d.usdM), `${usdText(d.usdM)} (as published)`, d.published ? "Published value" : "Estimate at the published growth rate"]} />;
           }} />
           <Bar dataKey="usdM" radius={[4, 4, 0, 0]} barSize={compact ? 18 : 44} isAnimationActive={false}>
             {rows.map((d) => <Cell key={d.year} fill={color} fillOpacity={d.published ? 1 : 0.75} />)}
-            <LabelList dataKey="label" position="top" formatter={(v) => (v == null ? "" : usdText(Number(v)))} style={{ fontSize: 13, fill: "#1F1A3A", fontWeight: 800 }} />
+            <LabelList dataKey="label" content={sarUsdLabel("#1F1A3A", 13)} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -52,17 +68,17 @@ export function StartEndBars({ start, end, height = 260 }: { start: YearPoint; e
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
-        <BarChart data={rows} margin={{ top: 26, right: 10, left: 10, bottom: 0 }}>
+        <BarChart data={rows} margin={{ top: 42, right: 10, left: 10, bottom: 0 }}>
           <XAxis dataKey="year" tick={{ fontSize: 15, fill: "#2B2547", fontWeight: 700 }} axisLine={{ stroke: "#B9B4CC" }} tickLine={false} />
           <YAxis hide domain={[0, "dataMax"]} />
           <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const d = payload[0].payload as (typeof rows)[number];
-            return <Tip title={String(label)} lines={[`USD ${d.usdM.toLocaleString("en-US")} million (${usdText(d.usdM)})`, sarFromUsdM(d.usdM)]} />;
+            return <Tip title={String(label)} lines={[sarText(d.usdM), `${usdText(d.usdM)} (as published)`]} />;
           }} />
           <Bar dataKey="usdM" barSize={56} isAnimationActive={false}>
             {rows.map((d) => <Cell key={d.year} fill={d.fill} />)}
-            <LabelList dataKey="usdM" position="top" formatter={(v) => usdText(Number(v))} style={{ fontSize: 14, fontWeight: 800, fill: "#4A4560" }} />
+            <LabelList dataKey="usdM" content={sarUsdLabel("#2B2547", 15)} />
           </Bar>
         </BarChart>
       </ResponsiveContainer>
@@ -167,10 +183,10 @@ export function GrowthCompare({ data }: { data: { name: string; stated: number; 
   );
 }
 
-type OSeries = { key: string; name: string; color: string; points: { year: number; usdM: number; published: boolean }[] };
+type OSeries = { key: string; name: string; color: string; points: { year: number; usdM: number; published: boolean }[]; labelBelow?: boolean };
 
 const usdShort = (usdM: number) => (usdM >= 1000 ? `$${(usdM / 1000).toFixed(2)}B` : `$${usdM.toFixed(2)}M`);
-const axisUsd = (usdM: number) => (usdM >= 1000 ? `$${usdM / 1000}B` : `$${usdM}M`);
+const axisSar = (sarM: number) => (sarM >= 1000 ? `SAR ${sarM / 1000}B` : `SAR ${sarM}M`);
 
 /** Market size over time by market (USD, log scale), published points marked and labelled. */
 export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSeries[]; from: number; to: number; height?: number }) {
@@ -179,7 +195,7 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
     const row: Record<string, number | boolean | null> = { year };
     for (const s of series) {
       const p = s.points.find((x) => x.year === year);
-      row[s.key] = p ? p.usdM : null;
+      row[s.key] = p ? p.usdM * RATE : null; // SAR millions
       row[`${s.key}_pub`] = p?.published ?? false;
     }
     return row;
@@ -187,16 +203,16 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
-        <LineChart data={rows} margin={{ top: 26, right: 34, left: 4, bottom: 0 }}>
+        <LineChart data={rows} margin={{ top: 40, right: 40, left: 4, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
           <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
-          <YAxis scale="log" domain={[5, 100000]} ticks={[10, 100, 1000, 10000, 100000]} allowDataOverflow tick={AXIS} tickFormatter={(v) => axisUsd(Number(v))} axisLine={false} tickLine={false} width={56} />
+          <YAxis scale="log" domain={[20, 200000]} ticks={[100, 1000, 10000, 100000]} allowDataOverflow tick={AXIS} tickFormatter={(v) => axisSar(Number(v))} axisLine={false} tickLine={false} width={74} />
           <Tooltip content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const lines = payload.filter((p) => p.value != null).map((p) => {
               const s = series.find((x) => x.key === p.dataKey)!;
               const pub = (p.payload as Record<string, boolean>)[`${s.key}_pub`];
-              return `${s.name}: ${usdShort(Number(p.value))}${pub ? " · published" : " · estimate"}`;
+              return `${s.name}: ${sarText(Number(p.value) / RATE)} (${usdShort(Number(p.value) / RATE)})${pub ? " · published" : " · estimate"}`;
             });
             return <Tip title={String(label)} lines={lines} />;
           }} />
@@ -206,10 +222,20 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
                 const { cx, cy, payload, key } = props as { cx: number; cy: number; payload: Record<string, unknown>; key: string };
                 if (cx == null || cy == null || payload[s.key] == null) return <g key={key} />;
                 if (!payload[`${s.key}_pub`]) return <circle key={key} cx={cx} cy={cy} r={2.5} fill="#fff" stroke={s.color} strokeWidth={1.5} />;
+                // Keep two-line labels apart: labels go below the line when the series asks for it,
+                // and neighbouring published points (one year apart) lean away from each other.
+                const year = Number(payload.year);
+                const pubYears = s.points.filter((p) => p.published).map((p) => p.year);
+                const anchor = year === from ? "start" : pubYears.includes(year + 1) ? "end" : pubYears.includes(year - 1) ? "start" : "middle";
+                const lx = anchor === "start" ? cx - 4 : anchor === "end" ? cx + 4 : cx;
+                const below = s.labelBelow;
                 return (
                   <g key={key}>
                     <circle cx={cx} cy={cy} r={6} fill={s.color} stroke="#fff" strokeWidth={2} />
-                    <text x={cx} y={cy - 12} textAnchor="middle" fontSize={12} fontWeight={800} fill={s.color}>{usdShort(Number(payload[s.key]))}</text>
+                    <text x={lx} y={below ? cy + 22 : cy - 24} textAnchor={anchor}>
+                      <tspan x={lx} fontSize={12.5} fontWeight={800} fill={s.color}>{sarText(Number(payload[s.key]) / RATE)}</tspan>
+                      <tspan x={lx} dy={13} fontSize={10.5} fill="#6B6785">{usdShort(Number(payload[s.key]) / RATE)}</tspan>
+                    </text>
                   </g>
                 );
               }} />

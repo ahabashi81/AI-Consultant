@@ -1,4 +1,4 @@
-import { benchmarkSources, trajectory, usdText, sizingBase, sizingTiers, targetEntities, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
@@ -24,7 +24,7 @@ export default function AiMarketStudy2() {
 
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>01</span>KSA AI market benchmarks</h2>
-        <p className="cco-lead">Three published market reports: the core AI software &amp; services market, the enterprise AI market, and the AI governance market. Values in US dollars as published (M = million, B = billion).</p>
+        <p className="cco-lead">Three published market reports: the core AI software &amp; services market, the enterprise AI market, and the AI governance market. Values in Saudi riyals (SAR), with the published US dollar values below (1 USD = 3.75 SAR; M = million, B = billion).</p>
 
         <div className="bm-sources bm-sources-3">
           {benchmarkSources.map((s) => {
@@ -49,11 +49,11 @@ export default function AiMarketStudy2() {
         <div className="card bm-outlook">
           <div className="bm-outlook-head">
             <h3 className="card-title">Growth outlook by market</h3>
-            <p className="card-sub">Market size in US dollars (M = million, B = billion), log scale · large dots are published values, small dots are estimates between them</p>
+            <p className="card-sub">Market size in SAR (M = million, B = billion), log scale · large dots are published values, small dots are estimates between them</p>
           </div>
           <div className="bm-outlook-body">
             <div className="bm-outlook-chart">
-              <GrowthOutlook from={2024} to={2034} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectory(s, 2024, 2034) }))} />
+              <GrowthOutlook from={2024} to={2034} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectory(s, 2024, 2034), labelBelow: s.id === "imarc" }))} />
             </div>
             <div className="bm-outlook-side">
               <span className="bm-outlook-k">Annual growth rate (CAGR)</span>
@@ -66,7 +66,7 @@ export default function AiMarketStudy2() {
                     <div className="bm-outlook-name"><i />{s.scope}</div>
                     <div className="bm-outlook-val"><b>{s.cagr.toFixed(1)}%</b><span>{s.cagrPeriod}</span></div>
                     <div className="bm-outlook-track"><div style={{ width: `${(s.cagr / maxCagr) * 100}%` }} /></div>
-                    <div className="bm-outlook-range">{usdText(start.usdM)} ({start.year}) → {usdText(end.usdM)} ({end.year})</div>
+                    <div className="bm-outlook-range"><b>{sarText(start.usdM)}</b> ({start.year}) → <b>{sarText(end.usdM)}</b> ({end.year})<small>{usdText(start.usdM)} → {usdText(end.usdM)}</small></div>
                   </div>
                 );
               })}

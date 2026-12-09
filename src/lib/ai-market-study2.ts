@@ -79,6 +79,8 @@ export const sarFromUsdM = (usdM: number) => {
   return v >= 1000 ? `SAR ${(v / 1000).toFixed(2)}B` : `SAR ${v.toFixed(1)}M`;
 };
 export const usdText = (usdM: number) => (usdM >= 1000 ? `$${(usdM / 1000).toFixed(2)}B` : `$${usdM.toFixed(2)}M`);
+/** SAR equivalent of a USD-millions value, short form (e.g. SAR 16.40B, SAR 36.90M). */
+export const sarText = (usdM: number) => { const m = usdM * SAR_PER_USD; return m >= 1000 ? `SAR ${(m / 1000).toFixed(2)}B` : `SAR ${m.toFixed(2)}M`; };
 
 // Section 2: market sizing for the AI consulting unit (Anas's figures, 9 Dec 2026). SAR primary, USD as given.
 // 2027 = 2026 published value ($3.57B) grown one year at the published 29.1% CAGR.
