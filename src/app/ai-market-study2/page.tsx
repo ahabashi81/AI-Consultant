@@ -108,7 +108,7 @@ export default function AiMarketStudy2() {
 
           <div className="card">
             <h3 className="card-title">Target entities by sector</h3>
-            <p className="card-sub">Large entities that make up the serviceable market (SAM)</p>
+            <p className="card-sub">All 705 large entities in Saudi Arabia · the serviceable market (SAM) targets half of them (~353)</p>
             <SectorDonut data={targetEntities} />
           </div>
         </div>

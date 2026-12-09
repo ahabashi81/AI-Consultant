@@ -87,7 +87,7 @@ export const sizingBase = { sarB: 17.28, usdB: 4.61, label: "Saudi enterprise AI
 export type SizingTier = { tier: "TAM" | "SAM" | "SOM"; name: string; sar: string; usd: string; definition: string; basis: string; color: string };
 export const sizingTiers: SizingTier[] = [
   { tier: "TAM", name: "Total AI consulting market in Saudi Arabia, 2027", sar: "SAR 1.73B – 2.59B", usd: "$461M – $691M", definition: "All spending on AI consulting across the Kingdom.", basis: "10%–15% of the SAR 17.28B enterprise AI market", color: "#382E68" },
-  { tier: "SAM", name: "Serviceable market: our target segment", sar: "SAR 678M – 1.07B", usd: "$181M – $284M", definition: "Large government, semi-government, banking, telecom and large private entities.", basis: "705 large entities (see the chart)", color: "#5B4BC4" },
+  { tier: "SAM", name: "Serviceable market: our target segment", sar: "SAR 339M – 533M", usd: "$90M – $142M", definition: "Half of the large government, semi-government, banking, telecom and private entities: those Nabeh can realistically reach.", basis: "~353 entities: half of the 705", color: "#5B4BC4" },
   { tier: "SOM", name: "Realistic first-year target (2027)", sar: "SAR 5.63M – 11.25M", usd: "$1.5M – $3.0M", definition: "What Nabeh can win in the first 12 months.", basis: "8 to 15 consulting contracts", color: "#8A72FB" },
 ];
 
