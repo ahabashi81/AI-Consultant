@@ -613,3 +613,10 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .pk-retainer em{font-style:normal;font-weight:800;color:var(--c);font-size:15px}
 .pk-retainer small{color:var(--muted);font-size:12px}
 .pk-price b span{display:block;font-size:13px;margin-top:2px}
+.pk-sum{margin:0;font-size:14px;line-height:1.55;color:#3D3758;flex:1}
+.pk-target{display:flex;flex-direction:column;gap:2px;border-top:1px solid #EFEDF7;padding-top:10px}
+.pk-target span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.pk-target b{font-size:14px;color:var(--c)}
+.pk-sources{margin-top:16px;padding:14px 18px;background:#fff;border-radius:var(--radius);border:1px solid #ECE9F6}
+.pk-sources b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.pk-sources ul{margin:8px 0 0;padding-left:18px;font-size:13.5px;line-height:1.7}
