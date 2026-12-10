@@ -1,5 +1,5 @@
 import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars, GrowthOutlook, SectorDonut, CostDonut } from "@/components/study2-charts";
+import { YearBars, StartEndBars, GrowthOutlook, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
@@ -11,8 +11,8 @@ export default function AiMarketStudy2() {
   const coreMonthly = team.filter((t) => t.kind === "core").reduce((a, t) => a + t.monthlySar, 0);
   const onDemand = team.filter((t) => t.kind === "ondemand");
   const onDemandEach = onDemand[0]?.monthlySar ?? 0;
+  const onDemandAll = onDemand.reduce((a, t) => a + t.monthlySar, 0);
   const onDemandYear = onDemand.reduce((a, t) => a + annualCost(t), 0);
-  const totalYear = coreMonthly * 12 + onDemandYear;
   const utilPct = Math.round(ON_DEMAND_UTILIZATION * 100);
   const maxCagr = Math.max(...benchmarkSources.map((s) => s.cagr));
 
@@ -167,25 +167,34 @@ export default function AiMarketStudy2() {
       <section id="team" className="cco-section">
         <h2 className="cco-h2"><span>04</span>Team &amp; initial operating costs</h2>
 
-        <div className="tm-stats">
+        <div className="tm-stats tm-stats-4">
           <div className="tm-stat" style={{ "--c": "#5B4BC4" } as React.CSSProperties}>
+            <span>Core team · per month</span><b>{sarK(coreMonthly)}</b><small>{usdK(coreMonthly)}</small>
+            <em>Lead full time + PM and BA at 25%</em>
+          </div>
+          <div className="tm-stat" style={{ "--c": "#382E68" } as React.CSSProperties}>
             <span>Core team · per year</span><b>{sarK(coreMonthly * 12)}</b><small>{usdK(coreMonthly * 12)}</small>
-            <em>{sarK(coreMonthly)} per month: Lead full time + PM and BA at 25%</em>
+            <em>{sarK(coreMonthly)} × 12 months</em>
           </div>
           <div className="tm-stat" style={{ "--c": "#E07B39" } as React.CSSProperties}>
-            <span>On-demand experts · per year</span><b>{sarK(onDemandYear)}</b><small>{usdK(onDemandYear)}</small>
-            <em>{onDemand.length} experts × {sarK(onDemandEach)} per month, used {utilPct}% of the time</em>
+            <span>On-demand expert · per month</span><b>{sarK(onDemandEach)}</b><small>{usdK(onDemandEach)}</small>
+            <em>Only when engaged · up to {sarK(onDemandAll)} if all {onDemand.length} are active</em>
           </div>
-          <div className="tm-stat tm-total" style={{ "--c": "#2B2547" } as React.CSSProperties}>
-            <span>Estimated total · per year</span><b>≈ {sarK(totalYear)}</b><small>{usdK(totalYear)}</small>
-            <em>≈ {sarK(totalYear / 12)} per month on average</em>
+          <div className="tm-stat" style={{ "--c": "#B5541A" } as React.CSSProperties}>
+            <span>On-demand experts · per year</span><b>{sarK(onDemandYear)}</b><small>{usdK(onDemandYear)}</small>
+            <em>{onDemand.length} experts × {sarK(onDemandEach)} × 12 months, used {utilPct}% of the time</em>
           </div>
         </div>
 
         <div className="card tm-card">
-          <h3 className="card-title">Where the annual cost goes</h3>
-          <p className="card-sub">Estimated cost per role per year, in SAR with US dollars below · on-demand experts at {utilPct}% use</p>
-          <CostDonut data={team.map((t) => ({ role: t.role, value: annualCost(t), kind: t.kind }))} />
+          <div className="tm-card-head">
+            <div>
+              <h3 className="card-title">Monthly cost by role</h3>
+              <p className="card-sub">SAR per month, with US dollars below</p>
+            </div>
+            <div className="tm-legend"><span><i style={{ background: "#5B4BC4" }} />Core team</span><span><i style={{ background: "#E07B39" }} />On-demand (when engaged)</span></div>
+          </div>
+          <TeamCostBars data={team} />
         </div>
       </section>
     </div>
