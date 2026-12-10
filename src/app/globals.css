@@ -628,3 +628,19 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .pk-src-grid li{margin-bottom:4px}
 @media (max-width:1100px){.pk-src-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.pk-src-grid{grid-template-columns:1fr}}
+/* study2 section 3 v4 */
+.pk-card .pk-sum{font-size:13px;color:var(--muted);border-top:1px solid #EFEDF7;padding-top:10px;margin-top:2px}
+.pk-bench{margin-top:16px}
+.pk-bench td{font-size:13.5px;vertical-align:top}
+.pk-bench-price{font-weight:700;color:var(--ink);white-space:normal;min-width:180px}
+.pk-important{margin-top:16px;background:#FFF8EA;border:1px solid #F2DDB0;border-left:5px solid #E0A030;border-radius:var(--radius);padding:14px 18px}
+.pk-important b{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:#8A5A00}
+.pk-important p{margin:6px 0 0;font-size:13.5px;line-height:1.6;color:#4A3F2A}
+.pk-src-sub{margin:4px 0 10px;font-size:13px;color:var(--muted)}
+.pk-src-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pk-src-list a{display:flex;flex-direction:column;gap:4px;padding:10px 12px;border:1px solid #ECE9F6;border-radius:10px;text-decoration:none;background:#FBFAFE}
+.pk-src-list a:hover{border-color:#CFC9EA}
+.pk-src-list strong{font-size:13px;color:var(--accent,#5B4BC4)}
+.pk-src-list span{font-size:12px;color:var(--muted);line-height:1.45}
+@media (max-width:1100px){.pk-src-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.pk-src-list{grid-template-columns:1fr}}

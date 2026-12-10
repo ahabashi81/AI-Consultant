@@ -1,4 +1,4 @@
-import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, serviceSources, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, PRICE_SCALE_K, pricingBenchmarks, pricingSources, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
@@ -115,8 +115,8 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="offerings" className="cco-section">
-        <h2 className="cco-h2"><span>03</span>What we sell and at what price</h2>
-        <p className="cco-lead">Four core advisory services. Prices in Saudi riyals (SAR), with US dollars below; all prices are indicative estimates.</p>
+        <h2 className="cco-h2"><span>03</span>Four core advisory services</h2>
+        <p className="cco-lead">Four focused advisory services for government and private-sector organizations. Indicative project fee ranges in Saudi riyals (SAR), with US dollar equivalents below, based on public market benchmarks: not fixed quotations. Final fees depend on scope, deliverables, entity size and engagement depth.</p>
 
         <div className="pk-grid">
           {packages.map((p, i) => (
@@ -128,37 +128,54 @@ export default function AiMarketStudy2() {
               <h3>{p.name}</h3>
               <div className="pk-price"><b>{p.sar}</b><small>{p.usd}</small></div>
               <div className="pk-target"><span>Target</span><b>{p.target}</b></div>
+              <p className="pk-sum">{p.summary}</p>
             </div>
           ))}
         </div>
 
         <div className="card pk-compare">
           <h3 className="card-title">Price range by service</h3>
-          <p className="card-sub">Indicative SAR range per engagement, on one scale</p>
+          <p className="card-sub">Indicative SAR project fee · plotted on a shared scale up to SAR 400K</p>
           <div className="pk-rows">
             {packages.map((p) => (
               <div key={p.name} className="pk-row" style={{ "--c": p.color } as React.CSSProperties}>
-                <span className="pk-row-name">{p.name}<small>{p.duration}</small></span>
+                <span className="pk-row-name">{p.short}<small>{p.duration}</small></span>
                 <div className="pk-track">
-                  <div className="pk-range" style={{ left: `${(p.sarLowK / 1000) * 100}%`, width: `${((p.sarHighK - p.sarLowK) / 1000) * 100}%` }} />
+                  <div className="pk-range" style={{ left: `${(p.sarLowK / PRICE_SCALE_K) * 100}%`, width: `${((p.sarHighK - p.sarLowK) / PRICE_SCALE_K) * 100}%` }} />
                 </div>
-                <span className="pk-row-val"><b>{p.sar}</b><small>{p.usd}</small></span>
+                <span className="pk-row-val"><b>{p.sar}</b><small>{p.usd.replace("≈ ", "")}</small></span>
               </div>
             ))}
-            <div className="pk-scale"><span /><div><i>SAR 0</i><i>250K</i><i>500K</i><i>750K</i><i>1M</i></div><span /></div>
+            <div className="pk-scale"><span /><div><i>SAR 0</i><i>100K</i><i>200K</i><i>300K</i><i>400K</i></div><span /></div>
           </div>
+        </div>
+
+        <div className="card pk-bench">
+          <h3 className="card-title">Pricing logic &amp; market benchmarks</h3>
+          <p className="card-sub">Public reference prices inform the range; service-specific fees above are our indicative positioning for a defined consulting engagement.</p>
+          <div className="table-wrap">
+            <table>
+              <thead><tr><th>Benchmark</th><th>Public reference price</th><th>How it informs our estimate</th></tr></thead>
+              <tbody>
+                {pricingBenchmarks.map((b) => (
+                  <tr key={b.benchmark}><td><b>{b.benchmark}</b></td><td className="pk-bench-price">{b.price}</td><td>{b.informs}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="pk-important">
+          <b>Important</b>
+          <p>NAII Enablement and AI Risk Framework Enablement are specialized advisory packages. The references provide comparable assessment, strategy and governance services, but do not publish a direct, like-for-like fixed price for these exact packages. Their prices are therefore estimates, not quoted market averages. USD equivalents use the fixed conversion 1 USD = SAR 3.75. Software licenses, cloud/model usage, implementation, travel, VAT and post-project support are excluded unless included in the proposal.</p>
         </div>
 
         <div className="pk-sources">
           <b>Sources</b>
-          <div className="pk-src-grid">
-            {serviceSources.map((g) => (
-              <div key={g.service} style={{ "--c": g.color } as React.CSSProperties}>
-                <h4>{g.service}</h4>
-                <ul>
-                  {g.links.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}
-                </ul>
-              </div>
+          <p className="pk-src-sub">Reference websites used to shape the pricing benchmarks and service scope.</p>
+          <div className="pk-src-list">
+            {pricingSources.map((r) => (
+              <a key={r.url} href={r.url} target="_blank" rel="noreferrer"><strong>{r.label} ↗</strong><span>{r.note}</span></a>
             ))}
           </div>
         </div>

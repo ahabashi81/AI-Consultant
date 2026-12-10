@@ -112,50 +112,46 @@ export const refs = {
 } satisfies Record<string, RefLink>;
 
 export type Package = {
-  name: string; duration: string; sarLowK: number; sarHighK: number; sar: string; usd: string;
+  name: string; short: string; duration: string; sarLowK: number; sarHighK: number; sar: string; usd: string;
   summary: string; target: string; color: string;
 };
-// Prices: Readiness and Strategy from Anas's pricing prompt (9 Dec 2026); NAII from the feasibility study v3;
-// AI Risk Framework uses the governance & compliance range from the same prompt. All indicative estimates.
+// Section 3 content from Anas's pricing page (10 Dec 2026). Indicative project fee ranges, not quotations.
 export const packages: Package[] = [
-  { name: "NAII Assessment & Enablement", duration: "~8 weeks", sarLowK: 150, sarHighK: 350,
-    sar: "SAR 150K – 350K", usd: "$40K – $93K",
-    summary: "Assess the entity against SDAIA's National AI Index (NAII), map the evidence and build the action plan to raise its score.",
+  { name: "NAII Assessment & Enablement", short: "NAII Assessment & Enablement", duration: "6–10 weeks", sarLowK: 100, sarHighK: 250,
+    sar: "SAR 100K – 250K", usd: "≈ $27K – $67K",
+    summary: "NAII baseline, gap assessment, prioritized improvement plan, evidence and action tracking, and support to activate key requirements.",
     target: "Government sector", color: "#5B4BC4" },
-  { name: "AI Maturity & Readiness Assessment", duration: "4–6 weeks", sarLowK: 150, sarHighK: 300,
-    sar: "SAR 150K – 300K", usd: "$40K – $80K",
-    summary: "Measure data, technology, people and governance readiness for AI, and identify the quick-win use cases to start with.",
+  { name: "AI Maturity & Readiness Assessment", short: "AI Maturity & Readiness", duration: "3–6 weeks", sarLowK: 80, sarHighK: 150,
+    sar: "SAR 80K – 150K", usd: "≈ $21K – $40K",
+    summary: "Review of strategy, people, processes, data, technology and governance; maturity baseline, prioritized use cases and readiness gaps.",
     target: "Government and private sector", color: "#3A93D9" },
-  { name: "AI Strategy & Use-Case Roadmap", duration: "8–12 weeks", sarLowK: 350, sarHighK: 750,
-    sar: "SAR 350K – 750K", usd: "$93K – $200K",
-    summary: "Set the AI vision and a prioritized use-case portfolio, with phasing, investment and KPIs over several years.",
+  { name: "AI Strategy & Use-Case Roadmap", short: "AI Strategy & Roadmap", duration: "4–8 weeks", sarLowK: 120, sarHighK: 280,
+    sar: "SAR 120K – 280K", usd: "≈ $32K – $75K",
+    summary: "Prioritized use cases, business cases, target architecture, phased roadmap, investment estimates, KPIs and delivery governance.",
     target: "Government and private sector", color: "#E07B39" },
-  { name: "AI Risk Framework Enablement", duration: "8–16 weeks", sarLowK: 400, sarHighK: 900,
-    sar: "SAR 400K – 900K", usd: "$107K – $240K",
-    summary: "Build the AI risk and governance framework, controls and policies in line with SDAIA principles and NCA AI cybersecurity controls.",
+  { name: "AI Risk Framework Enablement", short: "AI Risk Framework Enablement", duration: "6–12 weeks", sarLowK: 150, sarHighK: 350,
+    sar: "SAR 150K – 350K", usd: "≈ $40K – $93K",
+    summary: "AI risk and governance baseline, policies and controls, risk classification, roles, assessment templates and implementation plan.",
     target: "Government and private sector", color: "#2E9E6F" },
 ];
+export const PRICE_SCALE_K = 400;
 
-// Sources per service (searched 9 Dec 2026, English and Arabic). Only sources that support the service itself.
-export const serviceSources: { service: string; color: string; links: RefLink[] }[] = [
-  { service: "NAII Assessment & Enablement", color: "#5B4BC4", links: [
-    { label: "Asharq Al-Awsat: SDAIA launches the National AI Index to measure government AI readiness", url: "https://english.aawsat.com/node/5167662" },
-    { label: "Sabq (Arabic): SDAIA launches the National AI Index for government entities", url: "https://sabq.org/article/nbgCh-A" },
-    { label: "OECD.AI: National AI Index (NAII), Saudi Arabia", url: "https://oecd.ai/en/dashboards/policy-initiatives/national-ai-index-naii" },
-  ] },
-  { service: "AI Maturity & Readiness Assessment", color: "#3A93D9", links: [
-    { label: "Riyadh Daily: SDAIA launches the AI Adoption Framework", url: "https://alriyadhdaily.com/article/35efce565c04417ba68e43f57ca667bd" },
-    { label: "PwC Middle East: Saudi Arabia AI maturity and value", url: "https://pwc.com/m1/en/publications/saudi-arabia-ai-maturity-value.html" },
-    refs.sdaiaStateOfAi,
-  ] },
-  { service: "AI Strategy & Use-Case Roadmap", color: "#E07B39", links: [
-    { label: "Saudipedia: National Strategy for Data and AI (NSDAI)", url: "https://saudipedia.com/en/national-strategy-for-data-and-ai-nsdai" },
-    { label: "SDAIA: National Strategy for Data and AI (PDF, via OECD.AI)", url: "https://wp.oecd.ai/app/uploads/2021/12/Saudi_Arabia_National_Strategy_for_Data_and_AI_2020.pdf" },
-  ] },
-  { service: "AI Risk Framework Enablement", color: "#2E9E6F", links: [
-    { label: "Arab News: Saudi Arabia strengthens AI governance with a unified risk framework", url: "https://www.arabnews.com/article/saudi-arabia-strengthens-ai-governance-with-unified-risk-framework-3003753" },
-    { label: "Sabq (Arabic): SDAIA launches the National AI Risk Management Framework", url: "https://sabq.org/article/EyvTiJK" },
-    { label: "Baker McKenzie: SDAIA AI Ethics Principles 2.0", url: "https://insightplus.bakermckenzie.com/bm/data-technology/saudi-arabia-saudi-data-and-artificial-intelligence-authority-reveals-ai-ethics-principles-20" },
-    refs.ncaAicc,
-  ] },
+export const pricingBenchmarks = [
+  { benchmark: "NLAI — AI Readiness Assessment", price: "From SAR 24,500", informs: "Published entry price; more extensive enterprise assessment is priced above a compact baseline." },
+  { benchmark: "NLAI — AI Strategy & Transformation Roadmap", price: "From SAR 49,500", informs: "Entry point for a scoped roadmap; our proposed range adds broader workshops, business cases and executive deliverables." },
+  { benchmark: "Shayntech — Readiness / Feasibility / Strategy", price: "$20K–60K / $30K–80K / $50K–150K", informs: "Saudi-focused article benchmarks; equivalent at 3.75 SAR/USD: SAR 75K–225K / 112.5K–300K / 187.5K–562.5K." },
+  { benchmark: "ZTABS — Riyadh assessment to strategy and deployment", price: "SAR 80K–350K+; combined engagement SAR 200K–400K", informs: "Local benchmark for focused assessment through enterprise strategy with initial production validation." },
+  { benchmark: "Master of Code — Readiness / AI Strategy", price: "$7K–35K / $15K–75K", informs: "Global market ranges: approximately SAR 26K–131K / SAR 56K–281K, supporting assessment and roadmap bands." },
+  { benchmark: "Governance / risk framework", price: "No directly comparable fixed public price found", informs: "Our SAR 150K–350K is a scope-based estimate inferred from assessment + strategy benchmarks and the additional governance/control design work." },
+];
+
+export const pricingSources: { label: string; note: string; url: string }[] = [
+  { label: "Shayntech · AI Consulting Costs in Saudi Arabia (2026)", note: "Saudi service price bands, typical project duration and cost drivers.", url: "https://shayntech.com/blog/ai-consulting-cost-saudi-arabia-2026" },
+  { label: "ZTABS · AI Consulting & Strategy in Riyadh", note: "Local Riyadh assessment-to-deployment price benchmarks.", url: "https://ztabs.co/services/ai-consulting-in-riyadh" },
+  { label: "ZTABS · AI Consulting Services", note: "Assessment, use-case discovery, roadmap and governance scope.", url: "https://ztabs.co/services/ai-consulting" },
+  { label: "NLAI · Pricing & Engagement Models", note: "Published SAR starting prices for readiness, strategy, pilot and managed partnership.", url: "https://nlaids.nl/en/pricing" },
+  { label: "DIVAI · AI Services", note: "Service model examples for strategy sessions and digital employee/automation work.", url: "https://divai.ai/services/" },
+  { label: "Open for AI · Agentic AI Consulting Pricing", note: "Pricing context for agentic AI advisory and delivery engagements.", url: "https://openforai.com/insights/agentic-ai-consulting-pricing" },
+  { label: "Master of Code Global · AI Consulting Cost (2026)", note: "Readiness, strategy and PoC price ranges, duration and typical deliverables.", url: "https://masterofcode.com/blog/ai-consulting-cost/amp" },
+  { label: "Zignuts · AI Consulting Services Cost", note: "Global benchmarks by engagement type and complexity.", url: "https://zignuts.com/blog/ai-consulting-services-cost" },
 ];
