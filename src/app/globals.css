@@ -644,3 +644,16 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .pk-src-list span{font-size:12px;color:var(--muted);line-height:1.45}
 @media (max-width:1100px){.pk-src-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.pk-src-list{grid-template-columns:1fr}}
+/* study2 section 3: collapsible benchmarks & sources */
+.pk-fold{margin-top:16px}
+.pk-fold > summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;user-select:none}
+.pk-fold > summary::-webkit-details-marker{display:none}
+.pk-fold > summary .card-title{margin:0}
+.pk-fold > summary i{flex:none;width:30px;height:30px;border-radius:50%;background:#EEEBFA;position:relative}
+.pk-fold > summary i::before,.pk-fold > summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:2px;background:#5B4BC4;border-radius:2px;transform:translate(-50%,-50%)}
+.pk-fold > summary i::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .15s}
+.pk-fold[open] > summary i::after{transform:translate(-50%,-50%) rotate(0deg)}
+.pk-fold > summary:hover i{background:#E2DDF7}
+.pk-fold[open] > summary{margin-bottom:6px}
+.pk-sources.pk-fold{padding:16px 20px}
+.pk-fold > summary .card-title{font-weight:800;font-size:17px;color:var(--ink)}
