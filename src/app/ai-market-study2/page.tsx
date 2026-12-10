@@ -3,7 +3,7 @@ import { YearBars, StartEndBars, GrowthOutlook, SectorDonut } from "@/components
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
-const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "offerings", label: "Service offerings & pricing" }];
+const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "offerings", label: "AI consulting offerings" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -115,8 +115,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="offerings" className="cco-section">
-        <h2 className="cco-h2"><span>03</span>Four core advisory services</h2>
-        <p className="cco-lead">Four focused advisory services for government and private-sector organizations. Indicative project fee ranges in Saudi riyals (SAR), with US dollar equivalents below, based on public market benchmarks: not fixed quotations. Final fees depend on scope, deliverables, entity size and engagement depth.</p>
+        <h2 className="cco-h2"><span>03</span>AI consulting offerings</h2>
 
         <div className="pk-grid">
           {packages.map((p, i) => (
@@ -131,33 +130,35 @@ export default function AiMarketStudy2() {
           ))}
         </div>
 
-        <details className="card pk-bench pk-fold">
-          <summary><span className="card-title">Pricing logic &amp; market benchmarks</span><i aria-hidden /></summary>
-          <p className="card-sub">Public reference prices inform the range; service-specific fees above are our indicative positioning for a defined consulting engagement.</p>
-          <div className="table-wrap">
-            <table>
-              <thead><tr><th>Benchmark</th><th>Public reference price</th><th>How it informs our estimate</th></tr></thead>
-              <tbody>
-                {pricingBenchmarks.map((b) => (
-                  <tr key={b.benchmark}><td><b>{b.benchmark}</b></td><td className="pk-bench-price">{b.price}</td><td>{b.informs}</td></tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </details>
-
         <div className="pk-important">
           <b>Important</b>
           <p>NAII Enablement and AI Risk Framework Enablement are specialized advisory packages. The references provide comparable assessment, strategy and governance services, but do not publish a direct, like-for-like fixed price for these exact packages. Their prices are therefore estimates, not quoted market averages. USD equivalents use the fixed conversion 1 USD = SAR 3.75. Software licenses, cloud/model usage, implementation, travel, VAT and post-project support are excluded unless included in the proposal.</p>
         </div>
 
-        <details className="pk-sources pk-fold">
-          <summary><span className="card-title">Sources</span><i aria-hidden /></summary>
-          <p className="pk-src-sub">Reference websites used to shape the pricing benchmarks and service scope.</p>
-          <div className="pk-src-list">
-            {pricingSources.map((r) => (
-              <a key={r.url} href={r.url} target="_blank" rel="noreferrer"><strong>{r.label} ↗</strong><span>{r.note}</span></a>
-            ))}
+        <details className="card pk-fold">
+          <summary><span className="card-title">Pricing logic, market benchmarks &amp; sources</span><i aria-hidden /></summary>
+          <div className="pk-fold-part">
+            <h3 className="card-title">Pricing logic &amp; market benchmarks</h3>
+            <p className="card-sub">Public reference prices inform the range; service-specific fees above are our indicative positioning for a defined consulting engagement.</p>
+            <div className="table-wrap">
+              <table>
+                <thead><tr><th>Benchmark</th><th>Public reference price</th><th>How it informs our estimate</th></tr></thead>
+                <tbody>
+                  {pricingBenchmarks.map((b) => (
+                    <tr key={b.benchmark}><td><b>{b.benchmark}</b></td><td className="pk-bench-price">{b.price}</td><td>{b.informs}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="pk-fold-part">
+            <h3 className="card-title">Sources</h3>
+            <p className="pk-src-sub">Reference websites used to shape the pricing benchmarks and service scope.</p>
+            <div className="pk-src-list">
+              {pricingSources.map((r) => (
+                <a key={r.url} href={r.url} target="_blank" rel="noreferrer"><strong>{r.label} ↗</strong><span>{r.note}</span></a>
+              ))}
+            </div>
           </div>
         </details>
       </section>

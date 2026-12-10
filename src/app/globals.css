@@ -657,3 +657,6 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .pk-fold[open] > summary{margin-bottom:6px}
 .pk-sources.pk-fold{padding:16px 20px}
 .pk-fold > summary .card-title{font-weight:800;font-size:17px;color:var(--ink)}
+.pk-fold-part{margin-top:18px;padding-top:16px;border-top:1px solid #EFEDF7}
+.pk-fold-part .card-title{font-size:15.5px}
+.pk-fold-part td{font-size:13.5px;vertical-align:top}
