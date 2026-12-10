@@ -283,3 +283,41 @@ export function SectorDonut({ data }: { data: { name: string; detail: string; co
     </div>
   );
 }
+
+const TEAM_COLORS = { core: "#5B4BC4", ondemand: "#E07B39" } as const;
+const kSar = (v: number) => `SAR ${(v / 1000).toLocaleString("en-US")}K`;
+const kUsd = (v: number) => `$${(v / 3.75 / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`;
+
+/** Section 4: monthly cost per role, core vs on-demand. */
+export function TeamCostBars({ data }: { data: { role: string; allocation: string; monthlySar: number; kind: "core" | "ondemand" }[] }) {
+  const rows = data.map((d) => ({ ...d, label: `${d.role} (${d.allocation})` }));
+  return (
+    <div style={{ width: "100%", height: rows.length * 52 + 30 }}>
+      <ResponsiveContainer>
+        <BarChart data={rows} layout="vertical" margin={{ top: 4, right: 110, left: 10, bottom: 4 }}>
+          <CartesianGrid horizontal={false} stroke={GRID} />
+          <XAxis type="number" tick={AXIS} axisLine={false} tickLine={false} tickFormatter={(v) => `${Number(v) / 1000}K`} domain={[0, 45000]} ticks={[0, 10000, 20000, 30000, 40000]} />
+          <YAxis type="category" dataKey="label" width={290} tick={{ fontSize: 12.5, fill: "#2B2547" }} axisLine={false} tickLine={false} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload }) => {
+            if (!active || !payload?.length) return null;
+            const d = payload[0].payload as (typeof rows)[number];
+            return <Tip title={d.role} lines={[`${kSar(d.monthlySar)} per month`, `${kUsd(d.monthlySar)} per month`, d.kind === "core" ? "Core team" : "On-demand, when engaged"]} />;
+          }} />
+          <Bar dataKey="monthlySar" barSize={22} radius={[0, 4, 4, 0]} isAnimationActive={false}>
+            {rows.map((d) => <Cell key={d.role} fill={TEAM_COLORS[d.kind]} />)}
+            <LabelList dataKey="monthlySar" content={(props: unknown) => {
+              const { x, y, width, height, value } = props as { x: number; y: number; width: number; height: number; value: number };
+              const lx = Number(x) + Number(width) + 8; const cy = Number(y) + Number(height) / 2;
+              return (
+                <text x={lx} y={cy - 2} textAnchor="start">
+                  <tspan x={lx} fontSize={13} fontWeight={800} fill="#1F1A3A">{kSar(Number(value))}</tspan>
+                  <tspan x={lx} dy={13} fontSize={10.5} fill="#6B6785">{kUsd(Number(value))}</tspan>
+                </text>
+              );
+            }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

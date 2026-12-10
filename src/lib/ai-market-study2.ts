@@ -155,3 +155,16 @@ export const pricingSources: { label: string; note: string; url: string }[] = [
   { label: "Master of Code Global · AI Consulting Cost (2026)", note: "Readiness, strategy and PoC price ranges, duration and typical deliverables.", url: "https://masterofcode.com/blog/ai-consulting-cost/amp" },
   { label: "Zignuts · AI Consulting Services Cost", note: "Global benchmarks by engagement type and complexity.", url: "https://zignuts.com/blog/ai-consulting-services-cost" },
 ];
+
+// Section 4: team & initial operating costs (Anas's figures, 10 Dec 2026). Monthly cost in SAR.
+export type TeamRole = { role: string; allocation: string; monthlySar: number; kind: "core" | "ondemand" };
+export const team: TeamRole[] = [
+  { role: "AI Consulting Lead", allocation: "Full time", monthlySar: 40000, kind: "core" },
+  { role: "Project Manager", allocation: "25%", monthlySar: 7000, kind: "core" },
+  { role: "Business Analyst", allocation: "25%", monthlySar: 7000, kind: "core" },
+  { role: "AI / Enterprise Solution Architect", allocation: "On-demand", monthlySar: 35000, kind: "ondemand" },
+  { role: "AI Risk, Governance & Compliance Specialist", allocation: "On-demand", monthlySar: 35000, kind: "ondemand" },
+  { role: "AI Data & Readiness Specialist", allocation: "On-demand", monthlySar: 35000, kind: "ondemand" },
+];
+export const sarK = (sar: number) => (sar >= 1_000_000 ? `SAR ${(sar / 1_000_000).toFixed(2)}M` : `SAR ${(sar / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`);
+export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 1_000_000 ? `$${(u / 1_000_000).toFixed(2)}M` : `$${(u / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`; };

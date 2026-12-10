@@ -660,3 +660,16 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .pk-fold-part{margin-top:18px;padding-top:16px;border-top:1px solid #EFEDF7}
 .pk-fold-part .card-title{font-size:15.5px}
 .pk-fold-part td{font-size:13.5px;vertical-align:top}
+/* study2 section 4: team & costs */
+.tm-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tm-stat{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);border:1px solid #ECE9F6;border-top:6px solid var(--c);padding:18px;display:flex;flex-direction:column;gap:2px}
+.tm-stat span{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tm-stat b{font-size:28px;color:var(--c);line-height:1.2;margin-top:6px}
+.tm-stat small{font-size:12.5px;color:var(--muted)}
+.tm-stat em{font-style:normal;font-size:13px;color:#3D3758;margin-top:8px}
+.tm-card{margin-top:16px}
+.tm-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.tm-legend{display:flex;gap:16px;font-size:13px;color:#3D3758}
+.tm-legend span{display:flex;align-items:center;gap:6px}
+.tm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+@media (max-width:900px){.tm-stats{grid-template-columns:1fr}}
