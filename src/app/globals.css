@@ -674,3 +674,22 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .tm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 @media (max-width:900px){.tm-stats{grid-template-columns:1fr}}
 .tm-total{background:linear-gradient(180deg,#F3F2FA,#fff 70%)}
+/* study2 section 4: cost donut */
+.cd-wrap{display:grid;grid-template-columns:minmax(280px,1fr) minmax(0,1.4fr);gap:28px;align-items:center;margin-top:10px}
+.cd-chart{position:relative;height:320px}
+.cd-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.cd-center span{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.cd-center b{font-size:28px;color:var(--ink);line-height:1.2}
+.cd-center small{font-size:12.5px;color:var(--muted)}
+.cd-legend{display:flex;flex-direction:column;gap:18px}
+.cd-group-head{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #EFEDF7;padding-bottom:6px;margin-bottom:6px}
+.cd-group-head b{font-size:14px;color:var(--ink)}
+.cd-group-head span{font-size:13px;font-weight:700;color:var(--muted)}
+.cd-item{display:grid;grid-template-columns:12px minmax(0,1fr) auto 44px;gap:10px;align-items:center;padding:5px 0}
+.cd-item i{width:12px;height:12px;border-radius:3px}
+.cd-role{font-size:13.5px;color:#2B2547}
+.cd-val{display:flex;flex-direction:column;align-items:flex-end}
+.cd-val b{font-size:14px;color:var(--ink)}
+.cd-val small{font-size:11px;color:var(--muted)}
+.cd-item em{font-style:normal;font-size:13px;color:var(--muted);text-align:right}
+@media (max-width:900px){.cd-wrap{grid-template-columns:1fr}}

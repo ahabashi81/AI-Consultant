@@ -371,3 +371,54 @@ function sarUsdLabelK() {
   };
   return L;
 }
+
+/** Section 4: where the annual cost goes (donut, total in the centre, legend with SAR/USD and share). */
+export function CostDonut({ data }: { data: { role: string; value: number; kind: "core" | "ondemand" }[] }) {
+  const total = data.reduce((a, d) => a + d.value, 0);
+  const core = ["#3F3194", "#6E5FD3", "#9C90E6"];
+  const od = ["#C25E1F", "#E07B39", "#F0A570"];
+  let ci = 0, oi = 0;
+  const rows = data.map((d) => ({ ...d, pct: (d.value / total) * 100, color: d.kind === "core" ? core[ci++ % 3] : od[oi++ % 3] }));
+  const groups = [
+    { name: "Core team", kind: "core" as const },
+    { name: "On-demand experts (25% use)", kind: "ondemand" as const },
+  ];
+  return (
+    <div className="cd-wrap">
+      <div className="cd-chart">
+        <ResponsiveContainer>
+          <PieChart>
+            <Pie data={rows} dataKey="value" nameKey="role" innerRadius="60%" outerRadius="95%" paddingAngle={1.5} stroke="#fff" strokeWidth={2} startAngle={90} endAngle={-270} isAnimationActive={false}>
+              {rows.map((d) => <Cell key={d.role} fill={d.color} />)}
+            </Pie>
+            <Tooltip content={({ active, payload }) => {
+              if (!active || !payload?.length) return null;
+              const d = payload[0].payload as (typeof rows)[number];
+              return <Tip title={d.role} lines={[`${kSar(d.value)} per year (${d.pct.toFixed(0)}%)`, `${kUsd(d.value)} per year`]} />;
+            }} />
+          </PieChart>
+        </ResponsiveContainer>
+        <div className="cd-center"><span>Total per year</span><b>{kSar(total)}</b><small>{kUsd(total)}</small></div>
+      </div>
+      <div className="cd-legend">
+        {groups.map((g) => {
+          const items = rows.filter((r) => r.kind === g.kind);
+          const sum = items.reduce((a, r) => a + r.value, 0);
+          return (
+            <div key={g.kind} className="cd-group">
+              <div className="cd-group-head"><b>{g.name}</b><span>{kSar(sum)} · {((sum / total) * 100).toFixed(0)}%</span></div>
+              {items.map((r) => (
+                <div key={r.role} className="cd-item">
+                  <i style={{ background: r.color }} />
+                  <span className="cd-role">{r.role}</span>
+                  <span className="cd-val"><b>{kSar(r.value)}</b><small>{kUsd(r.value)}</small></span>
+                  <em>{r.pct.toFixed(0)}%</em>
+                </div>
+              ))}
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}

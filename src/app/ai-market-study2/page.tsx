@@ -1,5 +1,5 @@
 import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars, GrowthOutlook, SectorDonut, CostWaterfall } from "@/components/study2-charts";
+import { YearBars, StartEndBars, GrowthOutlook, SectorDonut, CostDonut } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
@@ -183,14 +183,9 @@ export default function AiMarketStudy2() {
         </div>
 
         <div className="card tm-card">
-          <div className="tm-card-head">
-            <div>
-              <h3 className="card-title">How the annual cost builds up</h3>
-              <p className="card-sub">Annual cost per role in SAR, with US dollars below · on-demand experts at {utilPct}% use</p>
-            </div>
-            <div className="tm-legend"><span><i style={{ background: "#5B4BC4" }} />Core team</span><span><i style={{ background: "#E07B39" }} />On-demand ({utilPct}%)</span><span><i style={{ background: "#2B2547" }} />Total</span></div>
-          </div>
-          <CostWaterfall steps={team.map((t) => ({ label: t.role.replace("AI Risk, Governance & Compliance Specialist", "AI Risk & Governance Specialist"), value: annualCost(t), kind: t.kind }))} />
+          <h3 className="card-title">Where the annual cost goes</h3>
+          <p className="card-sub">Estimated cost per role per year, in SAR with US dollars below · on-demand experts at {utilPct}% use</p>
+          <CostDonut data={team.map((t) => ({ role: t.role, value: annualCost(t), kind: t.kind }))} />
         </div>
       </section>
     </div>
