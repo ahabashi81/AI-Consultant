@@ -130,11 +130,6 @@ export default function AiMarketStudy2() {
           ))}
         </div>
 
-        <div className="pk-important">
-          <b>Important</b>
-          <p>NAII Enablement and AI Risk Framework Enablement are specialized advisory packages. The references provide comparable assessment, strategy and governance services, but do not publish a direct, like-for-like fixed price for these exact packages. Their prices are therefore estimates, not quoted market averages. USD equivalents use the fixed conversion 1 USD = SAR 3.75. Software licenses, cloud/model usage, implementation, travel, VAT and post-project support are excluded unless included in the proposal.</p>
-        </div>
-
         <details className="card pk-fold">
           <summary><span className="card-title">Pricing logic, market benchmarks &amp; sources</span><i aria-hidden /></summary>
           <div className="pk-fold-part">
