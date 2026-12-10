@@ -166,5 +166,8 @@ export const team: TeamRole[] = [
   { role: "AI Risk, Governance & Compliance Specialist", allocation: "On-demand", monthlySar: 35000, kind: "ondemand" },
   { role: "AI Data & Readiness Specialist", allocation: "On-demand", monthlySar: 35000, kind: "ondemand" },
 ];
+export const ON_DEMAND_UTILIZATION = 0.25; // on-demand experts used 25% of the time (Anas, 10 Dec 2026)
+/** Annual cost of a role: core roles 12 months; on-demand roles 12 months × utilization. */
+export const annualCost = (t: TeamRole) => t.monthlySar * 12 * (t.kind === "ondemand" ? ON_DEMAND_UTILIZATION : 1);
 export const sarK = (sar: number) => (sar >= 1_000_000 ? `SAR ${(sar / 1_000_000).toFixed(2)}M` : `SAR ${(sar / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`);
 export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 1_000_000 ? `$${(u / 1_000_000).toFixed(2)}M` : `$${(u / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`; };

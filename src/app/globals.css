@@ -673,3 +673,4 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .tm-legend span{display:flex;align-items:center;gap:6px}
 .tm-legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
 @media (max-width:900px){.tm-stats{grid-template-columns:1fr}}
+.tm-total{background:linear-gradient(180deg,#F3F2FA,#fff 70%)}

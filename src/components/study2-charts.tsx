@@ -321,3 +321,53 @@ export function TeamCostBars({ data }: { data: { role: string; allocation: strin
     </div>
   );
 }
+
+/** Section 4: waterfall of annual cost, role by role, ending in the total. */
+export function CostWaterfall({ steps }: { steps: { label: string; value: number; kind: "core" | "ondemand" }[] }) {
+  let run = 0;
+  const rows = steps.map((s) => { const r: { label: string; value: number; kind: string; base: number; fill: string } = { ...s, base: run, fill: TEAM_COLORS[s.kind] }; run += s.value; return r; });
+  const total = run;
+  rows.push({ label: "Total per year", value: total, kind: "core", base: 0, fill: "#2B2547" });
+  const max = Math.ceil(total / 200000) * 200000;
+  return (
+    <div style={{ width: "100%", height: 400 }}>
+      <ResponsiveContainer>
+        <BarChart data={rows} margin={{ top: 40, right: 10, left: 6, bottom: 10 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="label" interval={0} tick={({ x, y, payload }) => {
+            const words = String(payload.value).split(" ");
+            const lines: string[] = []; let cur = "";
+            for (const w of words) { if ((cur + " " + w).trim().length > 16) { lines.push(cur.trim()); cur = w; } else cur += " " + w; }
+            lines.push(cur.trim());
+            return <text x={x} y={Number(y) + 12} textAnchor="middle" fontSize={11.5} fill="#2B2547">{lines.map((l, i) => <tspan key={i} x={x} dy={i === 0 ? 0 : 13}>{l}</tspan>)}</text>;
+          }} height={54} axisLine={false} tickLine={false} />
+          <YAxis tick={AXIS} axisLine={false} tickLine={false} width={84} domain={[0, max]} tickFormatter={(v) => (Number(v) >= 1000000 ? `SAR ${Number(v) / 1000000}M` : `SAR ${Number(v) / 1000}K`)} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload }) => {
+            if (!active || !payload?.length) return null;
+            const d = payload[payload.length - 1].payload as (typeof rows)[number];
+            return <Tip title={d.label} lines={[`${kSar(d.value)} per year`, `${kUsd(d.value)} per year`]} />;
+          }} />
+          <Bar dataKey="base" stackId="w" isAnimationActive={false}>{rows.map((d) => <Cell key={d.label} fill="#fff" fillOpacity={0} />)}</Bar>
+          <Bar dataKey="value" stackId="w" barSize={46} radius={[4, 4, 0, 0]} isAnimationActive={false}>
+            {rows.map((d) => <Cell key={d.label} fill={d.fill} />)}
+            <LabelList dataKey="value" content={sarUsdLabelK()} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+function sarUsdLabelK() {
+  const L = (props: unknown) => {
+    const { x, y, width, value } = props as { x: number; y: number; width: number; value: number };
+    const cx = Number(x) + Number(width) / 2;
+    return (
+      <text x={cx} y={Number(y) - 22} textAnchor="middle">
+        <tspan x={cx} fontSize={13} fontWeight={800} fill="#1F1A3A">{kSar(Number(value))}</tspan>
+        <tspan x={cx} dy={14} fontSize={10.5} fill="#6B6785">{kUsd(Number(value))}</tspan>
+      </text>
+    );
+  };
+  return L;
+}
