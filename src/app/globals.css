@@ -748,3 +748,48 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sz-year-heads span{justify-self:center;font-size:20px;font-weight:800;color:#fff;background:linear-gradient(90deg,#6A85FF,#8A72FB);border-radius:10px;padding:4px 18px}
 .sz-solo .sz-tag{font-size:20px;font-weight:900;letter-spacing:.08em;background:#fff;color:var(--c);padding:3px 16px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.18);margin-bottom:4px}
 .sz-solo .sz-band{min-height:132px}
+
+/* study2 sizing: executive view */
+.sx-card{display:grid;grid-template-columns:minmax(260px,0.8fr) minmax(0,2fr);gap:32px;align-items:center;padding:30px 32px;border-radius:20px;background:linear-gradient(135deg,#221B45 0%,#382E68 55%,#4A3C99 100%);color:#fff;box-shadow:0 18px 40px rgba(34,27,69,.28)}
+.sx-left{display:flex;flex-direction:column;align-items:center;gap:8px}
+.sx-rings{width:100%;max-width:300px;filter:drop-shadow(0 8px 18px rgba(0,0,0,.35))}
+.sx-rings circle:first-child{stroke:rgba(255,255,255,.18);stroke-width:2}
+.sx-ring-t{font-size:15px;font-weight:900;letter-spacing:.14em;fill:rgba(255,255,255,.75)}
+.sx-ring-v{font-size:19px;font-weight:800;fill:#fff}
+.sx-left-cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);font-weight:800}
+.sx-right{display:flex;flex-direction:column;gap:10px}
+.sx-head,.sx-row{display:grid;grid-template-columns:92px minmax(0,1fr) 28px minmax(0,1fr) 72px;align-items:center;column-gap:12px}
+.sx-head span{font-size:12px;font-weight:800;letter-spacing:.14em;color:rgba(255,255,255,.6);text-transform:uppercase}
+.sx-head span:nth-child(4){color:#FFD66B}
+.sx-row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-left:5px solid var(--c);border-radius:14px;padding:14px 16px;row-gap:6px}
+.sx-tag{font-size:26px;font-weight:900;letter-spacing:.06em;color:var(--c)}
+.sx-val b{display:block;font-size:24px;font-weight:800;line-height:1.1}
+.sx-val small{font-size:12px;color:rgba(255,255,255,.6)}
+.sx-val-30 b{color:#FFD66B}
+.sx-arrow{font-size:22px;color:rgba(255,255,255,.45);text-align:center}
+.sx-growth{justify-self:end;font-size:15px;font-weight:800;color:#0F5132;background:#A7F3D0;border-radius:99px;padding:4px 10px}
+.sx-basis{grid-column:2/-1;margin:0;font-size:13px;color:rgba(255,255,255,.75);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sx-basis em{font-style:normal;font-weight:800;font-size:12px;color:var(--c);background:rgba(255,255,255,.1);border-radius:6px;padding:2px 8px}
+.sx-takeaway{display:flex;align-items:center;gap:14px;margin-top:4px;padding:12px 16px;border-radius:14px;background:rgba(255,214,107,.12);border:1px dashed rgba(255,214,107,.5)}
+.sx-takeaway b{font-size:34px;font-weight:900;color:#FFD66B;line-height:1}
+.sx-takeaway span{font-size:14px;color:rgba(255,255,255,.85)}
+@media (max-width:1000px){.sx-card{grid-template-columns:1fr}}
+
+/* study2 sizing: three-year circles */
+.sx-flow{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1.1fr) 170px minmax(0,1.25fr);gap:0;align-items:center;padding:28px 26px 22px}
+.sx-flow-part{display:contents}
+.sx-year{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
+.sx-year-pill{font-size:22px;font-weight:900;color:#221B45;background:#FFD66B;border-radius:10px;padding:3px 16px}
+.sx-year-cap{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65);font-weight:800;margin-bottom:6px}
+.sx-ring-pre{font-size:14px !important;fill:rgba(255,255,255,.8) !important;font-style:italic}
+.sx-link{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:0 8px}
+.sx-link-k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:900;color:#FFD66B}
+.sx-link-chip{font-size:12.5px;font-weight:800;color:#0F5132;background:#A7F3D0;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.sx-link p{margin:2px 0 0;font-size:12px;line-height:1.45;color:rgba(255,255,255,.8)}
+.sx-link-arrow{font-size:30px;line-height:1;color:rgba(255,214,107,.8)}
+.sx-logic{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.sx-logic div{display:flex;gap:10px;align-items:baseline;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:10px 14px}
+.sx-logic b{font-size:18px;font-weight:900;letter-spacing:.06em}
+.sx-logic span{font-size:12.5px;color:rgba(255,255,255,.8);line-height:1.4}
+@media (max-width:1100px){.sx-flow{grid-template-columns:1fr}.sx-link-arrow{transform:rotate(90deg)}.sx-logic{grid-template-columns:1fr}}
+.sx-flow .sx-year{align-self:end}

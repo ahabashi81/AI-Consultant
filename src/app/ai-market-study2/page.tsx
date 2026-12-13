@@ -23,19 +23,18 @@ export default function AiMarketStudy2() {
   const avgDealK = packages.reduce((a, p) => a + (p.sarLowK + p.sarHighK) / 2, 0) / packages.length;
   const deals27 = Math.round((SOM_27_SAR_M * 1000) / avgDealK);
   const som30 = (SOM_30_DEALS * avgDealK) / 1000;
-  const sarM = (m: number) => (m >= 1000 ? `≈ SAR ${(m / 1000).toFixed(2)}B` : `≈ SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
-  const usdM = (m: number) => { const u = m / 3.75; return u >= 1000 ? `≈ $${(u / 1000).toFixed(2)}B` : `≈ $${u >= 100 ? u.toFixed(0) : u.toFixed(1)}M`; };
-  const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
-  const tiers = [
-    { tier: "TAM", name: "Total AI consulting market in Saudi Arabia", color: "#382E68",
-      v27: [sarM(tam27), usdM(tam27)], v30: [sarM(tam30), usdM(tam30)],
-      basis: `The AI consulting market from section 1: about ${CONSULTING_SHARE}% of the Saudi AI market in each year.` },
-    { tier: "SAM", name: "Serviceable market: our target segment", color: "#5B4BC4",
-      v27: [sarM(SAM_27_SAR_M), usdM(SAM_27_SAR_M)], v30: [sarM(sam30), usdM(sam30)],
-      basis: `About ${Math.round(samShare * 100)}% of TAM: the ~353 large entities Nabeh can reach, strengthened by its ${EXISTING_CLIENTS} existing clients who already know and trust Nabeh. Same share kept for 2030.` },
-    { tier: "SOM", name: "Realistic target for Nabeh", color: "#8A72FB",
-      v27: [sarM(SOM_27_SAR_M), usdM(SOM_27_SAR_M)], v30: [sarM(som30), usdM(som30)],
-      basis: `2027: ~${deals27} engagements at an average SAR ${Math.round(avgDealK)}K (${pct(SOM_27_SAR_M, SAM_27_SAR_M)} of SAM), mostly from the ${EXISTING_CLIENTS} existing clients. 2030: ~${SOM_30_DEALS} engagements (${pct(som30, sam30)} of SAM) from repeat work and new entities.` },
+  const sarS = (m: number) => (m >= 1000 ? `SAR ${(m / 1000).toFixed(2)}B` : `SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
+  const tam26 = consultingSuggested(2026, 2026)[0].usdM * 3.75, sam26 = tam26 * samShare;
+  const ringYears = [
+    { year: 2026, caption: "Market today", size: 230, tam: sarS(tam26), sam: sarS(sam26), som: null as string | null },
+    { year: 2027, caption: "Launch year", size: 260, tam: sarS(tam27), sam: sarS(SAM_27_SAR_M), som: sarS(SOM_27_SAR_M) },
+    { year: 2030, caption: "Target year", size: 300, tam: sarS(tam30), sam: sarS(sam30), som: sarS(som30) },
+  ];
+  const ringLinks = [
+    { title: "Launch", chips: [`Market +${Math.round((tam27 / tam26 - 1) * 100)}%`, `~${deals27} engagements`],
+      text: `Nabeh enters with its ${EXISTING_CLIENTS} existing clients: about 1 in ${Math.round(EXISTING_CLIENTS / deals27)} buys an AI engagement in year one.` },
+    { title: "Scale", chips: [`TAM ×${(tam30 / tam27).toFixed(1)}`, `SOM ×${(som30 / SOM_27_SAR_M).toFixed(1)}`, `${deals27} → ${SOM_30_DEALS} engagements`],
+      text: `Nabeh grows faster than the market: repeat work from existing clients plus new large entities each year.` },
   ];
   const coreMonthly = team.filter((t) => t.kind === "core").reduce((a, t) => a + t.monthlySar, 0);
   const onDemand = team.filter((t) => t.kind === "ondemand");
@@ -113,29 +112,38 @@ export default function AiMarketStudy2() {
       <section id="sizing" className="cco-section">
         <h2 className="cco-h2"><span>02</span>Market sizing: TAM, SAM and SOM</h2>
 
-        <div className="card sz-funnel-card sz-solo">
-          <div className="sz-row sz-head-row">
-            <div className="sz-year-heads"><span>2027</span><span>2030</span></div>
-            <div />
-          </div>
-          <div className="sz-funnel">
-            {tiers.map((t, i) => (
-              <div key={t.tier} className="sz-row" style={{ "--c": t.color, "--w": `${100 - i * 12}%` } as React.CSSProperties}>
-                <div className="sz-band-wrap">
-                  <div className="sz-band">
-                    <span className="sz-tag">{t.tier}</span>
-                    <div className="sz-years">
-                      <div><b>{t.v27[0]}</b><small>{t.v27[1]}</small></div>
-                      <div><b>{t.v30[0]}</b><small>{t.v30[1]}</small></div>
-                    </div>
-                  </div>
-                </div>
-                <div className="sz-text">
-                  <h4>{t.name}</h4>
-                  <span className="sz-basis">{t.basis}</span>
-                </div>
+        <div className="sx-card sx-flow">
+          {ringYears.map((y, i) => (
+            <div key={y.year} className="sx-flow-part">
+              <div className="sx-year">
+                <span className="sx-year-pill">{y.year}</span>
+                <span className="sx-year-cap">{y.caption}</span>
+                <svg viewBox="0 0 320 320" className="sx-rings" style={{ maxWidth: y.size }} aria-hidden>
+                  <circle cx="160" cy="160" r="156" fill="#382E68" />
+                  <circle cx="160" cy="206" r="110" fill="#5B4BC4" />
+                  <circle cx="160" cy="254" r="62" fill={y.som ? "#8A72FB" : "rgba(138,114,251,.25)"} strokeDasharray={y.som ? undefined : "6 5"} stroke={y.som ? undefined : "#C4B5FD"} strokeWidth={y.som ? 0 : 2} />
+                  <text x="160" y="40" textAnchor="middle" className="sx-ring-t">TAM</text>
+                  <text x="160" y="64" textAnchor="middle" className="sx-ring-v">{y.tam}</text>
+                  <text x="160" y="130" textAnchor="middle" className="sx-ring-t">SAM</text>
+                  <text x="160" y="154" textAnchor="middle" className="sx-ring-v">{y.sam}</text>
+                  <text x="160" y="246" textAnchor="middle" className="sx-ring-t">SOM</text>
+                  <text x="160" y="270" textAnchor="middle" className={y.som ? "sx-ring-v" : "sx-ring-v sx-ring-pre"}>{y.som ?? "Pre-launch"}</text>
+                </svg>
               </div>
-            ))}
+              {i < ringLinks.length && (
+                <div className="sx-link">
+                  <span className="sx-link-k">{ringLinks[i].title}</span>
+                  {ringLinks[i].chips.map((c) => <span key={c} className="sx-link-chip">{c}</span>)}
+                  <p>{ringLinks[i].text}</p>
+                  <span className="sx-link-arrow">→</span>
+                </div>
+              )}
+            </div>
+          ))}
+          <div className="sx-logic">
+            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>{CONSULTING_SHARE}% of the Saudi AI market goes to consulting.</span></div>
+            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{Math.round(samShare * 100)}% of TAM: ~353 reachable large entities, backed by {EXISTING_CLIENTS} existing clients.</span></div>
+            <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>Engagements × average SAR {Math.round(avgDealK)}K from our service prices.</span></div>
           </div>
         </div>
       </section>
