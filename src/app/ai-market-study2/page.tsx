@@ -1,9 +1,9 @@
-import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { TrendBars, GrowthOutlook, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
-const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }];
+const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -11,6 +11,32 @@ export default function AiMarketStudy2() {
   const suggested = consultingSuggested(2026, 2030);
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
+  // Market sizing (2027 and 2030) from the AI consulting market in section 1.
+  const EXISTING_CLIENTS = 210;
+  const SAM_27_SAR_M = 500; // SAR millions, set by Nabeh
+  const SOM_27_SAR_M = 3.5; // SAR millions, set by Nabeh
+  const SOM_30_DEALS = 57; // engagements in 2030, set by Nabeh
+  const [c27, c30] = [consultingSuggested(2027, 2027)[0].usdM, consultingSuggested(2030, 2030)[0].usdM];
+  const tam27 = c27 * 3.75, tam30 = c30 * 3.75; // SAR millions
+  const samShare = SAM_27_SAR_M / tam27;
+  const sam30 = tam30 * samShare;
+  const avgDealK = packages.reduce((a, p) => a + (p.sarLowK + p.sarHighK) / 2, 0) / packages.length;
+  const deals27 = Math.round((SOM_27_SAR_M * 1000) / avgDealK);
+  const som30 = (SOM_30_DEALS * avgDealK) / 1000;
+  const sarM = (m: number) => (m >= 1000 ? `≈ SAR ${(m / 1000).toFixed(2)}B` : `≈ SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
+  const usdM = (m: number) => { const u = m / 3.75; return u >= 1000 ? `≈ $${(u / 1000).toFixed(2)}B` : `≈ $${u >= 100 ? u.toFixed(0) : u.toFixed(1)}M`; };
+  const pct = (a: number, b: number) => `${((a / b) * 100).toFixed(1)}%`;
+  const tiers = [
+    { tier: "TAM", name: "Total AI consulting market in Saudi Arabia", color: "#382E68",
+      v27: [sarM(tam27), usdM(tam27)], v30: [sarM(tam30), usdM(tam30)],
+      basis: `The AI consulting market from section 1: about ${CONSULTING_SHARE}% of the Saudi AI market in each year.` },
+    { tier: "SAM", name: "Serviceable market: our target segment", color: "#5B4BC4",
+      v27: [sarM(SAM_27_SAR_M), usdM(SAM_27_SAR_M)], v30: [sarM(sam30), usdM(sam30)],
+      basis: `About ${Math.round(samShare * 100)}% of TAM: the ~353 large entities Nabeh can reach, strengthened by its ${EXISTING_CLIENTS} existing clients who already know and trust Nabeh. Same share kept for 2030.` },
+    { tier: "SOM", name: "Realistic target for Nabeh", color: "#8A72FB",
+      v27: [sarM(SOM_27_SAR_M), usdM(SOM_27_SAR_M)], v30: [sarM(som30), usdM(som30)],
+      basis: `2027: ~${deals27} engagements at an average SAR ${Math.round(avgDealK)}K (${pct(SOM_27_SAR_M, SAM_27_SAR_M)} of SAM), mostly from the ${EXISTING_CLIENTS} existing clients. 2030: ~${SOM_30_DEALS} engagements (${pct(som30, sam30)} of SAM) from repeat work and new entities.` },
+  ];
   const coreMonthly = team.filter((t) => t.kind === "core").reduce((a, t) => a + t.monthlySar, 0);
   const onDemand = team.filter((t) => t.kind === "ondemand");
   const onDemandEach = onDemand[0]?.monthlySar ?? 0;
@@ -86,45 +112,43 @@ export default function AiMarketStudy2() {
 
       <section id="sizing" className="cco-section">
         <h2 className="cco-h2"><span>02</span>Market sizing: TAM, SAM and SOM</h2>
-        <p className="cco-lead">From the whole Saudi AI consulting market down to what Nabeh can realistically win in its first year. All values in Saudi riyals (SAR), with US dollars below (1 USD = 3.75 SAR).</p>
 
-        <div className="sz-grid">
-          <div className="card sz-funnel-card">
-            <div className="sz-base">
-              <span>Starting point</span>
-              <b>SAR {sizingBase.sarB.toFixed(2)}B</b>
-              <small>${sizingBase.usdB.toFixed(2)}B · {sizingBase.label}</small>
-            </div>
-            <div className="sz-funnel">
-              {sizingTiers.map((t, i) => (
-                <div key={t.tier} className="sz-row" style={{ "--c": t.color, "--w": `${100 - i * 12}%` } as React.CSSProperties}>
-                  <div className="sz-band-wrap">
-                    <div className="sz-band">
-                      <span className="sz-tag">{t.tier}</span>
-                      <b>{t.sar}</b>
-                      <small>{t.usd}</small>
+        <div className="card sz-funnel-card sz-solo">
+          <div className="sz-row sz-head-row">
+            <div className="sz-year-heads"><span>2027</span><span>2030</span></div>
+            <div />
+          </div>
+          <div className="sz-funnel">
+            {tiers.map((t, i) => (
+              <div key={t.tier} className="sz-row" style={{ "--c": t.color, "--w": `${100 - i * 12}%` } as React.CSSProperties}>
+                <div className="sz-band-wrap">
+                  <div className="sz-band">
+                    <span className="sz-tag">{t.tier}</span>
+                    <div className="sz-years">
+                      <div><b>{t.v27[0]}</b><small>{t.v27[1]}</small></div>
+                      <div><b>{t.v30[0]}</b><small>{t.v30[1]}</small></div>
                     </div>
                   </div>
-                  <div className="sz-text">
-                    <h4>{t.name}</h4>
-                    <p>{t.definition}</p>
-                    <span className="sz-basis">{t.basis}</span>
-                  </div>
                 </div>
-              ))}
-            </div>
-          </div>
-
-          <div className="card">
-            <h3 className="card-title">Target entities by sector</h3>
-            <p className="card-sub">All 705 large entities in Saudi Arabia · the serviceable market (SAM) targets half of them (~353)</p>
-            <SectorDonut data={targetEntities} />
+                <div className="sz-text">
+                  <h4>{t.name}</h4>
+                  <span className="sz-basis">{t.basis}</span>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
 
+      <section id="entities" className="cco-section">
+        <h2 className="cco-h2"><span>03</span>Target entities by sector</h2>
+        <div className="card sz-entities">
+          <SectorDonut data={targetEntities} />
+        </div>
+      </section>
+
       <section id="offerings" className="cco-section">
-        <h2 className="cco-h2"><span>03</span>AI consulting offerings</h2>
+        <h2 className="cco-h2"><span>04</span>AI consulting offerings</h2>
 
         <div className="pk-grid">
           {packages.map((p, i) => (
@@ -168,7 +192,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="team" className="cco-section">
-        <h2 className="cco-h2"><span>04</span>Team &amp; initial operating costs</h2>
+        <h2 className="cco-h2"><span>05</span>Team &amp; initial operating costs</h2>
 
         <div className="tm-stats tm-stats-4">
           <div className="tm-stat" style={{ "--c": "#5B4BC4" } as React.CSSProperties}>
