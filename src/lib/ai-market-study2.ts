@@ -197,3 +197,41 @@ export function consultingSuggested(from: number, to: number) {
     return { year: c.year, marketUsdM, usdM: (marketUsdM * CONSULTING_SHARE) / 100 };
   });
 }
+
+// SWOT (Dec 13, 2026). Internal points come from this study; threats are external, each with a source.
+export type SwotItem = { chip: string; text: string; url?: string };
+export const swot: { key: "S" | "W" | "O" | "T"; title: string; items: SwotItem[] }[] = [
+  { key: "S", title: "Strengths", items: [
+    { chip: "210", text: "existing Nabeh clients to sell AI consulting into" },
+    { chip: "4 services", text: "focused offerings aligned with SDAIA's NAII, readiness, strategy and AI risk" },
+    { chip: "SAR 80–350K", text: "prices within the Saudi local benchmarks (NLAI, ZTABS, Shayntech)" },
+    { chip: "SAR 0.96M", text: "lean yearly cost base, about 72% margin in 2027" },
+  ] },
+  { key: "W", title: "Weaknesses", items: [
+    { chip: "1 FTE", text: "only one full-time lead; PM and BA at 25%" },
+    { chip: "3 × 25%", text: "key expertise (architecture, risk, data) is on-demand, not in-house" },
+    { chip: "0.7%", text: "SOM share of SAM in 2027: a new name in AI consulting" },
+    { chip: "488 / 705", text: "target entities named so far" },
+  ] },
+  { key: "O", title: "Opportunities", items: [
+    { chip: "0.9 → 2.3B", text: "AI consulting market in SAR, 2027 to 2030" },
+    { chip: "29.1%", text: "yearly growth of Saudi enterprise AI (MarketsandMarkets)", url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
+    { chip: "47.1%", text: "yearly growth of AI governance, our risk framework service", url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
+    { chip: "197", text: "government and semi-government entities in the target list" },
+  ] },
+  { key: "T", title: "Threats", items: [
+    { chip: "May 2026", text: "government froze and delayed consulting spend and payments (fiscal tightening)", url: "https://www.consultancy-me.com/news/13502/saudi-government-freezes-and-delays-consulting-spend-amid-war-driven-fiscal-tightening" },
+    { chip: "Big firms", text: "McKinsey, Accenture and EY partnered with HUMAIN on AI transformation; BCG expanded Riyadh", url: "https://www.mckinsey.com/middle-east/media-center/mckinsey-and-humain-to-collaborate-on-delivering-ai-transformations-in-saudi-arabia" },
+    { chip: "40%", text: "Saudization quota on consulting jobs raises hiring cost and limits expat experts", url: "https://www.pwc.com/m1/en/media-centre/articles/saudi-arabia-localization-plan-is-reshaping-consultancy-sector.html" },
+    { chip: "AI talent", text: "scarce Saudi and AI talent is pushing salaries up", url: "https://enterpriseam.com/ksa/2026/11/08/saudi-arabias-tech-hiring-has-cooled-into-execution-mode-with-scarce-saudi-and-ai-talent-setting-the-price/" },
+  ] },
+];
+export const swotThreatSources: RefLink[] = [
+  { label: "Consultancy-me · Saudi government freezes and delays consulting spend (May 2026)", url: "https://www.consultancy-me.com/news/13502/saudi-government-freezes-and-delays-consulting-spend-amid-war-driven-fiscal-tightening" },
+  { label: "McKinsey · McKinsey and HUMAIN to collaborate on AI transformations", url: "https://www.mckinsey.com/middle-east/media-center/mckinsey-and-humain-to-collaborate-on-delivering-ai-transformations-in-saudi-arabia" },
+  { label: "TradeArabia · HUMAIN and Accenture to accelerate AI adoption", url: "https://tradearabia.com/News/462765/HUMAIN-Accenture-to-help-accelerate-AI-adoption-at-scale-in-Saudi-Arabia/IT" },
+  { label: "EY · HUMAIN engages EY MENA (Sep 2026)", url: "https://www.ey.com/en_ae/newsroom/2026/09/humain-engages-ey-mena-to-develop-saudi-arabia-s-first-ai-native-business-process-outsourcing-service" },
+  { label: "BCG · BCG expands Riyadh office (Sep 2026)", url: "https://www.bcg.com/press/17september2026-bcg-expands-riyadh-office-for-saudi-arabias-next-phase-of-growth" },
+  { label: "PwC · Saudi localization plan is reshaping the consultancy sector", url: "https://www.pwc.com/m1/en/media-centre/articles/saudi-arabia-localization-plan-is-reshaping-consultancy-sector.html" },
+  { label: "Enterprise · Scarce Saudi and AI talent setting the price (Nov 2026)", url: "https://enterpriseam.com/ksa/2026/11/08/saudi-arabias-tech-hiring-has-cooled-into-execution-mode-with-scarce-saudi-and-ai-talent-setting-the-price/" },
+];

@@ -1,10 +1,11 @@
-import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { Fragment } from "react";
+import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, swot, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { namedEntities } from "@/lib/target-entities";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
-const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }];
+const sections = [{ id: "summary", label: "Executive summary" }, { id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }, { id: "swot", label: "SWOT" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -43,6 +44,20 @@ export default function AiMarketStudy2() {
   const onDemandAll = onDemand.reduce((a, t) => a + t.monthlySar, 0);
   const onDemandYear = onDemand.reduce((a, t) => a + annualCost(t), 0);
   const utilPct = Math.round(ON_DEMAND_UTILIZATION * 100);
+  // Executive summary economics (SAR). 2030 cost grows with engagements (57 vs 2027's count).
+  const cost27 = coreMonthly * 12 + onDemandYear;
+  const rev27 = SOM_27_SAR_M * 1_000_000, rev30 = som30 * 1_000_000;
+  const cost30 = cost27 * (SOM_30_DEALS / deals27);
+  const profit27 = rev27 - cost27, profit30 = rev30 - cost30;
+  const m = (v: number) => `SAR ${(v / 1_000_000).toFixed(2)}M`;
+  const um = (v: number) => `$${(v / 3.75 / 1_000_000).toFixed(2)}M`;
+  const pct = (a: number, b: number) => `${Math.round((a / b) * 100)}%`;
+  const bars = [
+    { year: 2027, v: [rev27, cost27, profit27] },
+    { year: 2030, v: [rev30, cost30, profit30] },
+  ];
+  const barMax = rev30;
+  const barCol = ["#A99BFF", "#F29B6B", "#5ED6A0"];
 
   return (
     <div className="cco">
@@ -56,8 +71,53 @@ export default function AiMarketStudy2() {
         {sections.map((s, i) => <a key={s.id} href={`#${s.id}`}><span>{i + 1}</span>{s.label}</a>)}
       </nav>
 
+      <section id="summary" className="cco-section">
+        <h2 className="cco-h2"><span>01</span>Executive summary</h2>
+        <div className="ex-card">
+          <div className="ex-lbl">The market in 2027</div>
+          <div className="ex-mk">
+            <div className="ex-tile"><span className="ex-tag">TAM</span><span className="ex-u">AI consulting market in Saudi Arabia</span><b>{sarS(tam27)}</b><small>${(tam27 / 3.75).toFixed(0)}M</small></div>
+            <div className="ex-tile"><span className="ex-tag">SAM</span><span className="ex-u">Large entities Nabeh can reach</span><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
+            <div className="ex-tile ex-gold"><span className="ex-tag">SOM</span><span className="ex-u">Our expected revenue</span><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
+          </div>
+          <div className="ex-ec">
+            <div>
+              <div className="ex-lbl">Our economics</div>
+              <div className="ex-kp">
+                <div className="ex-k"><span className="ex-u">Revenue 2027 (SOM)</span><b>{m(rev27)}</b><small>{um(rev27)}</small></div>
+                <div className="ex-k"><span className="ex-u">Consulting cost 2027</span><b>{m(cost27)}</b><small>{um(cost27)} · team {sarK(coreMonthly * 12)} + experts {sarK(onDemandYear)}</small></div>
+                <div className="ex-k ex-p"><span className="ex-u">Profit 2027</span><b>{m(profit27)}</b><small>{um(profit27)} · {pct(profit27, rev27)} margin</small></div>
+                <div className="ex-k ex-p"><span className="ex-u">Profit 2030</span><b>{m(profit30)}</b><small>{um(profit30)} · revenue {m(rev30)} − cost {m(cost30)}</small></div>
+              </div>
+            </div>
+            <div className="ex-chart">
+              <div className="ex-lbl">Revenue, cost and profit (SAR M)</div>
+              <svg viewBox="0 0 400 210" width="100%" role="img" aria-label="Revenue, cost and profit 2027 and 2030">
+                <line x1="40" y1="180" x2="390" y2="180" stroke="rgba(255,255,255,.25)" />
+                {bars.map((g, gi) => (
+                  <g key={g.year}>
+                    {g.v.map((v, i) => {
+                      const h = (v / barMax) * 150, x = 62 + gi * 170 + i * 40;
+                      return (
+                        <g key={i}>
+                          <rect x={x} y={180 - h} width={34} height={h} rx={4} fill={barCol[i]} />
+                          <text x={x + 17} y={174 - h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{(v / 1_000_000).toFixed(2)}</text>
+                        </g>
+                      );
+                    })}
+                    <text x={119 + gi * 170} y={198} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{g.year}</text>
+                  </g>
+                ))}
+              </svg>
+              <div className="ex-legend"><span><i style={{ background: barCol[0] }} />Revenue</span><span><i style={{ background: barCol[1] }} />Cost</span><span><i style={{ background: barCol[2] }} />Profit</span></div>
+            </div>
+          </div>
+          <p className="ex-note">TAM, SAM and SOM from section 3; cost from section 6 (Nabeh team figures). 2030 cost assumes the team grows with the work: {SOM_30_DEALS} engagements vs ~{deals27} in 2027. Cost covers the consulting team only (no sales, marketing or office overhead).</p>
+        </div>
+      </section>
+
       <section id="benchmarks" className="cco-section">
-        <h2 className="cco-h2"><span>01</span>KSA AI market benchmarks</h2>
+        <h2 className="cco-h2"><span>02</span>KSA AI market benchmarks</h2>
 
         <div className="bm-sources bm-sources-3">
           {benchmarkSources.map((s) => {
@@ -101,7 +161,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="sizing" className="cco-section">
-        <h2 className="cco-h2"><span>02</span>Market sizing: TAM, SAM and SOM</h2>
+        <h2 className="cco-h2"><span>03</span>Market sizing: TAM, SAM and SOM</h2>
 
         <div className="sx-card sx-flow">
           {ringYears.map((y, i) => (
@@ -140,7 +200,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="entities" className="cco-section">
-        <h2 className="cco-h2"><span>03</span>Target entities by sector</h2>
+        <h2 className="cco-h2"><span>04</span>Target entities by sector</h2>
         <div className="card sz-entities">
           <SectorDonut data={targetEntities} />
         </div>
@@ -169,7 +229,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="offerings" className="cco-section">
-        <h2 className="cco-h2"><span>04</span>AI consulting offerings</h2>
+        <h2 className="cco-h2"><span>05</span>AI consulting offerings</h2>
 
         <div className="pk-grid">
           {packages.map((p, i) => (
@@ -213,7 +273,7 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="team" className="cco-section">
-        <h2 className="cco-h2"><span>05</span>Team &amp; initial operating costs</h2>
+        <h2 className="cco-h2"><span>06</span>Team &amp; initial operating costs</h2>
 
         <div className="tm-stats tm-stats-4">
           <div className="tm-stat" style={{ "--c": "#5B4BC4" } as React.CSSProperties}>
@@ -244,6 +304,34 @@ export default function AiMarketStudy2() {
           </div>
           <TeamCostBars data={team} />
         </div>
+      </section>
+
+      <section id="swot" className="cco-section">
+        <h2 className="cco-h2"><span>07</span>SWOT: where Nabeh stands</h2>
+        <div className="sw-grid">
+          <div /><div className="sw-ax">Helpful</div><div className="sw-ax">Harmful</div>
+          {[0, 1].map((row) => (
+            <Fragment key={row}>
+              <div className="sw-ax sw-vx">{row === 0 ? "Internal" : "External"}</div>
+              {swot.slice(row * 2, row * 2 + 2).map((q) => (
+                <div key={q.key} className={`sw-q sw-${q.key}`}>
+                  <h3><b>{q.key}</b>{q.title}</h3>
+                  {q.items.map((it) => (
+                    <div key={it.chip} className="sw-it">
+                      <span className="sw-chip">{it.chip}</span>
+                      <span>{it.url ? <a href={it.url} target="_blank" rel="noreferrer">{it.text}</a> : it.text}</span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </Fragment>
+          ))}
+          <div className="sw-hub">NET POSITION<strong>GO</strong></div>
+        </div>
+        <details className="card pk-fold">
+          <summary>Threat sources</summary>
+          <ul className="sw-src">{swotThreatSources.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}</ul>
+        </details>
       </section>
     </div>
   );
