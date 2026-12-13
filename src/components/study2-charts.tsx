@@ -1,6 +1,6 @@
 "use client";
 
-import { Bar, BarChart, CartesianGrid, Cell, LabelList, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { Bar, BarChart, CartesianGrid, Cell, ComposedChart, LabelList, Legend, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { sarFromUsdM, usdText, sarText } from "@/lib/ai-market-study2";
 
 const RATE = 3.75;
@@ -130,7 +130,7 @@ export function Trajectories({ series, from, to }: { series: Series[]; from: num
       <ResponsiveContainer>
         <LineChart data={rows} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
+          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} padding={{ left: 12, right: 12 }} />
           <YAxis scale="log" domain={[3, 100]} ticks={[5, 10, 25, 50, 100]} allowDataOverflow tick={AXIS} tickFormatter={(v) => `${v}B`} axisLine={false} tickLine={false} width={48} />
           <Tooltip content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
@@ -203,10 +203,10 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
-        <LineChart data={rows} margin={{ top: 40, right: 40, left: 4, bottom: 0 }}>
+        <LineChart data={rows} margin={{ top: 40, right: 24, left: 4, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
-          <YAxis scale="log" domain={[20, 200000]} ticks={[100, 1000, 10000, 100000]} allowDataOverflow tick={AXIS} tickFormatter={(v) => axisSar(Number(v))} axisLine={false} tickLine={false} width={74} />
+          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} padding={{ left: 12, right: 12 }} />
+          <YAxis scale="log" domain={[50, 150000]} ticks={[100, 1000, 10000, 100000]} allowDataOverflow tick={AXIS} tickFormatter={(v) => axisSar(Number(v))} axisLine={false} tickLine={false} width={88} />
           <Tooltip content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const lines = payload.filter((p) => p.value != null).map((p) => {
@@ -221,17 +221,19 @@ export function GrowthOutlook({ series, from, to, height = 400 }: { series: OSer
               dot={(props) => {
                 const { cx, cy, payload, key } = props as { cx: number; cy: number; payload: Record<string, unknown>; key: string };
                 if (cx == null || cy == null || payload[s.key] == null) return <g key={key} />;
-                if (!payload[`${s.key}_pub`]) return <circle key={key} cx={cx} cy={cy} r={2.5} fill="#fff" stroke={s.color} strokeWidth={1.5} />;
-                // Keep two-line labels apart: labels go below the line when the series asks for it,
-                // and neighbouring published points (one year apart) lean away from each other.
                 const year = Number(payload.year);
-                const pubYears = s.points.filter((p) => p.published).map((p) => p.year);
-                const anchor = year === from ? "start" : pubYears.includes(year + 1) ? "end" : pubYears.includes(year - 1) ? "start" : "middle";
+                const pub = Boolean(payload[`${s.key}_pub`]);
+                const edge = year === from || year === to;
+                if (!edge) return pub
+                  ? <circle key={key} cx={cx} cy={cy} r={5} fill={s.color} stroke="#fff" strokeWidth={2} />
+                  : <circle key={key} cx={cx} cy={cy} r={2.5} fill="#fff" stroke={s.color} strokeWidth={1.5} />;
+                // Values are labelled at the first and last year of the range.
+                const anchor = year === from ? "start" : "end";
                 const lx = anchor === "start" ? cx - 4 : anchor === "end" ? cx + 4 : cx;
                 const below = s.labelBelow;
                 return (
                   <g key={key}>
-                    <circle cx={cx} cy={cy} r={6} fill={s.color} stroke="#fff" strokeWidth={2} />
+                    <circle cx={cx} cy={cy} r={pub ? 6 : 4} fill={pub ? s.color : "#fff"} stroke={pub ? "#fff" : s.color} strokeWidth={2} />
                     <text x={lx} y={below ? cy + 22 : cy - 24} textAnchor={anchor}>
                       <tspan x={lx} fontSize={12.5} fontWeight={800} fill={s.color}>{sarText(Number(payload[s.key]) / RATE)}</tspan>
                       <tspan x={lx} dy={13} fontSize={10.5} fill="#6B6785">{usdShort(Number(payload[s.key]) / RATE)}</tspan>
@@ -419,6 +421,58 @@ export function CostDonut({ data }: { data: { role: string; value: number; kind:
           );
         })}
       </div>
+    </div>
+  );
+}
+
+/** Year-by-year market size (SAR) as bars in the market's colour, with a dashed trend line. */
+export function TrendBars({ data, color, line = "#E07B39", height = 260 }: { data: YearPoint[]; color: string; line?: string; height?: number }) {
+  const big = data[data.length - 1].usdM * RATE >= 1000;
+  const unit = big ? "B" : "M";
+  const rows = data.map((d) => ({ ...d, v: big ? (d.usdM * RATE) / 1000 : d.usdM * RATE }));
+  const many = rows.length > 7;
+  return (
+    <div style={{ width: "100%", height }}>
+      <ResponsiveContainer>
+        <ComposedChart data={rows} margin={{ top: 22, right: 6, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="year" tick={{ ...AXIS, fontSize: many ? 10 : 12 }} axisLine={false} tickLine={false} interval={0} />
+          <YAxis tick={{ ...AXIS, fontSize: 11 }} axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `${v}${unit}`} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
+            if (!active || !payload?.length) return null;
+            const d = payload[0].payload as (typeof rows)[number];
+            return <Tip title={String(label)} lines={[sarText(d.usdM), `${usdText(d.usdM)} (USD)`, d.published ? "Published value" : "Estimate between published values"]} />;
+          }} />
+          <Bar dataKey="v" fill={color} fillOpacity={0.45} radius={[5, 5, 0, 0]} barSize={many ? 20 : 34} isAnimationActive={false}>
+            <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `${Number(v).toFixed(big && !many ? 2 : 1)}${unit}`} style={{ fontSize: many ? 9.5 : 11, fill: "#2B2547", fontWeight: 700 }} />
+          </Bar>
+          <Line dataKey="v" stroke={line} strokeWidth={2.6} strokeDasharray="6 4" dot={{ r: 3.5, fill: line, stroke: "#fff", strokeWidth: 1 }} isAnimationActive={false} />
+        </ComposedChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}
+
+/** Suggested AI consulting market per year (SAR billions, rounded labels). */
+export function SuggestedBars({ data, color = "#5B4BC4", height = 300 }: { data: { year: number; usdM: number; marketUsdM: number }[]; color?: string; height?: number }) {
+  const rows = data.map((d) => ({ year: d.year, v: (d.usdM * RATE) / 1000, m: (d.marketUsdM * RATE) / 1000 }));
+  return (
+    <div style={{ width: "100%", height }}>
+      <ResponsiveContainer>
+        <BarChart data={rows} margin={{ top: 28, right: 10, left: 0, bottom: 0 }}>
+          <CartesianGrid vertical={false} stroke={GRID} />
+          <XAxis dataKey="year" tick={AXIS} axisLine={false} tickLine={false} />
+          <YAxis tick={AXIS} axisLine={false} tickLine={false} width={44} tickFormatter={(v) => `${v}B`} />
+          <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
+            if (!active || !payload?.length) return null;
+            const r = payload[0].payload as (typeof rows)[number];
+            return <Tip title={String(label)} lines={[`AI consulting: ≈ SAR ${r.v.toFixed(2)}B`, `Saudi AI market (average of two reports): SAR ${r.m.toFixed(1)}B`]} />;
+          }} />
+          <Bar dataKey="v" fill={color} radius={[6, 6, 0, 0]} barSize={64} isAnimationActive={false}>
+            <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `≈ ${Number(v).toFixed(1)}B`} style={{ fontSize: 13.5, fill: "#2B2547", fontWeight: 800 }} />
+          </Bar>
+        </BarChart>
+      </ResponsiveContainer>
     </div>
   );
 }

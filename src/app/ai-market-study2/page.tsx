@@ -1,5 +1,5 @@
-import { benchmarkSources, trajectory, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { YearBars, StartEndBars, GrowthOutlook, SectorDonut, TeamCostBars } from "@/components/study2-charts";
+import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, sizingBase, sizingTiers, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { TrendBars, GrowthOutlook, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
@@ -8,13 +8,15 @@ const sections = [{ id: "benchmarks", label: "KSA AI market benchmarks" }, { id:
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
 export default function AiMarketStudy2() {
+  const suggested = consultingSuggested(2026, 2030);
+  const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
+  const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
   const coreMonthly = team.filter((t) => t.kind === "core").reduce((a, t) => a + t.monthlySar, 0);
   const onDemand = team.filter((t) => t.kind === "ondemand");
   const onDemandEach = onDemand[0]?.monthlySar ?? 0;
   const onDemandAll = onDemand.reduce((a, t) => a + t.monthlySar, 0);
   const onDemandYear = onDemand.reduce((a, t) => a + annualCost(t), 0);
   const utilPct = Math.round(ON_DEMAND_UTILIZATION * 100);
-  const maxCagr = Math.max(...benchmarkSources.map((s) => s.cagr));
 
   return (
     <div className="cco">
@@ -30,7 +32,6 @@ export default function AiMarketStudy2() {
 
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>01</span>KSA AI market benchmarks</h2>
-        <p className="cco-lead">Three published market reports: the core AI software &amp; services market, the enterprise AI market, and the AI governance market. Values in Saudi riyals (SAR), with the published US dollar values below (1 USD = 3.75 SAR; M = million, B = billion).</p>
 
         <div className="bm-sources bm-sources-3">
           {benchmarkSources.map((s) => {
@@ -42,9 +43,7 @@ export default function AiMarketStudy2() {
                 <span className="bm-scope">{s.scope}</span>
                 <div className="bm-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR <span>{s.cagrPeriod}</span></div>
                 <div className="bm-chart-in">
-                  {s.id === "imarc"
-                    ? <YearBars data={trajectory(s, 2025, 2034)} color="#2F6FAE" height={220} compact />
-                    : <StartEndBars start={start} end={end} height={220} />}
+                  <TrendBars data={trajectoryTo(s, 2026, 2030)} color={s.color} line={s.color} height={250} />
                 </div>
                 <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">{s.site} · {s.published}</a>
               </div>
@@ -54,30 +53,34 @@ export default function AiMarketStudy2() {
 
         <div className="card bm-outlook">
           <div className="bm-outlook-head">
-            <h3 className="card-title">Growth outlook by market</h3>
-            <p className="card-sub">Market size in SAR (M = million, B = billion), log scale · large dots are published values, small dots are estimates between them</p>
+            <h3 className="card-title">Growth by market</h3>
           </div>
-          <div className="bm-outlook-body">
-            <div className="bm-outlook-chart">
-              <GrowthOutlook from={2024} to={2034} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectory(s, 2024, 2034), labelBelow: s.id === "imarc" }))} />
-            </div>
-            <div className="bm-outlook-side">
-              <span className="bm-outlook-k">Annual growth rate (CAGR)</span>
-              {benchmarkSources.map((s) => {
-                const pts = sorted(s);
-                const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
-                const end = pts[pts.length - 1];
-                return (
-                  <div key={s.id} className="bm-outlook-row" style={{ "--bm-c": s.color } as React.CSSProperties}>
-                    <div className="bm-outlook-name"><i />{s.scope}</div>
-                    <div className="bm-outlook-val"><b>{s.cagr.toFixed(1)}%</b><span>{s.cagrPeriod}</span></div>
-                    <div className="bm-outlook-track"><div style={{ width: `${(s.cagr / maxCagr) * 100}%` }} /></div>
-                    <div className="bm-outlook-range"><b>{sarText(start.usdM)}</b> ({start.year}) → <b>{sarText(end.usdM)}</b> ({end.year})<small>{usdText(start.usdM)} → {usdText(end.usdM)}</small></div>
-                  </div>
-                );
-              })}
-            </div>
+          <GrowthOutlook from={2026} to={2030} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectoryTo(s, 2026, 2030), labelBelow: s.id === "imarc" }))} />
+          <div className="bm-outlook-legend">
+            {benchmarkSources.map((s) => <span key={s.id} style={{ "--bm-c": s.color } as React.CSSProperties}><i />{s.scope}</span>)}
           </div>
+        </div>
+
+        <div className="card bm-blend">
+          <div className="bm-outlook-head">
+            <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2026–2030</h3>
+          </div>
+          <div className="bm-sug">
+            <div className="bm-sug-stats">
+              <div className="bm-sug-stat">
+                <span>Share of the AI market</span>
+                <b>≈ {CONSULTING_SHARE}%</b>
+                <small>of Saudi AI spend goes to consulting and advisory</small>
+              </div>
+              <div className="bm-sug-stat">
+                <span>Market size by 2030</span>
+                <b>{approxSar(sugLast.usdM)}</b>
+                <small>from {approxSar(sugFirst.usdM)} in 2026</small>
+              </div>
+            </div>
+            <SuggestedBars data={suggested} />
+          </div>
+          <p className="note">The {CONSULTING_SHARE}% is our assumption, not a published figure: services are about 24% of AI spend (IDC), and advisory is roughly a quarter to a third of services.</p>
         </div>
       </section>
 

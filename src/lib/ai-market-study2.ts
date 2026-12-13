@@ -64,6 +64,17 @@ export function trajectory(src: BenchmarkSource, from: number, to: number) {
   return out;
 }
 
+/** Like trajectory, but years after the last published value are extended at the stated CAGR (estimates). */
+export function trajectoryTo(src: BenchmarkSource, from: number, to: number) {
+  const out = trajectory(src, from, to);
+  let last = out[out.length - 1];
+  for (let y = last.year + 1; y <= to; y++) {
+    last = { year: y, usdM: last.usdM * (1 + src.cagr / 100), published: false };
+    out.push(last);
+  }
+  return out;
+}
+
 /** Growth rate implied by two published points, in %. */
 export function impliedCagr(src: BenchmarkSource) {
   const pts = [...src.points].sort((a, b) => a.year - b.year);
@@ -171,3 +182,17 @@ export const ON_DEMAND_UTILIZATION = 0.25; // on-demand experts used 25% of the 
 export const annualCost = (t: TeamRole) => t.monthlySar * 12 * (t.kind === "ondemand" ? ON_DEMAND_UTILIZATION : 1);
 export const sarK = (sar: number) => (sar >= 1_000_000 ? `SAR ${(sar / 1_000_000).toFixed(2)}M` : `SAR ${(sar / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`);
 export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 1_000_000 ? `$${(u / 1_000_000).toFixed(2)}M` : `$${(u / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`; };
+
+/** Suggested share of the Saudi AI market that is AI consulting & advisory spend (our assumption, %). */
+export const CONSULTING_SHARE = 7;
+
+/** Suggested AI consulting market per year: CONSULTING_SHARE % of the average of the Core AI and Enterprise AI market sizes. */
+export function consultingSuggested(from: number, to: number) {
+  const pick = (id: string) => benchmarkSources.find((s) => s.id === id)!;
+  const core = trajectoryTo(pick("imarc"), from, to);
+  const ent = trajectoryTo(pick("mnm"), from, to);
+  return core.map((c, i) => {
+    const marketUsdM = (c.usdM + ent[i].usdM) / 2;
+    return { year: c.year, marketUsdM, usdM: (marketUsdM * CONSULTING_SHARE) / 100 };
+  });
+}
