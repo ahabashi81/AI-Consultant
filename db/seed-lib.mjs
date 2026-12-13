@@ -1,11 +1,15 @@
 // Shared by `npm run db:reset`, first start-up, and the "Reset" button in Settings.
 import * as d from "./defaults.mjs";
 import * as e from "./entities.mjs";
+import { entitiesExtra } from "./entities-extra.mjs";
+
+const PRIORITY_SOURCE = "Nabeh priority list (Saudi_AI_Target_Entities_Directory_2026.xlsx)";
+const allEntities = [...e.entities.map((r) => ({ ...r, source: PRIORITY_SOURCE, sourceUrl: "" })), ...entitiesExtra];
 
 const TABLES = {
   setting: d.settings, segment: d.segments, role: d.roles, service: d.services, yearPlan: d.yearPlans,
   scenario: d.scenarios, risk: d.risks, kpi: d.kpis, competitor: d.competitors, offering: d.offerings,
-  entityStat: e.entityStats, samCore: e.samCore, entity: e.entities, sectorSpend: d.sectorSpend,
+  entityStat: e.entityStats, samCore: e.samCore, entity: allEntities, sectorSpend: d.sectorSpend,
 };
 const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend"]);
 
@@ -58,5 +62,17 @@ export function migrate(db) {
     const upd = db.prepare(`UPDATE "${table}" SET included = 0 WHERE "${key}" = ?`);
     for (const r of rows) if (r.included === false) upd.run(r[key]);
     if (table === "entityStat") db.exec(`UPDATE "entityStat" SET sector = 'Telecom' WHERE sector = 'Telecom & technology'`);
+  }
+  // Dec 2026: entity sources + the public-list entities toward the 705 (runs once, when the source column is added).
+  if (hasCol("entity", "name") && !hasCol("entity", "source")) {
+    db.exec(`ALTER TABLE "entity" ADD COLUMN source TEXT NOT NULL DEFAULT ''`);
+    db.exec(`ALTER TABLE "entity" ADD COLUMN sourceUrl TEXT NOT NULL DEFAULT ''`);
+    db.prepare(`UPDATE "entity" SET source = ? WHERE source = ''`).run(PRIORITY_SOURCE);
+    const start = db.prepare(`SELECT COALESCE(MAX(sort), 0) AS m FROM "entity"`).get().m + 1;
+    entitiesExtra.forEach((row, i) => {
+      const r = { ...row, sort: start + i };
+      const cols = Object.keys(r);
+      db.prepare(`INSERT INTO "entity" (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(r[c])));
+    });
   }
 }

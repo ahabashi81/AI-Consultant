@@ -12,14 +12,14 @@ export default function EntityDirectory({ entities }: { entities: Row[] }) {
   const priorities = useMemo(() => [...new Set(entities.map((e) => e.priorityLabel))], [entities]);
   const rows = entities.filter((e) =>
     (!sector || e.sectorLabel === sector) && (!priority || e.priorityLabel === priority) &&
-    (!q || [e.name, e.classification, e.domain, e.useCases, e.website].join(" ").toLowerCase().includes(q.toLowerCase())));
+    (!q || [e.name, e.classification, e.domain, e.useCases, e.website, e.source].join(" ").toLowerCase().includes(q.toLowerCase())));
   const host = (u: string) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } };
-  const tagFor = (p: string) => (p.startsWith("Very high") ? "tag-study" : /Tier 2/.test(p) ? "tag-neutral" : "tag-external");
+  const tagFor = (p: string) => (p.startsWith("Very high") ? "tag-study" : /Tier/.test(p) ? (/Tier 2/.test(p) ? "tag-neutral" : "tag-external") : "tag-neutral");
 
   return (
     <section className="card">
       <h2 className="card-title">Entities directory</h2>
-      <p className="card-sub">Entity names and details are shown as provided (Arabic).</p>
+      <p className="card-sub">Nabeh's 92 priority entities are shown as provided (Arabic); entities added from public lists are in English with their source.</p>
       <div className="filters no-print">
         <input type="text" placeholder="Search by name, domain or use case…" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search" />
         <select value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Sector">
@@ -34,7 +34,7 @@ export default function EntityDirectory({ entities }: { entities: Row[] }) {
       </div>
       <div className="table-wrap">
         <table className="entity-table">
-          <thead><tr><th>#</th><th>Entity</th><th>Sector</th><th>Classification</th><th>Domain</th><th>Suggested AI use cases</th><th>Priority</th><th>Website</th></tr></thead>
+          <thead><tr><th>#</th><th>Entity</th><th>Sector</th><th>Classification</th><th>Domain</th><th>Suggested AI use cases</th><th>Priority</th><th>Website</th><th>Source</th></tr></thead>
           <tbody>
             {rows.map((e, i) => (
               <tr key={e.id}>
@@ -46,6 +46,7 @@ export default function EntityDirectory({ entities }: { entities: Row[] }) {
                 <td dir="auto">{e.useCases}</td>
                 <td><span className={`tag ${tagFor(e.priorityLabel)}`}>{e.priorityLabel}</span></td>
                 <td>{e.website ? <a href={e.website} target="_blank" rel="noreferrer">{host(e.website)}</a> : ""}</td>
+                <td>{e.sourceUrl ? <a href={e.sourceUrl} target="_blank" rel="noreferrer">{e.source}</a> : e.source}</td>
               </tr>
             ))}
           </tbody>

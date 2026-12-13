@@ -1,5 +1,6 @@
 import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { TrendBars, GrowthOutlook, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
+import { namedEntities } from "@/lib/target-entities";
+import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study 2" };
 
@@ -76,16 +77,6 @@ export default function AiMarketStudy2() {
           })}
         </div>
 
-        <div className="card bm-outlook">
-          <div className="bm-outlook-head">
-            <h3 className="card-title">Growth by market</h3>
-          </div>
-          <GrowthOutlook from={2026} to={2030} series={benchmarkSources.map((s) => ({ key: s.id, name: s.scope, color: s.color, points: trajectoryTo(s, 2026, 2030), labelBelow: s.id === "imarc" }))} />
-          <div className="bm-outlook-legend">
-            {benchmarkSources.map((s) => <span key={s.id} style={{ "--bm-c": s.color } as React.CSSProperties}><i />{s.scope}</span>)}
-          </div>
-        </div>
-
         <div className="card bm-blend">
           <div className="bm-outlook-head">
             <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2026–2030</h3>
@@ -153,6 +144,28 @@ export default function AiMarketStudy2() {
         <div className="card sz-entities">
           <SectorDonut data={targetEntities} />
         </div>
+        <details className="card pk-fold te-fold">
+          <summary><span className="card-title">Full list of {namedEntities.length} named entities by sector</span><i aria-hidden /></summary>
+          <p className="pk-src-sub">Highlighted = in Nabeh&apos;s own 92-entity priority list. Every entity links to the public list it comes from. Full details on the <a href="/entities">Entities in Saudi Arabia</a> page.</p>
+          <div className="te-groups">
+            {targetEntities.map((g) => {
+              const list = namedEntities.filter((e) => e.sector === g.key);
+              return (
+                <div key={g.key} className="te-group">
+                  <h4>{g.name} <span>{list.length}</span></h4>
+                  <ul>
+                    {list.map((e) => (
+                      <li key={e.name} className={e.priority ? "te-prio" : undefined}>
+                        {e.url ? <a href={e.url} target="_blank" rel="noreferrer" title={e.source}>{e.name}</a> : <span title={e.source}>{e.name}</span>}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              );
+            })}
+          </div>
+        </details>
+
       </section>
 
       <section id="offerings" className="cco-section">

@@ -105,12 +105,13 @@ export const sizingTiers: SizingTier[] = [
 ];
 
 // Target entities by sector (counts from the earlier study; 705 in total, confirmed by Anas 9 Dec 2026).
+// Counts from the named list (Saudi_Target_Entities_List_toward_705.xlsx, 13 Dec 2026); key = sector in src/lib/target-entities.ts.
 export const targetEntities = [
-  { name: "Large private enterprises", detail: "TASI-listed & tier-1 family groups", count: 340, source: "Saudi Exchange / MC" },
-  { name: "Government", detail: "Ministries, authorities & funds", count: 160, source: "DGA / my.gov.sa" },
-  { name: "Semi-government", detail: "PIF portfolio & giga-projects", count: 100, source: "PIF Annual Report" },
-  { name: "Banking & financial", detail: "Banks, insurance & financial institutions", count: 65, source: "SAMA / IA" },
-  { name: "Telecom & major cloud/IT", detail: "Operators and large providers", count: 40, source: "CST" },
+  { key: "Large private enterprises", name: "Large private enterprises", detail: "TASI-listed companies & Forbes top family groups", count: 206, source: "Tadawul / Argaam / Forbes ME" },
+  { key: "Government", name: "Government", detail: "Ministries, authorities, national centers & funds", count: 133, source: "Saudipedia / Eye of Riyadh" },
+  { key: "Banking & financial", name: "Banking & financial", detail: "Banks, foreign branches, insurers & finance companies", count: 71, source: "SAMA list / Tadawul" },
+  { key: "Semi-government", name: "Semi-government", detail: "PIF portfolio & giga-projects", count: 64, source: "PIF portfolio lists" },
+  { key: "Telecom & major cloud/IT", name: "Telecom & major cloud/IT", detail: "Operators, infrastructure & listed IT", count: 14, source: "Tadawul / Nabeh list" },
 ];
 
 // Section 3: service offerings & pricing (Anas's packages, 9 Dec 2026). Prices are indicative estimates, not published tariffs.

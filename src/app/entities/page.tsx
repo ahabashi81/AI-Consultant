@@ -12,6 +12,8 @@ export default async function Entities() {
   const sectors = [...new Set(entities.map((e) => e.sector))];
   const priorities = [...new Set(entities.map((e) => e.priority))];
   const tier1 = entities.filter((e) => /Tier 1/i.test(e.priority)).length;
+  const tier2 = entities.filter((e) => /Tier 2/i.test(e.priority)).length;
+  const fromLists = entities.length - tier1 - tier2;
   const veryHigh = entities.filter((e) => e.priority.includes("جداً")).length;
   const bySector = sectors.map((s) => ({ label: sectorEn(s), value: entities.filter((e) => e.sector === s).length }));
   const avg = (r: { minCount: number; maxCount: number }) => (r.minCount + r.maxCount) / 2;
@@ -19,12 +21,12 @@ export default async function Entities() {
 
   return (
     <>
-      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026), with their classification, domain, suggested AI use cases and targeting priority, plus the official references behind the market totals." />
+      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026): Nabeh's 92 priority entities plus entities from public lists (ministries, authorities, PIF portfolio, banks, insurers and Tadawul-listed companies), each with its source." />
 
       <div className="grid g4">
         <Stat label="Named entities" value={num(entities.length)} sub={`Across ${sectors.length} sectors`} />
         <Stat label="Tier 1 priority" value={num(tier1)} sub={`${num(veryHigh)} rated very high`} />
-        <Stat label="Tier 2 priority" value={num(entities.length - tier1)} sub="Medium to high" />
+        <Stat label="Tier 2 priority" value={num(tier2)} sub={`Medium to high · ${num(fromLists)} more from public lists`} />
         <Stat label="Largest sector" value={[...bySector].sort((a, b) => b.value - a.value)[0]?.label ?? "-"} />
       </div>
 

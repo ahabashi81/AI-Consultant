@@ -163,9 +163,11 @@ export const tables = {
       { name: "useCases", label: "Use cases", type: "text", wide: true },
       { name: "priority", label: "Priority", type: "text" },
       { name: "website", label: "Website", type: "text" },
+      { name: "source", label: "Source", type: "text" },
+      { name: "sourceUrl", label: "Source URL", type: "text" },
       { name: "included", label: "Show on site", type: "bool" },
     ],
-    blank: { sector: "", name: "New entity", classification: "", domain: "", useCases: "", priority: "", website: "", included: true },
+    blank: { sector: "", name: "New entity", classification: "", domain: "", useCases: "", priority: "", website: "", source: "", sourceUrl: "", included: true },
   },
 } satisfies Record<string, TableCfg>;
 
