@@ -12,7 +12,7 @@ const LAYOUT: { title: string; keys: string[]; years?: boolean }[] = [
   { title: "TAM: AI consulting market (software consulting × AI share)", keys: ["s2AiShareSw", "s2TamGrowth"] },
   { title: "SAM: demand from target entities (2027)", keys: ["s2SamEntities", "s2BuyRate2027", "s2EngPerBuyer2027", "s2MarketPrice2027"] },
   { title: "SAM: demand from target entities (2030)", keys: ["s2BuyRate2030", "s2EngPerBuyer2030", "s2MarketPrice2030"] },
-  { title: "SOM: engagements Nabeh wins", keys: ["s2Som27Deals", "s2Som30Deals"] },
+  { title: "SOM: engagements Nabeh wins", keys: ["s2OurPriceK", "s2Som27Deals", "s2Som30Deals"] },
   { title: "Clients and team", keys: ["s2ExistingClients", "s2OnDemandUtil"] },
 ];
 

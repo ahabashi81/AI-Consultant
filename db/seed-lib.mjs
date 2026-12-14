@@ -57,6 +57,11 @@ export function seedMissing(db) {
   }
   // Dec 14 night: TAM now from Credence software consulting × AI share; TAM 2030 ≈ 2.2B
   db.prepare(`UPDATE s2Swot SET chip = '1.6 → 2.2B' WHERE chip = '1.6 → 4.2B'`).run();
+  // Dec 15 (Anas): SAM 1 engagement per buyer, price SAR 250K for SAM and SOM. Runs once, before s2OurPriceK exists.
+  if (hasKey("s2EngPerBuyer2027") && !hasKey("s2OurPriceK")) {
+    const setv = db.prepare(`UPDATE setting SET value = ? WHERE key = ?`);
+    for (const [k, v] of [["s2EngPerBuyer2027", 1], ["s2MarketPrice2027", 250], ["s2MarketPrice2030", 275]]) setv.run(v, k);
+  }
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));

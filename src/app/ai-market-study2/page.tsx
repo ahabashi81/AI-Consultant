@@ -33,7 +33,7 @@ export default function AiMarketStudy2() {
   const SAM_27_SAR_M = samOf(2027), sam30 = samOf(2030);
   const samShare = SAM_27_SAR_M / tam27;
   // SOM: engagements Nabeh wins × our average price.
-  const avgDealK = packages.reduce((a, p) => a + (p.sarLowK + p.sarHighK) / 2, 0) / packages.length;
+  const avgDealK = study.ourPriceK; // Nabeh average price per engagement (Settings)
   const deals27 = study.som27Deals;
   const SOM_30_DEALS = study.som30Deals;
   const SOM_27_SAR_M = (deals27 * avgDealK) / 1000;
@@ -187,8 +187,8 @@ export default function AiMarketStudy2() {
           ))}
           <div className="sx-logic">
             <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi software consulting market {sarS(cons27)} (2027, Credence) × {study.aiShareSw}% AI share, then +{study.tamGrowth}% a year (Credence CAGR).</span></div>
-            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagements × SAR {study.marketPriceK[2027]}K (2027).</span></div>
-            <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K average price.</span></div>
+            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagement{study.engPerBuyer[2027] === 1 ? "" : "s"} × SAR {study.marketPriceK[2027]}K (2027).</span></div>
+            <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K per engagement.</span></div>
           </div>
           {(() => {
             const r = aiShareRefs, max = 30, pos = (v: number) => `${(v / max) * 100}%`;
@@ -389,7 +389,7 @@ export default function AiMarketStudy2() {
             ))}
             <div className="cm-us-box">
               <span className="cm-grp-k"><i className="cm-us-dot" />Nabeh: the open gap</span>
-              <p>Specialist AI advisory with enterprise credibility, at about half the market price (avg SAR {avgDealK}K vs SAR {study.marketPriceK[2027]}K). Vendor-neutral, NAII-focused.</p>
+              <p>Specialist AI advisory with enterprise credibility at market price (SAR {avgDealK}K per engagement), well below the global firms. Vendor-neutral, NAII-focused.</p>
             </div>
             <small className="cm-note">Placement is a qualitative reading, not measured data.</small>
           </div>
