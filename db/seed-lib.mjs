@@ -35,6 +35,8 @@ export function seedMissing(db) {
   // Benchmark markets added in later versions
   const mk = new Set(db.prepare(`SELECT key FROM s2Market`).all().map((r) => r.key));
   const start = db.prepare(`SELECT COALESCE(MAX(sort), 0) AS m FROM s2Market`).get().m + 1;
+  // Dec 14: IDC + Credence added and all five benchmarks feed the AI consulting market (Anas); runs once, when IDC is first added.
+  if (mk.size && !mk.has("idc")) db.exec(`UPDATE s2Market SET inTam = 1`);
   s2.s2Market.filter((r) => !mk.has(r.key)).forEach((r, i) => {
     const row = { ...r, sort: start + i }; const cols = Object.keys(row);
     db.prepare(`INSERT INTO s2Market (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(row[c])));

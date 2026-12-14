@@ -124,7 +124,7 @@ export default function AiMarketStudy2() {
         <h2 className="cco-h2"><span>02</span>KSA AI market benchmarks</h2>
 
         <div className="bm-sources bm-sources-3 bm-sources-5">
-          {benchmarkSources.map((s) => {
+          {[...benchmarkSources].sort((a, b) => a.cagr - b.cagr).map((s) => {
             const pts = sorted(s);
             const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
             const end = pts[pts.length - 1];
@@ -160,7 +160,7 @@ export default function AiMarketStudy2() {
             </div>
             <SuggestedBars data={suggested} />
           </div>
-          <p className="note">Consulting share by year (our assumption, set in Settings): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(" and ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
+          <p className="note">Consulting share by year (our assumption, set in Settings): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(", ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
         </div>
       </section>
 

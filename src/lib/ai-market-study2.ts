@@ -83,13 +83,14 @@ export function trajectory(src: BenchmarkSource, from: number, to: number) {
 
 /** Like trajectory, but years after the last published value are extended at the stated CAGR (estimates). */
 export function trajectoryTo(src: BenchmarkSource, from: number, to: number) {
-  const out = trajectory(src, from, to);
+  const first = Math.min(from, ...src.points.map((p) => p.year));
+  const out = trajectory(src, first, to);
   let last = out[out.length - 1];
   for (let y = last.year + 1; y <= to; y++) {
     last = { year: y, usdM: last.usdM * (1 + src.cagr / 100), published: false };
     out.push(last);
   }
-  return out;
+  return out.filter((p) => p.year >= from);
 }
 
 /** Growth rate implied by two published points, in %. */
@@ -207,7 +208,7 @@ export const CONSULTING_SHARE = 7;
 /** Suggested AI consulting market per year: CONSULTING_SHARE % of the average of the Core AI and Enterprise AI market sizes. */
 export function consultingSuggested(from: number, to: number, sources: BenchmarkSource[] = benchmarkSources, share: number | ((year: number) => number) = CONSULTING_SHARE) {
   const shareOf = (y: number) => (typeof share === "function" ? share(y) : share);
-  const chosen = sources.filter((s) => s.inTam ?? (s.id === "imarc" || s.id === "mnm"));
+  const chosen = sources.filter((s) => s.inTam ?? true);
   const used = chosen.length ? chosen : sources.filter((s) => s.id === "imarc" || s.id === "mnm");
   const paths = used.map((s) => trajectoryTo(s, from, to));
   return paths[0].map((c, i) => {

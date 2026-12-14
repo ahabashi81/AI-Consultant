@@ -17,9 +17,9 @@ export const settings = [
 export const s2Market = [
   { inTam: true, key: "imarc", scope: "Core AI software & services", startYear: 2026, startUsdM: 1429.0, endYear: 2034, endUsdM: 4374.5, cagr: 15.01, url: "https://www.imarcgroup.com/saudi-arabia-artificial-intelligence-market" },
   { inTam: true, key: "mnm", scope: "Enterprise AI (hardware, software, services)", startYear: 2026, startUsdM: 3573.5, endYear: 2031, endUsdM: 21394.5, cagr: 29.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
-  { inTam: false, key: "idc", scope: "IT services (all)", startYear: 2022, startUsdM: 4159.6, endYear: 2027, endUsdM: 6400, cagr: 9.0, url: "https://www.idc.com/resource-center/press-releases/saudi-arabia-leads-it-services-growth-in-the-middle-east-and-africa/" },
-  { inTam: false, key: "credence", scope: "Software consulting", startYear: 2026, startUsdM: 2750, endYear: 2035, endUsdM: 7590, cagr: 11.95, url: "https://www.credenceresearch.com/report/saudi-arabia-software-consulting-market" },
-  { inTam: false, key: "gov", scope: "AI governance", startYear: 2024, startUsdM: 9.84, endYear: 2029, endUsdM: 67.71, cagr: 47.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
+  { inTam: true, key: "idc", scope: "IT services (all)", startYear: 2022, startUsdM: 4159.6, endYear: 2027, endUsdM: 6400, cagr: 9.0, url: "https://www.idc.com/resource-center/press-releases/saudi-arabia-leads-it-services-growth-in-the-middle-east-and-africa/" },
+  { inTam: true, key: "credence", scope: "Software consulting", startYear: 2026, startUsdM: 2750, endYear: 2035, endUsdM: 7590, cagr: 11.95, url: "https://www.credenceresearch.com/report/saudi-arabia-software-consulting-market" },
+  { inTam: true, key: "gov", scope: "AI governance", startYear: 2024, startUsdM: 9.84, endYear: 2029, endUsdM: 67.71, cagr: 47.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
 ];
 
 export const s2Package = [
