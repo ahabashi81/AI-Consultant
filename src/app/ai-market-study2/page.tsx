@@ -197,7 +197,7 @@ export default function AiMarketStudy2() {
           ))}
           <div className="sx-logic">
             <div><b style={{ color: "#6A85FF" }}>TAM</b><span>{shareOf(2027)}% of the Saudi AI market goes to consulting in 2027, {shareOf(2030)}% in 2030.</span></div>
-            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{Math.round(samShare * 100)}% of TAM: ~353 reachable large entities, backed by {EXISTING_CLIENTS} existing clients.</span></div>
+            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>SAM 2027 = {sarS(SAM_27_SAR_M)} (set in Settings), {Math.round(samShare * 100)}% of TAM: ~{study.samEntities} reachable large entities, backed by {EXISTING_CLIENTS} existing clients.</span></div>
             <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>Engagements × average SAR {Math.round(avgDealK)}K from our service prices.</span></div>
           </div>
         </div>

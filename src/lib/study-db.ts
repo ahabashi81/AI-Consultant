@@ -64,6 +64,7 @@ export function loadStudy() {
     som27Deals: num("s2Som27Deals", 19),
     som30Deals: num("s2Som30Deals", 57),
     clients: num("s2ExistingClients", 210),
+    samEntities: num("s2SamEntities", 353),
     util: num("s2OnDemandUtil", 25) / 100,
   };
 }

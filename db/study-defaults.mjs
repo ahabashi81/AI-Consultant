@@ -6,6 +6,7 @@ export const settings = [
   { key: "s2Share2029", value: 20, label: "AI consulting share of the AI market, 2029", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Share2030", value: 15, label: "AI consulting share of the AI market, 2030", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Sam27", value: 500, label: "SAM 2027", group: "AI Consultation Market Study", unit: "SAR millions", note: "planning" },
+  { key: "s2SamEntities", value: 353, label: "Reachable large entities (SAM)", group: "AI Consultation Market Study", unit: "entities", note: "planning" },
   { key: "s2Som27", value: 3.5, label: "SOM 2027 (our expected revenue)", group: "AI Consultation Market Study", unit: "SAR millions", note: "planning" },
   { key: "s2Som27Deals", value: 19, label: "Engagements in 2027", group: "AI Consultation Market Study", unit: "engagements", note: "planning" },
   { key: "s2Som30Deals", value: 57, label: "Engagements in 2030", group: "AI Consultation Market Study", unit: "engagements", note: "planning" },
