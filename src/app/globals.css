@@ -975,3 +975,6 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .bm-mini-head{flex-direction:column;align-items:flex-start;gap:2px}
 .bm-mini .bm-scope{min-height:28px;display:flex;align-items:flex-end}
 .bm-mini-cagr b{font-size:17px}
+.bm-feat-cagr{margin-left:auto}
+.bm-feat-cagr b{color:var(--bm-c);font-size:17px}
+.bm-top .bm-feat-k,.bm-feat-head h3{white-space:nowrap}

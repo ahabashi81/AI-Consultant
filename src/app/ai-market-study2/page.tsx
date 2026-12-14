@@ -121,14 +121,9 @@ export default function AiMarketStudy2() {
                     <div className="bm-feat-head">
                       <span className="bm-feat-k">Consulting market</span>
                       <h3>{feat.scope} in Saudi Arabia</h3>
+                      <span className="bm-mini-cagr bm-feat-cagr"><b>{feat.cagr.toFixed(2)}%</b> CAGR</span>
                     </div>
-                    <div className="bm-feat-facts">
-                      <div className="bm-fact"><span>Growth</span><b>{feat.cagr.toFixed(2)}%</b><small>CAGR {feat.cagrPeriod}</small></div>
-                      <div className="bm-fact"><span>Size 2026 → 2030</span><b>{sarText(featPath[0].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")} → {sarText(featPath[featPath.length - 1].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B").replace("SAR ", "")}</b><small>SAR</small></div>
-                      <div className="bm-fact bm-fact-hi"><span>Fastest-growing</span><b>AI &amp; data</b><small>13.75% CAGR</small></div>
-                      <div className="bm-fact"><span>Who buys</span><b>Gov 33%</b><small>Large firms 71% · Riyadh 57%</small></div>
-                    </div>
-                    <TrendBars data={featPath} color={feat.color} line={feat.color} height={190} compact />
+                    <TrendBars data={featPath} color={feat.color} line={feat.color} height={180} compact />
                     <a className="bm-link" href={feat.url} target="_blank" rel="noreferrer">{feat.site} · {feat.published}</a>
                   </div>
                 )}
@@ -136,7 +131,7 @@ export default function AiMarketStudy2() {
                   <span className="bm-ai-k">Our market</span>
                   <h3>AI consulting market in Saudi Arabia, 2027–2030</h3>
                   <small className="bm-ai-sub">+{study.tamGrowth}% a year</small>
-                  <SuggestedBars data={suggested} height={262} />
+                  <SuggestedBars data={suggested} height={158} />
                 </div>
               </div>
               <div className="bm-mini-row">
