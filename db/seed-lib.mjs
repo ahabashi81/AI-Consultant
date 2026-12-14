@@ -32,6 +32,15 @@ export function seedMissing(db) {
     const n = db.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get().n;
     if (n === 0) insertRows(db, table, rows);
   }
+  // Benchmark markets added in later versions (Dec 14: Mordor Intelligence)
+  const mk = new Set(db.prepare(`SELECT key FROM s2Market`).all().map((r) => r.key));
+  const start = db.prepare(`SELECT COALESCE(MAX(sort), 0) AS m FROM s2Market`).get().m + 1;
+  s2.s2Market.filter((r) => !mk.has(r.key)).forEach((r, i) => {
+    const row = { ...r, sort: start + i }; const cols = Object.keys(row);
+    db.prepare(`INSERT INTO s2Market (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => row[c]));
+  });
+  db.prepare(`DELETE FROM setting WHERE key = 's2ConsultingShare'`).run();
+  db.prepare(`UPDATE s2Swot SET chip = '4.4 → 4.9B' WHERE chip = '0.9 → 2.3B'`).run();
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));

@@ -1,6 +1,10 @@
 // Defaults for the "AI Consultation Market Study" page (/ai-market-study2). Editable from Settings.
 export const settings = [
-  { key: "s2ConsultingShare", value: 7, label: "Share of the Saudi AI market that is consulting (TAM)", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2Share2026", value: 35, label: "AI consulting share of the AI market, 2026", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2Share2027", value: 35, label: "AI consulting share of the AI market, 2027", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2Share2028", value: 30, label: "AI consulting share of the AI market, 2028", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2Share2029", value: 20, label: "AI consulting share of the AI market, 2029", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2Share2030", value: 15, label: "AI consulting share of the AI market, 2030", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Sam27", value: 500, label: "SAM 2027", group: "AI Consultation Market Study", unit: "SAR millions", note: "planning" },
   { key: "s2Som27", value: 3.5, label: "SOM 2027 (our expected revenue)", group: "AI Consultation Market Study", unit: "SAR millions", note: "planning" },
   { key: "s2Som30Deals", value: 57, label: "Engagements in 2030", group: "AI Consultation Market Study", unit: "engagements", note: "planning" },
@@ -11,6 +15,7 @@ export const settings = [
 export const s2Market = [
   { key: "imarc", scope: "Core AI software & services", startYear: 2026, startUsdM: 1429.0, endYear: 2034, endUsdM: 4374.5, cagr: 15.01, url: "https://www.imarcgroup.com/saudi-arabia-artificial-intelligence-market" },
   { key: "mnm", scope: "Enterprise AI (hardware, software, services)", startYear: 2026, startUsdM: 3573.5, endYear: 2031, endUsdM: 21394.5, cagr: 29.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
+  { key: "mordor", scope: "Big data & AI", startYear: 2026, startUsdM: 680, endYear: 2031, endUsdM: 2810, cagr: 32.87, url: "https://www.mordorintelligence.com/industry-reports/saudi-arabia-big-data-and-artificial-intelligence-market" },
   { key: "gov", scope: "AI governance", startYear: 2024, startUsdM: 9.84, endYear: 2029, endUsdM: 67.71, cagr: 47.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
 ];
 
@@ -39,7 +44,7 @@ export const s2Swot = [
   { quadrant: "W", chip: "3 × 25%", text: "key expertise (architecture, risk, data) is on-demand, not in-house", url: "" },
   { quadrant: "W", chip: "0.7%", text: "SOM share of SAM in 2027: a new name in AI consulting", url: "" },
   { quadrant: "W", chip: "488 / 705", text: "target entities named so far", url: "" },
-  { quadrant: "O", chip: "0.9 → 2.3B", text: "AI consulting market in SAR, 2027 to 2030", url: "" },
+  { quadrant: "O", chip: "4.4 → 4.9B", text: "AI consulting market in SAR, 2027 to 2030", url: "" },
   { quadrant: "O", chip: "29.1%", text: "yearly growth of Saudi enterprise AI (MarketsandMarkets)", url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
   { quadrant: "O", chip: "47.1%", text: "yearly growth of AI governance, our risk framework service", url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
   { quadrant: "O", chip: "197", text: "government and semi-government entities in the target list", url: "" },

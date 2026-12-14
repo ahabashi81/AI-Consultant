@@ -14,10 +14,10 @@ export const dynamic = "force-dynamic";
 export default function AiMarketStudy2() {
   const study = loadStudy();
   const { sources: benchmarkSources, packages, team, swot, sectors: targetEntities, named: namedEntities } = study;
-  const CONSULTING_SHARE = study.share;
+  const shareOf = study.shareByYear;
   const ON_DEMAND_UTILIZATION = study.util;
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
-  const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, study.share);
+  const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, shareOf);
   const suggested = consultingSuggested(2026, 2030);
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
@@ -86,7 +86,7 @@ export default function AiMarketStudy2() {
             <div>
               <div className="ex-lbl">The market in 2027</div>
               <div className="ex-r3">
-                <div className="ex-t"><div className="ex-top"><span className="ex-tag">TAM</span>Saudi AI consulting</div><b>{sarS(tam27)}</b><small>${(tam27 / 3.75).toFixed(0)}M</small></div>
+                <div className="ex-t"><div className="ex-top"><span className="ex-tag">TAM</span>Saudi AI consulting</div><b>{sarS(tam27)}</b><small>{tam27 / 3.75 >= 1000 ? `$${(tam27 / 3750).toFixed(2)}B` : `$${(tam27 / 3.75).toFixed(0)}M`}</small></div>
                 <div className="ex-t"><div className="ex-top"><span className="ex-tag">SAM</span>Reachable market</div><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
                 <div className="ex-t ex-gold"><div className="ex-top"><span className="ex-tag">SOM</span>Our revenue</div><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
               </div>
@@ -124,7 +124,7 @@ export default function AiMarketStudy2() {
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>02</span>KSA AI market benchmarks</h2>
 
-        <div className="bm-sources bm-sources-3">
+        <div className="bm-sources bm-sources-3 bm-sources-4">
           {benchmarkSources.map((s) => {
             const pts = sorted(s);
             const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
@@ -150,8 +150,8 @@ export default function AiMarketStudy2() {
             <div className="bm-sug-stats">
               <div className="bm-sug-stat">
                 <span>Share of the AI market</span>
-                <b>≈ {CONSULTING_SHARE}%</b>
-                <small>of Saudi AI spend goes to consulting and advisory</small>
+                <b>{shareOf(2027)}% → {shareOf(2030)}%</b>
+                <small>of Saudi AI spend goes to consulting, 2027 to 2030</small>
               </div>
               <div className="bm-sug-stat">
                 <span>Market size by 2030</span>
@@ -161,7 +161,7 @@ export default function AiMarketStudy2() {
             </div>
             <SuggestedBars data={suggested} />
           </div>
-          <p className="note">The {CONSULTING_SHARE}% is our assumption, not a published figure: services are about 24% of AI spend (IDC), and advisory is roughly a quarter to a third of services.</p>
+          <p className="note">Consulting share by year (our assumption, set in Settings): {[2026, 2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to the average of the Core AI and Enterprise AI markets.</p>
         </div>
       </section>
 
@@ -197,7 +197,7 @@ export default function AiMarketStudy2() {
             </div>
           ))}
           <div className="sx-logic">
-            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>{CONSULTING_SHARE}% of the Saudi AI market goes to consulting.</span></div>
+            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>{shareOf(2027)}% of the Saudi AI market goes to consulting in 2027, {shareOf(2030)}% in 2030.</span></div>
             <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{Math.round(samShare * 100)}% of TAM: ~353 reachable large entities, backed by {EXISTING_CLIENTS} existing clients.</span></div>
             <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>Engagements × average SAR {Math.round(avgDealK)}K from our service prices.</span></div>
           </div>

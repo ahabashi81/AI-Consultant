@@ -58,7 +58,7 @@ export function loadStudy() {
 
   return {
     sources, packages, team, swot, sectors, named,
-    share: num("s2ConsultingShare", 7),
+    shareByYear: (y: number) => num(`s2Share${Math.min(2030, Math.max(2026, y))}`, 15),
     sam27: num("s2Sam27", 500),
     som27: num("s2Som27", 3.5),
     som30Deals: num("s2Som30Deals", 57),

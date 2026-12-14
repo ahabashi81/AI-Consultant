@@ -893,3 +893,5 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .ex-compact .ex-chart line{stroke:#DAD6EC}
 .ex-compact .ex-legend{color:#5F5986}
 .ex-compact .ex-note{color:#7A7499}
+.bm-sources-3.bm-sources-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .bm-sources-3.bm-sources-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

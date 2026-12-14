@@ -46,6 +46,14 @@ export const benchmarkSources: BenchmarkSource[] = [
     cagr: 47.1, cagrPeriod: "2024–2029", published: "Aug 2026",
     url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia", site: "marketsandmarkets.com", kind: "niche",
   },
+  {
+    id: "mordor", publisher: "Mordor Intelligence", report: "Saudi Arabia Big Data and Artificial Intelligence Market (2026–2031)",
+    scope: "Big data & AI", scopeNote: "Big data and AI hardware, software and services",
+    color: "#E07B39",
+    points: [{ year: 2026, usdM: 680, published: true }, { year: 2031, usdM: 2810, published: true }],
+    cagr: 32.87, cagrPeriod: "2026–2031", published: "Aug 2026",
+    url: "https://www.mordorintelligence.com/industry-reports/saudi-arabia-big-data-and-artificial-intelligence-market", site: "mordorintelligence.com", kind: "market",
+  },
 ];
 
 /** Year-by-year path between published points (geometric interpolation). Points between published years are estimates. */
@@ -188,13 +196,14 @@ export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 
 export const CONSULTING_SHARE = 7;
 
 /** Suggested AI consulting market per year: CONSULTING_SHARE % of the average of the Core AI and Enterprise AI market sizes. */
-export function consultingSuggested(from: number, to: number, sources: BenchmarkSource[] = benchmarkSources, share: number = CONSULTING_SHARE) {
+export function consultingSuggested(from: number, to: number, sources: BenchmarkSource[] = benchmarkSources, share: number | ((year: number) => number) = CONSULTING_SHARE) {
+  const shareOf = (y: number) => (typeof share === "function" ? share(y) : share);
   const pick = (id: string) => sources.find((s) => s.id === id)!;
   const core = trajectoryTo(pick("imarc"), from, to);
   const ent = trajectoryTo(pick("mnm"), from, to);
   return core.map((c, i) => {
     const marketUsdM = (c.usdM + ent[i].usdM) / 2;
-    return { year: c.year, marketUsdM, usdM: (marketUsdM * share) / 100 };
+    return { year: c.year, marketUsdM, share: shareOf(c.year), usdM: (marketUsdM * shareOf(c.year)) / 100 };
   });
 }
 
@@ -214,7 +223,7 @@ export const swot: { key: "S" | "W" | "O" | "T"; title: string; items: SwotItem[
     { chip: "488 / 705", text: "target entities named so far" },
   ] },
   { key: "O", title: "Opportunities", items: [
-    { chip: "0.9 → 2.3B", text: "AI consulting market in SAR, 2027 to 2030" },
+    { chip: "4.4 → 4.9B", text: "AI consulting market in SAR, 2027 to 2030" },
     { chip: "29.1%", text: "yearly growth of Saudi enterprise AI (MarketsandMarkets)", url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
     { chip: "47.1%", text: "yearly growth of AI governance, our risk framework service", url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
     { chip: "197", text: "government and semi-government entities in the target list" },
