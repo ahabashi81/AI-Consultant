@@ -291,3 +291,25 @@ export const competitorGroups = [
   { k: "Saudi integrators", c: "#0E7C86", names: ["Saudi Business Machines", "solutions by stc", "Ejada Systems", "Elm"], note: "Local presence and large implementation contracts." },
   { k: "Platform vendors", c: "#C2410C", names: ["SAP", "Oracle"], note: "Sell their own cloud and AI; advice tied to their platform." },
 ];
+
+/** Competitor positioning map (qualitative placement, Claude's reading; x: generalist → AI specialist, y: local/lower price → global/premium). */
+export const competitorMapGroups = [
+  { id: "global", k: "Global consultancies", c: "#382E68" },
+  { id: "saudi", k: "Saudi IT integrators", c: "#0E7C86" },
+  { id: "naii", k: "AI & NAII specialists", c: "#C2410C" },
+] as const;
+export const competitorMap: { n: string; g: "global" | "saudi" | "naii"; x: number; y: number; site?: string }[] = [
+  { n: "Accenture", g: "global", x: 58, y: 92 },
+  { n: "Deloitte", g: "global", x: 46, y: 86 },
+  { n: "PwC", g: "global", x: 36, y: 80 },
+  { n: "IBM Consulting", g: "global", x: 66, y: 76 },
+  { n: "solutions by stc", g: "saudi", x: 26, y: 64 },
+  { n: "Elm", g: "saudi", x: 38, y: 56 },
+  { n: "Saudi Business Machines", g: "saudi", x: 14, y: 50 },
+  { n: "Ejada Systems", g: "saudi", x: 24, y: 40 },
+  { n: "Expert Vision (EVC)", g: "naii", x: 66, y: 32, site: "evc" },
+  { n: "Ejad Tech", g: "naii", x: 74, y: 20, site: "ejadtech.sa" },
+  { n: "Kaizen", g: "naii", x: 58, y: 14, site: "kaizen.sa" },
+  { n: "Octopus", g: "naii", x: 88, y: 26, site: "pioctopus.ai" },
+  { n: "Nexroot", g: "naii", x: 84, y: 11, site: "nexroot.io" },
+];

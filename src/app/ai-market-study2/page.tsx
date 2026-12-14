@@ -1,6 +1,7 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
+import { CompetitorMap } from "@/components/competitor-map";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study" };
@@ -354,21 +355,23 @@ export default function AiMarketStudy2() {
           </div>
         </div>
 
-        <div className="ls-comp">
-          <h3 className="ls-h">Competitors</h3>
-          <div className="ls-comp-grid">
-            {competitorGroups.map((g) => (
-              <div key={g.k} className="ls-comp-c" style={{ "--ls-c": g.c } as React.CSSProperties}>
-                <span className="ls-comp-k">{g.k}</span>
-                <div className="ls-chips">{g.names.map((n) => <span key={n}>{n}</span>)}</div>
-                <small>{g.note}</small>
+        <div className="ls-comp cm-wrap">
+          <div className="cm-map">
+            <h3 className="ls-h">Competitive landscape</h3>
+            <CompetitorMap />
+          </div>
+          <div className="cm-side">
+            {competitorMapGroups.map((g) => (
+              <div key={g.id} className="cm-grp" style={{ "--ls-c": g.c } as React.CSSProperties}>
+                <span className="cm-grp-k"><i />{g.k}</span>
+                <div className="ls-chips">{competitorMap.filter((c) => c.g === g.id).map((c) => <span key={c.n}>{c.n}</span>)}</div>
               </div>
             ))}
-            <div className="ls-comp-c ls-us">
-              <span className="ls-comp-k">Nabeh</span>
-              <div className="ls-chips"><span>Vendor-neutral</span><span>NAII specialist</span><span>Avg SAR {avgDealK}K</span></div>
-              <small>Focused AI advisory at about half the market price (SAR {study.marketPriceK[2027]}K).</small>
+            <div className="cm-us-box">
+              <span className="cm-grp-k"><i className="cm-us-dot" />Nabeh: the open gap</span>
+              <p>Specialist AI advisory with enterprise credibility, at about half the market price (avg SAR {avgDealK}K vs SAR {study.marketPriceK[2027]}K). Vendor-neutral, NAII-focused.</p>
             </div>
+            <small className="cm-note">Placement is a qualitative reading, not measured data.</small>
           </div>
         </div>
         <a className="ls-src" href={landscapeSource.url} target="_blank" rel="noreferrer">Source: {landscapeSource.label}</a>
