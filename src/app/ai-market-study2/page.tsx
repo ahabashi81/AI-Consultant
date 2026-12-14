@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, aiShareRefs, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { CompetitorMap } from "@/components/competitor-map";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
@@ -190,6 +190,25 @@ export default function AiMarketStudy2() {
             <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagements × SAR {study.marketPriceK[2027]}K (2027).</span></div>
             <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K average price.</span></div>
           </div>
+          {(() => {
+            const r = aiShareRefs, max = 30, pos = (v: number) => `${(v / max) * 100}%`;
+            return (
+              <div className="ws">
+                <div className="ws-head"><b>Why {study.aiShareSw}% AI share?</b><span>Our assumption, placed inside the range that published references give.</span></div>
+                <div className="ws-track">
+                  <div className="ws-band" style={{ left: pos(r.low.v), width: `${((r.high.v - r.low.v) / max) * 100}%` }} />
+                  <div className="ws-pt" style={{ left: pos(r.low.v) }}><i /><b>{r.low.v}%</b><a href={r.low.url} target="_blank" rel="noreferrer">{r.low.k}</a></div>
+                  <div className="ws-pt ws-us" style={{ left: pos(study.aiShareSw) }}><i /><b>{study.aiShareSw}%</b><span>Nabeh study</span></div>
+                  <div className="ws-pt" style={{ left: pos(r.high.v) }}><i /><b>{r.high.v}%</b><a href={r.high.url} target="_blank" rel="noreferrer">{r.high.k}</a></div>
+                </div>
+                <div className="ws-why">
+                  <div><em>↑</em><span>{r.credence.up}: above the low end.</span></div>
+                  <div><em>↓</em><span>{r.credence.down}: closer to the low end than the high.</span></div>
+                  <a href={r.credence.url} target="_blank" rel="noreferrer">Credence Research, 2026</a>
+                </div>
+              </div>
+            );
+          })()}
         </div>
       </section>
 

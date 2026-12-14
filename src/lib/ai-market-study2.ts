@@ -313,3 +313,10 @@ export const competitorMap: { n: string; g: "global" | "saudi" | "naii"; x: numb
   { n: "Octopus", g: "naii", x: 88, y: 26, site: "pioctopus.ai" },
   { n: "Nexroot", g: "naii", x: 84, y: 11, site: "nexroot.io" },
 ];
+
+/** Evidence for the AI share of consulting used in TAM. */
+export const aiShareRefs = {
+  low: { v: 7.3, k: "Accenture", d: "GenAI bookings $5.9B of $80.6B, FY2025", url: "https://www.sec.gov/Archives/edgar/data/1467373/000146737325000213/q4fy25earnings8-kexhibit.htm" },
+  high: { v: 25, k: "BCG", d: "~25% of 2025 revenue from AI (to Bloomberg, Apr 2026)", url: "https://www.metaintro.com/blog/bcg-25-percent-ai-revenue-consulting-jobs-2026" },
+  credence: { url: "https://www.credenceresearch.com/report/saudi-arabia-software-consulting-market", up: "AI & data is the fastest-growing service in KSA (13.75% CAGR)", down: "Enterprise application implementation is the largest service (34% share)" },
+};
