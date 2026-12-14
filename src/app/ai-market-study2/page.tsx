@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, landscapeSource, aiShareRefs, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, landscapeSource, aiShareRefs, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { CompetitorMap } from "@/components/competitor-map";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
@@ -352,8 +352,6 @@ export default function AiMarketStudy2() {
               <div className="ls-who-i"><b>33%</b><span>Government &amp; public sector</span></div>
               <div className="ls-who-i"><b>71%</b><span>Large enterprises</span></div>
             </div>
-            <div className="ls-sub">Fastest-growing (CAGR)</div>
-            <div className="ls-fast">{fastestGrowing.map((f) => <div key={f.k}><span>{f.k}</span><i style={{ width: `${(f.v / 14) * 100}%` }} /><b>{f.v}%</b></div>)}</div>
           </div>
           <div className="ls-prio">
             <h3 className="ls-h">Nabeh priority</h3>

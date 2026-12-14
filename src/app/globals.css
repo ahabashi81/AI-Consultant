@@ -1021,7 +1021,7 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 /* competitor map */
 .cm-wrap{display:grid;grid-template-columns:1.55fr 1fr;gap:18px;align-items:stretch}
 .cm-svg{width:100%;height:auto;display:block}
-.cm-q{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;fill:#9A92C4}
+.cm-q{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;fill:#6A5BD8}
 .cm-ax{font-size:11px;font-weight:700;fill:#7A7499}
 .cm-n{font-size:12px;font-weight:700;fill:#2B2547;paint-order:stroke;stroke:#fff;stroke-width:3px}
 .cm-us{font-size:15px;font-weight:900;fill:#382E68;paint-order:stroke;stroke:#fff;stroke-width:4px}
@@ -1071,3 +1071,7 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .cm-row:last-child{border:0}
 .cm-row p{margin:5px 0 0 17px;font-size:13px;color:#2B2547;line-height:1.5}
 @media (max-width:1000px){.ls-target2{grid-template-columns:1fr}}
+.ls-target2 .ls-who{grid-template-columns:1fr;gap:12px}
+.ls-target2 .ls-who-i{padding:16px 18px}
+.ls-target2 .ls-who-i b{font-size:30px}
+.ls-target2 .ls-who-i span{font-size:14px}

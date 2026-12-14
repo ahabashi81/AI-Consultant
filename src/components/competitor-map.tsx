@@ -11,15 +11,23 @@ export function CompetitorMap({ us = { x: 84, y: 52 } }: { us?: { x: number; y: 
       <defs>
         <radialGradient id="cmGlow"><stop offset="0%" stopColor="#FFD66B" stopOpacity=".55" /><stop offset="100%" stopColor="#FFD66B" stopOpacity="0" /></radialGradient>
       </defs>
-      {/* quadrants */}
-      <rect x={P} y={P} width={(W - 2 * P) / 2} height={(H - 2 * P) / 2} fill="#F4F2FB" rx="14" />
-      <rect x={W / 2} y={P} width={(W - 2 * P) / 2} height={(H - 2 * P) / 2} fill="#EEEBFD" rx="14" />
-      <rect x={P} y={H / 2} width={(W - 2 * P) / 2} height={(H - 2 * P) / 2} fill="#F8F7FC" rx="14" />
-      <rect x={W / 2} y={H / 2} width={(W - 2 * P) / 2} height={(H - 2 * P) / 2} fill="#FFF6EE" rx="14" />
-      <text x={P + 12} y={P + 20} className="cm-q">Scale IT & transformation</text>
-      <text x={W - P - 12} y={P + 20} className="cm-q" textAnchor="end">Premium strategy & AI</text>
-      <text x={P + 12} y={H - P - 12} className="cm-q">Local IT services</text>
-      <text x={W - P - 12} y={H - P - 12} className="cm-q" textAnchor="end">Niche AI specialists</text>
+      {/* plot area + quadrant tags */}
+      <rect x={P} y={P} width={W - 2 * P} height={H - 2 * P} fill="#FAF9FE" stroke="#ECE9F6" rx="16" />
+      {[
+        { t: "Scale IT & transformation", x: P + 12, y: P + 12, a: "start" },
+        { t: "Premium strategy & AI", x: W - P - 12, y: P + 12, a: "end" },
+        { t: "Local IT services", x: P + 12, y: H - P - 34, a: "start" },
+        { t: "Niche AI specialists", x: W - P - 12, y: H - P - 34, a: "end" },
+      ].map((q) => {
+        const w = q.t.length * 6.6 + 20;
+        const x0 = q.a === "start" ? q.x : q.x - w;
+        return (
+          <g key={q.t}>
+            <rect x={x0} y={q.y} width={w} height={22} rx={11} fill="#fff" stroke="#DCD6F5" />
+            <text x={x0 + w / 2} y={q.y + 15} textAnchor="middle" className="cm-q">{q.t}</text>
+          </g>
+        );
+      })}
       {/* axes */}
       <line x1={W / 2} y1={P - 6} x2={W / 2} y2={H - P + 6} stroke="#CFC8EE" strokeDasharray="4 4" />
       <line x1={P - 6} y1={H / 2} x2={W - P + 6} y2={H / 2} stroke="#CFC8EE" strokeDasharray="4 4" />
