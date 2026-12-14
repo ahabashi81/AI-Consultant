@@ -71,13 +71,14 @@ export function seedMissing(db) {
     });
   }
   // Dec 15 (Anas): threats replaced with Credence-sourced ones.
-  if (db.prepare(`SELECT 1 FROM s2Swot WHERE text = 'government consulting spend freeze'`).get()) {
+  if (db.prepare(`SELECT 1 FROM s2Swot WHERE text IN ('government consulting spend freeze', 'Accenture is HUMAIN''s AI partner (May 2026)')`).get()) {
     db.exec(`DELETE FROM s2Swot WHERE quadrant = 'T'`);
     s2.s2Swot.filter((r) => r.quadrant === "T").forEach((r, i) => {
       const row = { ...r, sort: 100 + i }; const cols = Object.keys(row);
       db.prepare(`INSERT INTO s2Swot (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(row[c])));
     });
   }
+  db.prepare(`UPDATE s2Swot SET chip = '1 lead', text = 'one full-time consultant; experts part-time' WHERE chip = '1 FTE' AND text = 'small core team; key experts not in-house'`).run();
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));
