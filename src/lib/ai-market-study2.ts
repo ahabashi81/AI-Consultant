@@ -254,3 +254,40 @@ export const swotThreatSources: RefLink[] = [
   { label: "PwC · Saudi localization plan is reshaping the consultancy sector", url: "https://www.pwc.com/m1/en/media-centre/articles/saudi-arabia-localization-plan-is-reshaping-consultancy-sector.html" },
   { label: "Enterprise · Scarce Saudi and AI talent setting the price (Nov 2026)", url: "https://enterpriseam.com/ksa/2026/11/08/saudi-arabias-tech-hiring-has-cooled-into-execution-mode-with-scarce-saudi-and-ai-talent-setting-the-price/" },
 ];
+
+/** Section 8: market landscape, all figures from Credence Research (Saudi software consulting report, 2026). */
+export const landscapeSource = { label: "Credence Research: Saudi Arabia Software Consulting Market (2026)", url: "https://www.credenceresearch.com/report/saudi-arabia-software-consulting-market" };
+
+export const demandDrivers = [
+  { v: "33.1%", t: "of Saudi establishments use AI", s: "2025 · GASTAT" },
+  { v: "61% · 53%", t: "AI use in ICT · finance & insurance", s: "2025 · GASTAT" },
+  { v: "#2", t: "World Bank GovTech Maturity Index", s: "2025 · up from #49 in 2020" },
+  { v: "45.2%", t: "of internet users use AI tools", s: "2025 · 2× the prior year" },
+];
+
+export const regionShare = [
+  { k: "Riyadh", v: 57, c: "#5B4BC4" },
+  { k: "Eastern", v: 20, c: "#8A72FB" },
+  { k: "Makkah", v: 15, c: "#B9AEFC" },
+  { k: "Rest", v: 8, c: "#DCD6F5" },
+];
+
+export const fastestGrowing = [
+  { k: "AI & data consulting", v: 13.75 },
+  { k: "Healthcare", v: 13.31 },
+  { k: "SMEs", v: 12.93 },
+  { k: "Public cloud", v: 12.88 },
+];
+
+export const targetPriority = [
+  { n: 1, k: "Government & public sector", why: "Largest buyer: 33% of spend" },
+  { n: 2, k: "Telecom & technology", why: "Highest AI use: 61% of firms" },
+  { n: 3, k: "Banking & insurance", why: "AI use 53% of firms" },
+  { n: 4, k: "Healthcare", why: "Fastest-growing buyer: 13.3% CAGR" },
+];
+
+export const competitorGroups = [
+  { k: "Global consultancies", c: "#382E68", names: ["Accenture", "IBM Consulting", "Deloitte", "PwC"], note: "Strategy + delivery at scale. Accenture named HUMAIN's AI partner (May 2026)." },
+  { k: "Saudi integrators", c: "#0E7C86", names: ["Saudi Business Machines", "solutions by stc", "Ejada Systems", "Elm"], note: "Local presence and large implementation contracts." },
+  { k: "Platform vendors", c: "#C2410C", names: ["SAP", "Oracle"], note: "Sell their own cloud and AI; advice tied to their platform." },
+];

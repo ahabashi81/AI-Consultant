@@ -1,11 +1,11 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study" };
 
-const sections = [{ id: "summary", label: "Executive summary" }, { id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }, { id: "swot", label: "SWOT" }];
+const sections = [{ id: "summary", label: "Executive summary" }, { id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }, { id: "swot", label: "SWOT" }, { id: "landscape", label: "Market landscape" }];
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
@@ -324,6 +324,54 @@ export default function AiMarketStudy2() {
           <summary>Threat sources</summary>
           <ul className="sw-src">{swotThreatSources.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}</ul>
         </details>
+      </section>
+
+      <section id="landscape" className="cco-section">
+        <h2 className="cco-h2"><span>08</span>Market landscape</h2>
+        <div className="ls-grid">
+          <div className="ls-card ls-drivers">
+            <h3 className="ls-h">Demand drivers</h3>
+            <div className="ls-stats">
+              {demandDrivers.map((d) => <div key={d.t} className="ls-stat"><b>{d.v}</b><span>{d.t}</span><small>{d.s}</small></div>)}
+            </div>
+          </div>
+
+          <div className="ls-card ls-target">
+            <h3 className="ls-h">Target sectors</h3>
+            <div className="ls-who">
+              <div className="ls-who-i"><b>33%</b><span>Government &amp; public sector</span></div>
+              <div className="ls-who-i"><b>71%</b><span>Large enterprises</span></div>
+            </div>
+            <div className="ls-sub">Spend by region</div>
+            <div className="ls-region">{regionShare.map((r) => <div key={r.k} style={{ flex: r.v, background: r.c }} className={r.v < 10 ? "ls-dark" : ""}><b>{r.v}%</b>{r.k}</div>)}</div>
+            <div className="ls-sub">Fastest-growing (CAGR)</div>
+            <div className="ls-fast">{fastestGrowing.map((f) => <div key={f.k}><span>{f.k}</span><i style={{ width: `${(f.v / 14) * 100}%` }} /><b>{f.v}%</b></div>)}</div>
+          </div>
+
+          <div className="ls-card ls-prio">
+            <h3 className="ls-h">Nabeh priority</h3>
+            <ol className="ls-prio-l">{targetPriority.map((t) => <li key={t.n}><em>{t.n}</em><div><b>{t.k}</b><small>{t.why}</small></div></li>)}</ol>
+          </div>
+        </div>
+
+        <div className="ls-comp">
+          <h3 className="ls-h">Competitors</h3>
+          <div className="ls-comp-grid">
+            {competitorGroups.map((g) => (
+              <div key={g.k} className="ls-comp-c" style={{ "--ls-c": g.c } as React.CSSProperties}>
+                <span className="ls-comp-k">{g.k}</span>
+                <div className="ls-chips">{g.names.map((n) => <span key={n}>{n}</span>)}</div>
+                <small>{g.note}</small>
+              </div>
+            ))}
+            <div className="ls-comp-c ls-us">
+              <span className="ls-comp-k">Nabeh</span>
+              <div className="ls-chips"><span>Vendor-neutral</span><span>NAII specialist</span><span>Avg SAR {avgDealK}K</span></div>
+              <small>Focused AI advisory at about half the market price (SAR {study.marketPriceK[2027]}K).</small>
+            </div>
+          </div>
+        </div>
+        <a className="ls-src" href={landscapeSource.url} target="_blank" rel="noreferrer">Source: {landscapeSource.label}</a>
       </section>
     </div>
   );
