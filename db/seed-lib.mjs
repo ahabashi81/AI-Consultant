@@ -2,16 +2,19 @@
 import * as d from "./defaults.mjs";
 import * as e from "./entities.mjs";
 import { entitiesExtra } from "./entities-extra.mjs";
+import * as s2 from "./study-defaults.mjs";
 
 const PRIORITY_SOURCE = "Nabeh priority list (Saudi_AI_Target_Entities_Directory_2026.xlsx)";
 const allEntities = [...e.entities.map((r) => ({ ...r, source: PRIORITY_SOURCE, sourceUrl: "" })), ...entitiesExtra];
 
+const ALL_SETTINGS = [...d.settings, ...s2.settings];
 const TABLES = {
-  setting: d.settings, segment: d.segments, role: d.roles, service: d.services, yearPlan: d.yearPlans,
+  setting: ALL_SETTINGS, segment: d.segments, role: d.roles, service: d.services, yearPlan: d.yearPlans,
   scenario: d.scenarios, risk: d.risks, kpi: d.kpis, competitor: d.competitors, offering: d.offerings,
   entityStat: e.entityStats, samCore: e.samCore, entity: allEntities, sectorSpend: d.sectorSpend,
+  s2Market: s2.s2Market, s2Package: s2.s2Package, s2Team: s2.s2Team, s2Swot: s2.s2Swot,
 };
-const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend"]);
+const SORTED = new Set(["setting", "segment", "role", "service", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend", "s2Market", "s2Package", "s2Team", "s2Swot"]);
 
 const val = (v) => (typeof v === "boolean" ? (v ? 1 : 0) : v);
 
@@ -31,7 +34,7 @@ export function seedMissing(db) {
   }
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
-  const missing = d.settings.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));
+  const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));
   for (const r of missing) {
     const cols = Object.keys(r);
     db.prepare(`INSERT INTO setting (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => r[c]));

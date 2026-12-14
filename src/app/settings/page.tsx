@@ -3,7 +3,7 @@ import { loadSettings } from "@/lib/data";
 import { isAuthed } from "@/lib/auth";
 import { PageHeader, Card, Tag } from "@/components/ui";
 import { login, logout, saveSettings, saveTable, addRow, resetAll } from "./actions";
-import { tables, type TableKey, type TableCfg } from "./tables";
+import { tables, VISIBLE_TABLES, VISIBLE_GROUPS, type TableKey, type TableCfg } from "./tables";
 
 export const dynamic = "force-dynamic";
 
@@ -73,18 +73,18 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
     );
   }
 
-  const settings = loadSettings();
+  const settings = loadSettings().filter((s) => VISIBLE_GROUPS.includes(s.group));
   const groups = [...new Set(settings.map((s) => s.group))];
-  const keys = Object.keys(tables) as TableKey[];
+  const keys = VISIBLE_TABLES;
   const allRows = await Promise.all(keys.map(rowsFor));
 
   return (
     <>
-      <PageHeader eyebrow="Settings" title="Model inputs" lead="Change any number and save: TAM, SAM, SOM, the P&L, hiring plan, break-even and every chart recalculate automatically across the site.">
+      <PageHeader eyebrow="Settings" title="Model inputs" lead="Inputs behind the AI Consultation Market Study. Change any number and save: TAM, SAM, SOM, cost, profit, the SWOT and every chart recalculate automatically.">
         <form action={logout} className="no-print"><button className="btn secondary">Sign out</button></form>
       </PageHeader>
 
-      {sp.saved && <div className="flash">Saved. All pages now use the updated values.</div>}
+      {sp.saved && <div className="flash">Saved. The study now uses the updated values.</div>}
 
       <nav className="settings-nav no-print">
         <a href="#general">General inputs</a>

@@ -3,6 +3,53 @@ export interface Field { name: string; label: string; type: FieldType; wide?: bo
 export interface TableCfg { model: string; idField: string; title: string; help: string; fields: Field[]; canAdd: boolean; blank?: Record<string, unknown> }
 
 export const tables = {
+  s2Market: {
+    model: "s2Market", idField: "id", title: "Market benchmarks (section 2)", canAdd: false,
+    help: "Published market sizes in USD millions. Years between and after are estimated from these points and the CAGR. TAM = consulting share × average of Core AI and Enterprise AI.",
+    fields: [
+      { name: "scope", label: "Market", type: "text", wide: true },
+      { name: "startYear", label: "Start year", type: "int" },
+      { name: "startUsdM", label: "Start value ($M)", type: "float" },
+      { name: "endYear", label: "End year", type: "int" },
+      { name: "endUsdM", label: "End value ($M)", type: "float" },
+      { name: "cagr", label: "CAGR %", type: "float" },
+      { name: "url", label: "Source URL", type: "text" },
+    ],
+  },
+  s2Package: {
+    model: "s2Package", idField: "id", title: "AI consulting offerings (section 5)", canAdd: true,
+    help: "Price range in SAR thousands. The average price drives the number of engagements and SOM 2030.",
+    fields: [
+      { name: "name", label: "Service", type: "text", wide: true },
+      { name: "duration", label: "Duration", type: "text" },
+      { name: "sarLowK", label: "Price low (SAR K)", type: "float" },
+      { name: "sarHighK", label: "Price high (SAR K)", type: "float" },
+      { name: "target", label: "Target", type: "text" },
+    ],
+    blank: { name: "New service", duration: "", sarLowK: 0, sarHighK: 0, target: "" },
+  },
+  s2Team: {
+    model: "s2Team", idField: "id", title: "Team & operating costs (section 6)", canAdd: true,
+    help: "Monthly cost in SAR. Type 'core' (paid 12 months) or 'ondemand' (paid for the share of time set in General inputs). Drives cost and profit in the Executive summary.",
+    fields: [
+      { name: "role", label: "Role", type: "text", wide: true },
+      { name: "allocation", label: "Allocation", type: "text" },
+      { name: "monthlySar", label: "Monthly cost (SAR)", type: "float" },
+      { name: "kind", label: "Type (core / ondemand)", type: "text" },
+    ],
+    blank: { role: "New role", allocation: "", monthlySar: 0, kind: "core" },
+  },
+  s2Swot: {
+    model: "s2Swot", idField: "id", title: "SWOT (section 7)", canAdd: true,
+    help: "Quadrant: S, W, O or T. The chip is the short number shown on the left; URL is the source link (optional).",
+    fields: [
+      { name: "quadrant", label: "Quadrant", type: "text" },
+      { name: "chip", label: "Chip", type: "text" },
+      { name: "text", label: "Text", type: "text", wide: true },
+      { name: "url", label: "Source URL", type: "text" },
+    ],
+    blank: { quadrant: "S", chip: "", text: "New point", url: "" },
+  },
   offering: {
     model: "offering", idField: "id", title: "Consulting services (first page)", canAdd: true,
     help: "Summary is shown on the card; the detailed scope appears when hovering over a service.",
@@ -154,7 +201,7 @@ export const tables = {
   },
   entity: {
     model: "entity", idField: "id", title: "Saudi entities directory", canAdd: true,
-    help: "The named target entities shown on the 'Entities in Saudi Arabia' page.",
+    help: "The named target entities shown on the 'Entities in Saudi Arabia' page. Sector counts in section 4 of the study are counted from this list (sector starts with 1 Government, 2 Semi-government, 3 Banking, 4 Telecom/IT, 5 Private).",
     fields: [
       { name: "sector", label: "Sector", type: "text" },
       { name: "name", label: "Entity", type: "text", wide: true },
@@ -172,3 +219,6 @@ export const tables = {
 } satisfies Record<string, TableCfg>;
 
 export type TableKey = keyof typeof tables;
+/** Tables shown in Settings (the site now has only the study and entities pages). */
+export const VISIBLE_TABLES: TableKey[] = ["s2Market", "s2Package", "s2Team", "s2Swot", "entity"];
+export const VISIBLE_GROUPS = ["AI Consultation Market Study"];

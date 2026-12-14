@@ -1,6 +1,6 @@
 import { Fragment } from "react";
-import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultingSuggested, usdText, sarText, targetEntities, packages, pricingBenchmarks, pricingSources, team, sarK, usdK, annualCost, ON_DEMAND_UTILIZATION, swot, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
-import { namedEntities } from "@/lib/target-entities";
+import { trajectory, trajectoryTo, consultingSuggested as suggestedOf, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { loadStudy } from "@/lib/study-db";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
 export const metadata = { title: "AI Consultation Market Study" };
@@ -9,15 +9,23 @@ const sections = [{ id: "summary", label: "Executive summary" }, { id: "benchmar
 
 const sorted = (s: BenchmarkSource) => [...s.points].sort((a, b) => a.year - b.year);
 
+export const dynamic = "force-dynamic";
+
 export default function AiMarketStudy2() {
+  const study = loadStudy();
+  const { sources: benchmarkSources, packages, team, swot, sectors: targetEntities, named: namedEntities } = study;
+  const CONSULTING_SHARE = study.share;
+  const ON_DEMAND_UTILIZATION = study.util;
+  const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
+  const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, study.share);
   const suggested = consultingSuggested(2026, 2030);
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
   // Market sizing (2027 and 2030) from the AI consulting market in section 1.
-  const EXISTING_CLIENTS = 210;
-  const SAM_27_SAR_M = 500; // SAR millions, set by Nabeh
-  const SOM_27_SAR_M = 3.5; // SAR millions, set by Nabeh
-  const SOM_30_DEALS = 57; // engagements in 2030, set by Nabeh
+  const EXISTING_CLIENTS = study.clients;
+  const SAM_27_SAR_M = study.sam27; // SAR millions (Settings)
+  const SOM_27_SAR_M = study.som27; // SAR millions (Settings)
+  const SOM_30_DEALS = study.som30Deals; // engagements in 2030 (Settings)
   const [c27, c30] = [consultingSuggested(2027, 2027)[0].usdM, consultingSuggested(2030, 2030)[0].usdM];
   const tam27 = c27 * 3.75, tam30 = c30 * 3.75; // SAR millions
   const samShare = SAM_27_SAR_M / tam27;
@@ -213,7 +221,7 @@ export default function AiMarketStudy2() {
                   <ul>
                     {list.map((e) => (
                       <li key={e.name} className={e.priority ? "te-prio" : undefined}>
-                        {e.url ? <a href={e.url} target="_blank" rel="noreferrer" title={e.source}>{e.name}</a> : <span title={e.source}>{e.name}</span>}
+                        {e.url ? <a href={e.url} target="_blank" rel="noreferrer">{e.name}</a> : <span>{e.name}</span>}
                       </li>
                     ))}
                   </ul>

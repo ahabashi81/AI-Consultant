@@ -180,7 +180,7 @@ export const team: TeamRole[] = [
 ];
 export const ON_DEMAND_UTILIZATION = 0.25; // on-demand experts used 25% of the time (Anas, 10 Dec 2026)
 /** Annual cost of a role: core roles 12 months; on-demand roles 12 months × utilization. */
-export const annualCost = (t: TeamRole) => t.monthlySar * 12 * (t.kind === "ondemand" ? ON_DEMAND_UTILIZATION : 1);
+export const annualCost = (t: TeamRole, util: number = ON_DEMAND_UTILIZATION) => t.monthlySar * 12 * (t.kind === "ondemand" ? util : 1);
 export const sarK = (sar: number) => (sar >= 1_000_000 ? `SAR ${(sar / 1_000_000).toFixed(2)}M` : `SAR ${(sar / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`);
 export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 1_000_000 ? `$${(u / 1_000_000).toFixed(2)}M` : `$${(u / 1000).toLocaleString("en-US", { maximumFractionDigits: 1 })}K`; };
 
@@ -188,13 +188,13 @@ export const usdK = (sar: number) => { const u = sar / SAR_PER_USD; return u >= 
 export const CONSULTING_SHARE = 7;
 
 /** Suggested AI consulting market per year: CONSULTING_SHARE % of the average of the Core AI and Enterprise AI market sizes. */
-export function consultingSuggested(from: number, to: number) {
-  const pick = (id: string) => benchmarkSources.find((s) => s.id === id)!;
+export function consultingSuggested(from: number, to: number, sources: BenchmarkSource[] = benchmarkSources, share: number = CONSULTING_SHARE) {
+  const pick = (id: string) => sources.find((s) => s.id === id)!;
   const core = trajectoryTo(pick("imarc"), from, to);
   const ent = trajectoryTo(pick("mnm"), from, to);
   return core.map((c, i) => {
     const marketUsdM = (c.usdM + ent[i].usdM) / 2;
-    return { year: c.year, marketUsdM, usdM: (marketUsdM * CONSULTING_SHARE) / 100 };
+    return { year: c.year, marketUsdM, usdM: (marketUsdM * share) / 100 };
   });
 }
 
