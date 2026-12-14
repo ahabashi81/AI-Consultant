@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, landscapeSource, aiShareRefs, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, landscapeSource, aiShareRefs, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { CompetitorMap } from "@/components/competitor-map";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
@@ -320,8 +320,8 @@ export default function AiMarketStudy2() {
       </section>
 
       <section id="swot" className="cco-section">
-        <h2 className="cco-h2"><span>07</span>SWOT: where Nabeh stands</h2>
-        <div className="sw-grid">
+        <h2 className="cco-h2"><span>07</span>SWOT<em className="sw-go">NET POSITION: GO</em></h2>
+        <div className="sw-grid sw-simple">
           <div /><div className="sw-ax">Helpful</div><div className="sw-ax">Harmful</div>
           {[0, 1].map((row) => (
             <Fragment key={row}>
@@ -341,10 +341,6 @@ export default function AiMarketStudy2() {
           ))}
           <div className="sw-hub">NET POSITION<strong>GO</strong></div>
         </div>
-        <details className="card pk-fold">
-          <summary>Threat sources</summary>
-          <ul className="sw-src">{swotThreatSources.map((r) => <li key={r.url}><a href={r.url} target="_blank" rel="noreferrer">{r.label}</a></li>)}</ul>
-        </details>
       </section>
 
       <section id="landscape" className="cco-section">

@@ -62,6 +62,22 @@ export function seedMissing(db) {
     const setv = db.prepare(`UPDATE setting SET value = ? WHERE key = ?`);
     for (const [k, v] of [["s2EngPerBuyer2027", 1], ["s2MarketPrice2027", 250], ["s2MarketPrice2030", 275]]) setv.run(v, k);
   }
+  // Dec 15 (Anas): simplified SWOT, 3 short points per quadrant. Replaces the old rows once.
+  if (db.prepare(`SELECT 1 FROM s2Swot WHERE text = 'existing Nabeh clients to sell AI consulting into'`).get()) {
+    db.exec(`DELETE FROM s2Swot`);
+    s2.s2Swot.forEach((r, i) => {
+      const row = { ...r, sort: i }; const cols = Object.keys(row);
+      db.prepare(`INSERT INTO s2Swot (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(row[c])));
+    });
+  }
+  // Dec 15 (Anas): threats replaced with Credence-sourced ones.
+  if (db.prepare(`SELECT 1 FROM s2Swot WHERE text = 'government consulting spend freeze'`).get()) {
+    db.exec(`DELETE FROM s2Swot WHERE quadrant = 'T'`);
+    s2.s2Swot.filter((r) => r.quadrant === "T").forEach((r, i) => {
+      const row = { ...r, sort: 100 + i }; const cols = Object.keys(row);
+      db.prepare(`INSERT INTO s2Swot (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(row[c])));
+    });
+  }
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));

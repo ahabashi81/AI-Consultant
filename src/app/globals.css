@@ -1055,3 +1055,12 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .ws-why em{font-style:normal;font-weight:900;color:#5B47D6}
 .ws-why a{font-size:11px;font-weight:700}
 @media (max-width:1000px){.ws{grid-template-columns:1fr}}
+/* simplified SWOT */
+.sw-simple{grid-template-rows:22px auto auto;gap:10px}
+.sw-simple .sw-q{padding:14px 18px;border-top-width:4px}
+.sw-simple .sw-q h3{font-size:15px;margin-bottom:6px}
+.sw-simple .sw-q h3 b{width:26px;height:26px;font-size:14px}
+.sw-simple .sw-it{padding:7px 0;font-size:13px;align-items:center}
+.sw-simple .sw-chip{flex:0 0 92px;font-size:13px;padding:4px}
+.sw-simple .sw-hub{display:none}
+.sw-go{font-style:normal;margin-left:12px;font-size:12px;letter-spacing:.1em;font-weight:800;color:#fff;background:linear-gradient(135deg,#382E68,#6A5BD8);border-radius:99px;padding:4px 12px;vertical-align:middle}
