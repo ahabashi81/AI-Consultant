@@ -60,6 +60,7 @@ export function loadStudy() {
     sources, packages, team, swot, sectors, named,
     shareByYear: (y: number) => num(`s2Share${Math.min(2030, Math.max(2027, y))}`, 10),
     consMarket2024: num("s2ConsMarket2024", 4300),
+    tamGrowth: num("s2TamGrowth", 11.95),
     consGrowth: (y: number) => (y === 2025 ? num("s2ConsGrowth2025", 13) : y === 2026 ? num("s2ConsGrowth2026", 13) : num("s2ConsGrowthLater", 8)),
     samEntities: num("s2SamEntities", 488),
     buyRate: { 2027: num("s2BuyRate2027", 40), 2030: num("s2BuyRate2030", 60) } as Record<number, number>,

@@ -5,6 +5,7 @@ export const settings = [
   { key: "s2ConsGrowth2026", value: 13, label: "Consulting market growth 2026 (Source Global Research)", group: "AI Consultation Market Study", unit: "%", note: "study" },
   { key: "s2ConsGrowthLater", value: 8, label: "Consulting market growth 2027–2030", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Share2027", value: 7, label: "AI share of consulting, 2027", group: "AI Consultation Market Study", unit: "%", note: "planning" },
+  { key: "s2TamGrowth", value: 11.95, label: "AI consulting market growth 2028–2030 (Credence software consulting CAGR)", group: "AI Consultation Market Study", unit: "%", note: "study" },
   { key: "s2Share2028", value: 9, label: "AI share of consulting, 2028", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Share2029", value: 12, label: "AI share of consulting, 2029", group: "AI Consultation Market Study", unit: "%", note: "planning" },
   { key: "s2Share2030", value: 15, label: "AI share of consulting, 2030", group: "AI Consultation Market Study", unit: "%", note: "planning" },

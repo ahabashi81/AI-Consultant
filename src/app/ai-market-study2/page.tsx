@@ -19,7 +19,8 @@ export default function AiMarketStudy2() {
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
   // TAM: Saudi consulting market (Source Global Research, grown by year) × AI share of consulting.
   const consMarketUsdM = (y: number) => { let v = study.consMarket2024; for (let t = 2025; t <= y; t++) v *= 1 + study.consGrowth(t) / 100; return v; };
-  const suggested = [2027, 2028, 2029, 2030].map((y) => ({ year: y, marketUsdM: consMarketUsdM(y), share: shareOf(y), usdM: (consMarketUsdM(y) * shareOf(y)) / 100 }));
+  const tamBaseUsdM = (consMarketUsdM(2027) * shareOf(2027)) / 100; // 2027 base
+  const suggested = [2027, 2028, 2029, 2030].map((y) => ({ year: y, marketUsdM: consMarketUsdM(y), share: shareOf(2027), usdM: tamBaseUsdM * Math.pow(1 + study.tamGrowth / 100, y - 2027) }));
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
   const EXISTING_CLIENTS = study.clients;
@@ -80,86 +81,77 @@ export default function AiMarketStudy2() {
       <section id="summary" className="cco-section">
         <h2 className="cco-h2"><span>01</span>Executive summary</h2>
         <div className="ex-card ex-compact">
-          <div className="ex-g">
-            <div>
-              <div className="ex-lbl">The market in 2027</div>
-              <div className="ex-r3">
-                <div className="ex-t"><div className="ex-top"><span className="ex-tag">TAM</span>Saudi AI consulting</div><b>{sarS(tam27)}</b><small>{tam27 / 3.75 >= 1000 ? `$${(tam27 / 3750).toFixed(2)}B` : `$${(tam27 / 3.75).toFixed(0)}M`}</small></div>
-                <div className="ex-t"><div className="ex-top"><span className="ex-tag">SAM</span>Reachable market</div><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
-                <div className="ex-t ex-gold"><div className="ex-top"><span className="ex-tag">SOM</span>Our revenue</div><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
-              </div>
-              <div className="ex-r2">
-                <div className="ex-t"><div className="ex-top">Consulting cost 2027</div><b>{m(cost27)}</b><small>{um(cost27)} · team {sarK(coreMonthly * 12)} + experts {sarK(onDemandYear)}</small></div>
-                <div className="ex-t ex-p"><div className="ex-top">Profit 2027</div><b>{m(profit27)}</b><small>{um(profit27)} · {pct(profit27, rev27)} margin</small></div>
-              </div>
-            </div>
-            <div className="ex-chart">
-              <div className="ex-lbl">Revenue, cost and profit (SAR M)</div>
-              <svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Revenue, cost and profit 2027 and 2030">
-                <line x1="20" y1="128" x2="350" y2="128" stroke="rgba(255,255,255,.25)" />
-                {bars.map((g, gi) => (
-                  <g key={g.year}>
-                    {g.v.map((v, i) => {
-                      const h = (v / barMax) * 105, x = 45 + gi * 165 + i * 35;
-                      return (
-                        <g key={i}>
-                          <rect x={x} y={128 - h} width={30} height={h} rx={3} fill={barCol[i]} />
-                          <text x={x + 15} y={123 - h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{(v / 1_000_000).toFixed(2)}</text>
-                        </g>
-                      );
-                    })}
-                    <text x={95 + gi * 165} y={144} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{g.year}</text>
-                  </g>
-                ))}
-              </svg>
-              <div className="ex-legend"><span><i style={{ background: barCol[0] }} />Revenue</span><span><i style={{ background: barCol[1] }} />Cost</span><span><i style={{ background: barCol[2] }} />Profit</span></div>
+          <div className="ex-grid">
+            <div className="ex-lbl ex-span3">The market in 2027</div>
+            <div className="ex-t"><div className="ex-top"><span className="ex-tag">TAM</span>Saudi AI consulting</div><b>{sarS(tam27)}</b><small>{tam27 / 3.75 >= 1000 ? `$${(tam27 / 3750).toFixed(2)}B` : `$${(tam27 / 3.75).toFixed(0)}M`}</small></div>
+            <div className="ex-t"><div className="ex-top"><span className="ex-tag">SAM</span>Reachable market</div><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
+            <div className="ex-t ex-gold"><div className="ex-top"><span className="ex-tag">SOM</span>Our revenue</div><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
+            <div className="ex-lbl ex-span3">Our economics</div>
+            <div className="ex-t"><div className="ex-top">Consulting cost 2027</div><b>{m(cost27)}</b><small>{um(cost27)} · team {sarK(coreMonthly * 12)} + experts {sarK(onDemandYear)}</small></div>
+            <div className="ex-t ex-p"><div className="ex-top">Profit 2027</div><b>{m(profit27)}</b><small>{um(profit27)} · {pct(profit27, rev27)} margin</small></div>
+            <div className="ex-t ex-mini">
+              <div className="ex-top">Revenue, cost and profit (SAR M)<span className="ex-mini-key"><i className="k27" />2027<i className="k30" />2030</span></div>
+              {["Revenue", "Cost", "Profit"].map((lab, i) => (
+                <div key={lab} className="ex-mini-row">
+                  <span className="ex-mini-l">{lab}</span>
+                  <div className="ex-mini-bars">
+                    <div className="ex-mini-bar k27" style={{ width: `${(bars[0].v[i] / barMax) * 100}%`, background: barCol[i] }} />
+                    <div className="ex-mini-bar k30" style={{ width: `${(bars[1].v[i] / barMax) * 100}%`, background: barCol[i] }} />
+                  </div>
+                  <span className="ex-mini-v">{(bars[0].v[i] / 1e6).toFixed(1)} → <b>{(bars[1].v[i] / 1e6).toFixed(1)}</b></span>
+                </div>
+              ))}
             </div>
           </div>
-          <p className="ex-note">TAM, SAM, SOM from section 3; cost from section 6. 2030 cost grows with the work ({SOM_30_DEALS} engagements vs ~{deals27} in 2027). Team cost only, no sales, marketing or office overhead.</p>
         </div>
       </section>
 
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>02</span>KSA AI market benchmarks</h2>
 
-        <div className="bm-sources bm-sources-3 bm-sources-5">
-          {[...benchmarkSources].sort((a, b) => a.cagr - b.cagr).map((s) => {
-            const pts = sorted(s);
-            const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
-            const end = pts[pts.length - 1];
-            return (
-              <div key={s.id} className={`bm-card bm-card-chart${s.kind === "niche" ? " bm-niche" : ""}`} style={{ "--bm-c": s.color } as React.CSSProperties}>
-                <span className="bm-scope">{s.scope}</span>
-                <div className="bm-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR <span>{s.cagrPeriod}</span></div>
-                <div className="bm-chart-in">
-                  <TrendBars data={trajectoryTo(s, 2026, 2030)} color={s.color} line={s.color} height={250} />
+        {(() => {
+          const feat = benchmarkSources.find((x) => x.id === "credence");
+          const rest = [...benchmarkSources].filter((x) => x.id !== "credence").sort((a, b) => a.cagr - b.cagr);
+          const featPath = feat ? trajectoryTo(feat, 2026, 2030) : [];
+          return (
+            <>
+              {feat && (
+                <div className="bm-feat" style={{ "--bm-c": feat.color } as React.CSSProperties}>
+                  <div className="bm-feat-chart">
+                    <span className="bm-feat-k">Consulting market · our market</span>
+                    <h3>{feat.scope} in Saudi Arabia</h3>
+                    <TrendBars data={featPath} color={feat.color} line={feat.color} height={260} />
+                    <a className="bm-link" href={feat.url} target="_blank" rel="noreferrer">{feat.site} · {feat.published}</a>
+                  </div>
+                  <div className="bm-feat-facts">
+                    <div className="bm-fact"><span>Growth</span><b>{feat.cagr.toFixed(2)}%</b><small>CAGR {feat.cagrPeriod}</small></div>
+                    <div className="bm-fact"><span>Market size</span><b>{sarText(featPath[0].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")} → {sarText(featPath[featPath.length - 1].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")}</b><small>2026 → 2030</small></div>
+                    <div className="bm-fact bm-fact-hi"><span>Fastest-growing service</span><b>AI &amp; data consulting</b><small>13.75% CAGR</small></div>
+                    <div className="bm-fact"><span>Who buys</span><b>Gov 33% · Large firms 71%</b><small>Riyadh region 57% of spend</small></div>
+                  </div>
                 </div>
-                <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">{s.site} · {s.published}</a>
+              )}
+              <div className="bm-sources bm-sources-3 bm-sources-4">
+                {rest.map((s) => (
+                  <div key={s.id} className={`bm-card bm-card-chart${s.kind === "niche" ? " bm-niche" : ""}`} style={{ "--bm-c": s.color } as React.CSSProperties}>
+                    <span className="bm-scope">{s.scope}</span>
+                    <div className="bm-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR <span>{s.cagrPeriod}</span></div>
+                    <div className="bm-chart-in">
+                      <TrendBars data={trajectoryTo(s, 2026, 2030)} color={s.color} line={s.color} height={250} />
+                    </div>
+                    <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">{s.site} · {s.published}</a>
+                  </div>
+                ))}
               </div>
-            );
-          })}
-        </div>
+            </>
+          );
+        })()}
 
         <div className="card bm-blend">
           <div className="bm-outlook-head">
             <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2027–2030</h3>
           </div>
-          <div className="bm-sug">
-            <div className="bm-sug-stats">
-              <div className="bm-sug-stat">
-                <span>AI share of consulting</span>
-                <b>{shareOf(2027)}% → {shareOf(2030)}%</b>
-                <small>of Saudi consulting spend goes to AI, 2027 to 2030</small>
-              </div>
-              <div className="bm-sug-stat">
-                <span>Market size by 2030</span>
-                <b>{approxSar(sugLast.usdM)}</b>
-                <small>from {approxSar(sugFirst.usdM)} in 2027</small>
-              </div>
-            </div>
-            <SuggestedBars data={suggested} />
-          </div>
-          <p className="note">Saudi consulting market: US$4.3B in 2024, +13% in 2025 and 2026 (<a href="https://www.consultancy-me.com/news/11464/consulting-market-of-gcc-to-grow-by-12-to-over-8-billion-in-2025" target="_blank" rel="noreferrer">Source Global Research via Consultancy-me</a>, <a href="https://www.semafor.com/article/02/20/2026/consulting-still-growing-in-saudi-despite-slowdown" target="_blank" rel="noreferrer">Semafor</a>), then +{study.consGrowth(2027)}% a year (our assumption, after the 2026 spending freeze). AI share of consulting (our assumption, below the &gt;30% GCC clients expect): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Cross-check: 10–15% of Credence&apos;s software consulting market gives a similar range.</p>
+          <SuggestedBars data={suggested} />
         </div>
       </section>
 
@@ -185,17 +177,18 @@ export default function AiMarketStudy2() {
                 </svg>
               </div>
               {i < ringLinks.length && (
-                <div className="sx-link">
-                  <span className="sx-link-k">{ringLinks[i].title}</span>
-                  {ringLinks[i].chips.map((c) => <span key={c} className="sx-link-chip">{c}</span>)}
-                  <p>{ringLinks[i].text}</p>
+                <div className="sx-link sx-scale">
+                  <span className="sx-scale-k">{ringLinks[i].title} · 2027 → 2030</span>
+                  <div className="sx-scale-row"><b>×{(tam30 / tam27).toFixed(1)}</b><span>TAM</span></div>
+                  <div className="sx-scale-row"><b>×{(som30 / SOM_27_SAR_M).toFixed(1)}</b><span>SOM</span></div>
+                  <div className="sx-scale-row"><b>{deals27} → {SOM_30_DEALS}</b><span>engagements</span></div>
                   <span className="sx-link-arrow">→</span>
                 </div>
               )}
             </div>
           ))}
           <div className="sx-logic">
-            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi consulting market {sarS(cons27)} × {shareOf(2027)}% AI share (2027); {shareOf(2030)}% by 2030.</span></div>
+            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi consulting market {sarS(cons27)} × {shareOf(2027)}% AI share (2027), then +{study.tamGrowth}% a year (software consulting CAGR, Credence).</span></div>
             <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagements × SAR {study.marketPriceK[2027]}K (2027).</span></div>
             <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K average price.</span></div>
           </div>
