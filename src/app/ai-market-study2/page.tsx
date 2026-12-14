@@ -18,7 +18,7 @@ export default function AiMarketStudy2() {
   const ON_DEMAND_UTILIZATION = study.util;
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
   const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, shareOf);
-  const suggested = consultingSuggested(2026, 2030);
+  const suggested = consultingSuggested(2027, 2030);
   const tamChosen = benchmarkSources.filter((s) => s.inTam);
   const tamMarkets = (tamChosen.length ? tamChosen : benchmarkSources.filter((s) => s.id !== "gov")).map((s) => s.scope);
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
@@ -38,13 +38,10 @@ export default function AiMarketStudy2() {
   const sarS = (m: number) => (m >= 1000 ? `SAR ${(m / 1000).toFixed(2)}B` : `SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
   const tam26 = consultingSuggested(2026, 2026)[0].usdM * 3.75, sam26 = tam26 * samShare;
   const ringYears = [
-    { year: 2026, caption: "Market today", size: 230, tam: sarS(tam26), sam: sarS(sam26), som: null as string | null },
     { year: 2027, caption: "Launch year", size: 260, tam: sarS(tam27), sam: sarS(SAM_27_SAR_M), som: sarS(SOM_27_SAR_M) },
     { year: 2030, caption: "Target year", size: 300, tam: sarS(tam30), sam: sarS(sam30), som: sarS(som30) },
   ];
   const ringLinks = [
-    { title: "Launch", chips: [`Market +${Math.round((tam27 / tam26 - 1) * 100)}%`, `~${deals27} engagements`],
-      text: `Nabeh enters with its ${EXISTING_CLIENTS} existing clients: about 1 in ${Math.round(EXISTING_CLIENTS / deals27)} buys an AI engagement in year one.` },
     { title: "Scale", chips: [`TAM ×${(tam30 / tam27).toFixed(1)}`, `SOM ×${(som30 / SOM_27_SAR_M).toFixed(1)}`, `${deals27} → ${SOM_30_DEALS} engagements`],
       text: `Nabeh grows faster than the market: repeat work from existing clients plus new large entities each year.` },
   ];
@@ -146,7 +143,7 @@ export default function AiMarketStudy2() {
 
         <div className="card bm-blend">
           <div className="bm-outlook-head">
-            <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2026–2030</h3>
+            <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2027–2030</h3>
           </div>
           <div className="bm-sug">
             <div className="bm-sug-stats">
@@ -158,19 +155,19 @@ export default function AiMarketStudy2() {
               <div className="bm-sug-stat">
                 <span>Market size by 2030</span>
                 <b>{approxSar(sugLast.usdM)}</b>
-                <small>from {approxSar(sugFirst.usdM)} in 2026</small>
+                <small>from {approxSar(sugFirst.usdM)} in 2027</small>
               </div>
             </div>
             <SuggestedBars data={suggested} />
           </div>
-          <p className="note">Consulting share by year (our assumption, set in Settings): {[2026, 2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(" and ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
+          <p className="note">Consulting share by year (our assumption, set in Settings): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(" and ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
         </div>
       </section>
 
       <section id="sizing" className="cco-section">
         <h2 className="cco-h2"><span>03</span>Market sizing: TAM, SAM and SOM</h2>
 
-        <div className="sx-card sx-flow sx-light">
+        <div className="sx-card sx-flow sx-flow-2 sx-light">
           {ringYears.map((y, i) => (
             <div key={y.year} className="sx-flow-part">
               <div className="sx-year">
