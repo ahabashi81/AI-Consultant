@@ -73,46 +73,43 @@ export default function AiMarketStudy2() {
 
       <section id="summary" className="cco-section">
         <h2 className="cco-h2"><span>01</span>Executive summary</h2>
-        <div className="ex-card">
-          <div className="ex-lbl">The market in 2027</div>
-          <div className="ex-mk">
-            <div className="ex-tile"><span className="ex-tag">TAM</span><span className="ex-u">AI consulting market in Saudi Arabia</span><b>{sarS(tam27)}</b><small>${(tam27 / 3.75).toFixed(0)}M</small></div>
-            <div className="ex-tile"><span className="ex-tag">SAM</span><span className="ex-u">Large entities Nabeh can reach</span><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
-            <div className="ex-tile ex-gold"><span className="ex-tag">SOM</span><span className="ex-u">Our expected revenue</span><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
-          </div>
-          <div className="ex-ec">
+        <div className="ex-card ex-compact">
+          <div className="ex-g">
             <div>
-              <div className="ex-lbl">Our economics</div>
-              <div className="ex-kp">
-                <div className="ex-k"><span className="ex-u">Revenue 2027 (SOM)</span><b>{m(rev27)}</b><small>{um(rev27)}</small></div>
-                <div className="ex-k"><span className="ex-u">Consulting cost 2027</span><b>{m(cost27)}</b><small>{um(cost27)} · team {sarK(coreMonthly * 12)} + experts {sarK(onDemandYear)}</small></div>
-                <div className="ex-k ex-p"><span className="ex-u">Profit 2027</span><b>{m(profit27)}</b><small>{um(profit27)} · {pct(profit27, rev27)} margin</small></div>
-                <div className="ex-k ex-p"><span className="ex-u">Profit 2030</span><b>{m(profit30)}</b><small>{um(profit30)} · revenue {m(rev30)} − cost {m(cost30)}</small></div>
+              <div className="ex-lbl">The market in 2027</div>
+              <div className="ex-r3">
+                <div className="ex-t"><div className="ex-top"><span className="ex-tag">TAM</span>Saudi AI consulting</div><b>{sarS(tam27)}</b><small>${(tam27 / 3.75).toFixed(0)}M</small></div>
+                <div className="ex-t"><div className="ex-top"><span className="ex-tag">SAM</span>Reachable market</div><b>{sarS(SAM_27_SAR_M)}</b><small>${(SAM_27_SAR_M / 3.75).toFixed(0)}M</small></div>
+                <div className="ex-t ex-gold"><div className="ex-top"><span className="ex-tag">SOM</span>Our revenue</div><b>{sarS(SOM_27_SAR_M)}</b><small>{um(rev27)} · ~{deals27} engagements</small></div>
+              </div>
+              <div className="ex-r2">
+                <div className="ex-t"><div className="ex-top">Consulting cost 2027</div><b>{m(cost27)}</b><small>{um(cost27)} · team {sarK(coreMonthly * 12)} + experts {sarK(onDemandYear)}</small></div>
+                <div className="ex-t ex-p"><div className="ex-top">Profit 2027</div><b>{m(profit27)}</b><small>{um(profit27)} · {pct(profit27, rev27)} margin</small></div>
               </div>
             </div>
             <div className="ex-chart">
               <div className="ex-lbl">Revenue, cost and profit (SAR M)</div>
-              <svg viewBox="0 0 400 210" width="100%" role="img" aria-label="Revenue, cost and profit 2027 and 2030">
-                <line x1="40" y1="180" x2="390" y2="180" stroke="rgba(255,255,255,.25)" />
+              <svg viewBox="0 0 360 150" width="100%" role="img" aria-label="Revenue, cost and profit 2027 and 2030">
+                <line x1="20" y1="128" x2="350" y2="128" stroke="rgba(255,255,255,.25)" />
                 {bars.map((g, gi) => (
                   <g key={g.year}>
                     {g.v.map((v, i) => {
-                      const h = (v / barMax) * 150, x = 62 + gi * 170 + i * 40;
+                      const h = (v / barMax) * 105, x = 45 + gi * 165 + i * 35;
                       return (
                         <g key={i}>
-                          <rect x={x} y={180 - h} width={34} height={h} rx={4} fill={barCol[i]} />
-                          <text x={x + 17} y={174 - h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{(v / 1_000_000).toFixed(2)}</text>
+                          <rect x={x} y={128 - h} width={30} height={h} rx={3} fill={barCol[i]} />
+                          <text x={x + 15} y={123 - h} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{(v / 1_000_000).toFixed(2)}</text>
                         </g>
                       );
                     })}
-                    <text x={119 + gi * 170} y={198} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{g.year}</text>
+                    <text x={95 + gi * 165} y={144} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{g.year}</text>
                   </g>
                 ))}
               </svg>
               <div className="ex-legend"><span><i style={{ background: barCol[0] }} />Revenue</span><span><i style={{ background: barCol[1] }} />Cost</span><span><i style={{ background: barCol[2] }} />Profit</span></div>
             </div>
           </div>
-          <p className="ex-note">TAM, SAM and SOM from section 3; cost from section 6 (Nabeh team figures). 2030 cost assumes the team grows with the work: {SOM_30_DEALS} engagements vs ~{deals27} in 2027. Cost covers the consulting team only (no sales, marketing or office overhead).</p>
+          <p className="ex-note">TAM, SAM, SOM from section 3; cost from section 6. 2030 cost grows with the work ({SOM_30_DEALS} engagements vs ~{deals27} in 2027). Team cost only, no sales, marketing or office overhead.</p>
         </div>
       </section>
 

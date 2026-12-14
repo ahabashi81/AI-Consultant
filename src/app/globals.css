@@ -845,3 +845,21 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sw-hub strong{font-size:20px;letter-spacing:.04em}
 .sw-src{margin:8px 0 0;padding-left:18px;font-size:13px;line-height:1.7}
 #swot .pk-fold{margin-top:14px}
+
+/* study2 executive summary, compact (Dec 14) */
+.ex-compact{padding:16px 18px 12px;border-radius:16px}
+.ex-compact .ex-lbl{font-size:10.5px;margin:0 0 7px 2px}
+.ex-g{display:grid;grid-template-columns:1.9fr 1fr;gap:14px}
+.ex-r3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ex-r2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.ex-t{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.ex-top{display:flex;align-items:center;gap:7px;font-size:11.5px;color:#d6cffd}
+.ex-compact .ex-tag{font-size:12px;padding:2px 7px;border-radius:5px;margin:0}
+.ex-t b{font-size:22px;font-weight:800;margin-top:6px;line-height:1.1}
+.ex-t small{font-size:11px;color:#c8c0f5;margin-top:3px}
+.ex-compact .ex-chart{border-radius:12px;padding:10px 12px;display:flex;flex-direction:column}
+.ex-compact .ex-legend{font-size:11px}
+.ex-compact .ex-note{font-size:10.5px;margin-top:9px}
+@media (max-width:900px){.ex-g,.ex-r3{grid-template-columns:1fr}}
+.ex-t.ex-p{background:linear-gradient(135deg,rgba(94,214,160,.22),rgba(94,214,160,.06));border-color:rgba(94,214,160,.5)}
+.ex-t.ex-gold{border-color:#FFD166}
