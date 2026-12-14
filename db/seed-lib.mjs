@@ -37,7 +37,7 @@ export function seedMissing(db) {
   const start = db.prepare(`SELECT COALESCE(MAX(sort), 0) AS m FROM s2Market`).get().m + 1;
   s2.s2Market.filter((r) => !mk.has(r.key)).forEach((r, i) => {
     const row = { ...r, sort: start + i }; const cols = Object.keys(row);
-    db.prepare(`INSERT INTO s2Market (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => row[c]));
+    db.prepare(`INSERT INTO s2Market (${cols.map((c) => `"${c}"`).join(",")}) VALUES (${cols.map(() => "?").join(",")})`).run(...cols.map((c) => val(row[c])));
   });
   db.prepare(`DELETE FROM setting WHERE key = 's2ConsultingShare'`).run();
   db.prepare(`UPDATE s2Swot SET chip = '4.4 → 4.9B' WHERE chip = '0.9 → 2.3B'`).run();

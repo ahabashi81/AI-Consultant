@@ -47,6 +47,22 @@ export const benchmarkSources: BenchmarkSource[] = [
     cagr: 47.1, cagrPeriod: "2024–2029", published: "Aug 2026",
     url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia", site: "marketsandmarkets.com", kind: "niche",
   },
+  {
+    id: "idc", publisher: "IDC", report: "Saudi Arabia Leads IT Services Growth in the Middle East and Africa (Nov 2023)",
+    scope: "IT services (all)", scopeNote: "Whole IT services market; consulting and AI are not split out",
+    color: "#0E7C86",
+    points: [{ year: 2022, usdM: 4159.6, published: false }, { year: 2027, usdM: 6400, published: true }],
+    cagr: 9.0, cagrPeriod: "2022–2027", published: "Nov 2023",
+    url: "https://www.idc.com/resource-center/press-releases/saudi-arabia-leads-it-services-growth-in-the-middle-east-and-africa/", site: "idc.com", kind: "niche",
+  },
+  {
+    id: "credence", publisher: "Credence Research", report: "Saudi Arabia Software Consulting Market (2025–2035)",
+    scope: "Software consulting", scopeNote: "Includes AI & data consulting, the fastest-growing service (13.75% CAGR)",
+    color: "#C2410C",
+    points: [{ year: 2025, usdM: 2440, published: true }, { year: 2026, usdM: 2750, published: true }, { year: 2035, usdM: 7590, published: true }],
+    cagr: 11.95, cagrPeriod: "2026–2035", published: "2026",
+    url: "https://www.credenceresearch.com/report/saudi-arabia-software-consulting-market", site: "credenceresearch.com", kind: "market",
+  },
 ];
 
 /** Year-by-year path between published points (geometric interpolation). Points between published years are estimates. */

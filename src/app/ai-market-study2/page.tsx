@@ -123,7 +123,7 @@ export default function AiMarketStudy2() {
       <section id="benchmarks" className="cco-section">
         <h2 className="cco-h2"><span>02</span>KSA AI market benchmarks</h2>
 
-        <div className="bm-sources bm-sources-3">
+        <div className="bm-sources bm-sources-3 bm-sources-5">
           {benchmarkSources.map((s) => {
             const pts = sorted(s);
             const start = pts.find((p) => p.year === parseInt(s.cagrPeriod, 10)) ?? pts[0];
