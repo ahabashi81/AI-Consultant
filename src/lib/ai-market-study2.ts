@@ -288,7 +288,7 @@ export const targetPriority = [
 
 export const competitorGroups = [
   { k: "Global consultancies", c: "#382E68", names: ["Accenture", "IBM Consulting", "Deloitte", "PwC"], note: "Strategy + delivery at scale. Accenture named HUMAIN's AI partner (May 2026)." },
-  { k: "Saudi integrators", c: "#0E7C86", names: ["Saudi Business Machines", "solutions by stc", "Ejada Systems", "Elm"], note: "Local presence and large implementation contracts." },
+  { k: "Saudi integrators", c: "#0E7C86", names: ["Saudi Business Machines", "solutions by stc", "Ejada", "Elm"], note: "Local presence and large implementation contracts." },
   { k: "Platform vendors", c: "#C2410C", names: ["SAP", "Oracle"], note: "Sell their own cloud and AI; advice tied to their platform." },
 ];
 
@@ -306,7 +306,7 @@ export const competitorMap: { n: string; g: "global" | "saudi" | "naii"; x: numb
   { n: "solutions by stc", g: "saudi", x: 26, y: 64 },
   { n: "Elm", g: "saudi", x: 38, y: 56 },
   { n: "Saudi Business Machines", g: "saudi", x: 14, y: 50 },
-  { n: "Ejada Systems", g: "saudi", x: 24, y: 40 },
+  { n: "Ejada", g: "saudi", x: 24, y: 40 },
   { n: "Expert Vision (EVC)", g: "naii", x: 66, y: 32, site: "evc" },
   { n: "Ejad Tech", g: "naii", x: 74, y: 20, site: "ejadtech.sa" },
   { n: "Kaizen", g: "naii", x: 58, y: 14, site: "kaizen.sa" },

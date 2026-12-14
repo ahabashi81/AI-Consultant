@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, landscapeSource, aiShareRefs, demandDrivers, regionShare, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, landscapeSource, aiShareRefs, fastestGrowing, targetPriority, competitorGroups, competitorMap, competitorMapGroups, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { CompetitorMap } from "@/components/competitor-map";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
@@ -345,27 +345,17 @@ export default function AiMarketStudy2() {
 
       <section id="landscape" className="cco-section">
         <h2 className="cco-h2"><span>08</span>Market landscape</h2>
-        <div className="ls-grid">
-          <div className="ls-card ls-drivers">
-            <h3 className="ls-h">Demand drivers</h3>
-            <div className="ls-stats">
-              {demandDrivers.map((d) => <div key={d.t} className="ls-stat"><b>{d.v}</b><span>{d.t}</span><small>{d.s}</small></div>)}
-            </div>
-          </div>
-
-          <div className="ls-card ls-target">
+        <div className="ls-card ls-target ls-target2">
+          <div>
             <h3 className="ls-h">Target sectors</h3>
             <div className="ls-who">
               <div className="ls-who-i"><b>33%</b><span>Government &amp; public sector</span></div>
               <div className="ls-who-i"><b>71%</b><span>Large enterprises</span></div>
             </div>
-            <div className="ls-sub">Spend by region</div>
-            <div className="ls-region">{regionShare.map((r) => <div key={r.k} style={{ flex: r.v, background: r.c }} className={r.v < 10 ? "ls-dark" : ""}><b>{r.v}%</b>{r.k}</div>)}</div>
             <div className="ls-sub">Fastest-growing (CAGR)</div>
             <div className="ls-fast">{fastestGrowing.map((f) => <div key={f.k}><span>{f.k}</span><i style={{ width: `${(f.v / 14) * 100}%` }} /><b>{f.v}%</b></div>)}</div>
           </div>
-
-          <div className="ls-card ls-prio">
+          <div className="ls-prio">
             <h3 className="ls-h">Nabeh priority</h3>
             <ol className="ls-prio-l">{targetPriority.map((t) => <li key={t.n}><em>{t.n}</em><div><b>{t.k}</b><small>{t.why}</small></div></li>)}</ol>
           </div>
@@ -377,12 +367,14 @@ export default function AiMarketStudy2() {
             <CompetitorMap />
           </div>
           <div className="cm-side">
-            {competitorMapGroups.map((g) => (
-              <div key={g.id} className="cm-grp" style={{ "--ls-c": g.c } as React.CSSProperties}>
-                <span className="cm-grp-k"><i />{g.k}</span>
-                <div className="ls-chips">{competitorMap.filter((c) => c.g === g.id).map((c) => <span key={c.n}>{c.n}</span>)}</div>
-              </div>
-            ))}
+            <div className="cm-one">
+              {competitorMapGroups.map((g) => (
+                <div key={g.id} className="cm-row" style={{ "--ls-c": g.c } as React.CSSProperties}>
+                  <span className="cm-grp-k"><i />{g.k}</span>
+                  <p>{competitorMap.filter((c) => c.g === g.id).map((c) => c.n).join(" · ")}</p>
+                </div>
+              ))}
+            </div>
             <div className="cm-us-box">
               <span className="cm-grp-k"><i className="cm-us-dot" />Nabeh: the open gap</span>
               <p>Specialist AI advisory with enterprise credibility at market price (SAR {avgDealK}K per engagement), well below the global firms. Vendor-neutral, NAII-focused.</p>

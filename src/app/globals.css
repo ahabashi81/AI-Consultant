@@ -1064,3 +1064,10 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sw-simple .sw-chip{flex:0 0 92px;font-size:13px;padding:4px}
 .sw-simple .sw-hub{display:none}
 .sw-go{font-style:normal;margin-left:12px;font-size:12px;letter-spacing:.1em;font-weight:800;color:#fff;background:linear-gradient(135deg,#382E68,#6A5BD8);border-radius:99px;padding:4px 12px;vertical-align:middle}
+.ls-target2{display:grid;grid-template-columns:1.3fr 1fr;gap:20px;margin-bottom:14px}
+.ls-target2 .ls-prio{border-radius:14px;padding:14px 16px}
+.cm-one{border:1px solid #ECE9F6;border-radius:12px;padding:4px 14px}
+.cm-row{padding:10px 0;border-bottom:1px dashed #E6E2F5}
+.cm-row:last-child{border:0}
+.cm-row p{margin:5px 0 0 17px;font-size:13px;color:#2B2547;line-height:1.5}
+@media (max-width:1000px){.ls-target2{grid-template-columns:1fr}}
