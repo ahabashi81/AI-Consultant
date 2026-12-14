@@ -863,3 +863,15 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 @media (max-width:900px){.ex-g,.ex-r3{grid-template-columns:1fr}}
 .ex-t.ex-p{background:linear-gradient(135deg,rgba(94,214,160,.22),rgba(94,214,160,.06));border-color:rgba(94,214,160,.5)}
 .ex-t.ex-gold{border-color:#FFD166}
+
+/* study2 market sizing on white (Dec 14) */
+.sx-light{background:#fff;color:#221B45;box-shadow:0 2px 10px rgba(40,30,90,.06);border:1px solid #ECEAF6}
+.sx-light .sx-rings{filter:drop-shadow(0 6px 14px rgba(56,46,104,.18))}
+.sx-light .sx-year-cap{color:#6B6491}
+.sx-light .sx-link-k{color:#B7791F}
+.sx-light .sx-link-chip{background:#E5F6EE;color:#1E7D50}
+.sx-light .sx-link p{color:#4A4470}
+.sx-light .sx-link-arrow{color:#D9A93A}
+.sx-light .sx-logic div{background:#F7F6FC;border-color:#ECEAF6}
+.sx-light .sx-logic span{color:#4A4470}
+.sx-light .sx-logic div:nth-child(3) b{color:#7C5CF0 !important}

@@ -160,7 +160,7 @@ export default function AiMarketStudy2() {
       <section id="sizing" className="cco-section">
         <h2 className="cco-h2"><span>03</span>Market sizing: TAM, SAM and SOM</h2>
 
-        <div className="sx-card sx-flow">
+        <div className="sx-card sx-flow sx-light">
           {ringYears.map((y, i) => (
             <div key={y.year} className="sx-flow-part">
               <div className="sx-year">
