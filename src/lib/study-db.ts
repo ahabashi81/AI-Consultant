@@ -58,13 +58,16 @@ export function loadStudy() {
 
   return {
     sources, packages, team, swot, sectors, named,
-    shareByYear: (y: number) => num(`s2Share${Math.min(2030, Math.max(2026, y))}`, 15),
-    sam27: num("s2Sam27", 500),
-    som27: num("s2Som27", 3.5),
-    som27Deals: num("s2Som27Deals", 19),
-    som30Deals: num("s2Som30Deals", 57),
+    shareByYear: (y: number) => num(`s2Share${Math.min(2030, Math.max(2027, y))}`, 10),
+    consMarket2024: num("s2ConsMarket2024", 4300),
+    consGrowth: (y: number) => (y === 2025 ? num("s2ConsGrowth2025", 13) : y === 2026 ? num("s2ConsGrowth2026", 13) : num("s2ConsGrowthLater", 8)),
+    samEntities: num("s2SamEntities", 488),
+    buyRate: { 2027: num("s2BuyRate2027", 40), 2030: num("s2BuyRate2030", 60) } as Record<number, number>,
+    engPerBuyer: { 2027: num("s2EngPerBuyer2027", 1.5), 2030: num("s2EngPerBuyer2030", 2) } as Record<number, number>,
+    marketPriceK: { 2027: num("s2MarketPrice2027", 350), 2030: num("s2MarketPrice2030", 385) } as Record<number, number>,
+    som27Deals: num("s2Som27Deals", 14),
+    som30Deals: num("s2Som30Deals", 45),
     clients: num("s2ExistingClients", 210),
-    samEntities: num("s2SamEntities", 353),
     util: num("s2OnDemandUtil", 25) / 100,
   };
 }

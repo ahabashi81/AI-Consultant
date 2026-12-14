@@ -43,6 +43,18 @@ export function seedMissing(db) {
   });
   db.prepare(`DELETE FROM setting WHERE key = 's2ConsultingShare'`).run();
   db.prepare(`UPDATE s2Swot SET chip = '4.4 → 4.9B' WHERE chip = '0.9 → 2.3B'`).run();
+  // Dec 14: logical market study (Anas approved). Runs once, when the consulting-market setting is first added.
+  const hasKey = (k) => !!db.prepare(`SELECT 1 FROM setting WHERE key = ?`).get(k);
+  if (hasKey("s2Share2027") && !hasKey("s2ConsMarket2024")) {
+    const setv = db.prepare(`UPDATE setting SET value = ? WHERE key = ?`);
+    for (const [k, v] of [["s2Share2027", 7], ["s2Share2028", 9], ["s2Share2029", 12], ["s2Share2030", 15], ["s2SamEntities", 488], ["s2Som27Deals", 14], ["s2Som30Deals", 45]]) setv.run(v, k);
+    db.exec(`DELETE FROM setting WHERE key IN ('s2Share2026', 's2Sam27', 's2Som27')`);
+    db.prepare(`UPDATE s2Swot SET chip = '1.6 → 4.2B' WHERE chip IN ('4.4 → 4.9B', '0.9 → 2.3B')`).run();
+    db.prepare(`UPDATE s2Swot SET chip = '3.5%' WHERE chip = '0.7%'`).run();
+    const labels = Object.fromEntries(s2.settings.map((r, i) => [r.key, { label: r.label, unit: r.unit, note: r.note, sort: 1000 + i }]));
+    const upd = db.prepare(`UPDATE setting SET label = ?, unit = ?, note = ? WHERE key = ?`);
+    for (const [k, r] of Object.entries(labels)) upd.run(r.label, r.unit, r.note, k);
+  }
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));

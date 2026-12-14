@@ -5,7 +5,7 @@ export interface TableCfg { model: string; idField: string; title: string; help:
 export const tables = {
   s2Market: {
     model: "s2Market", idField: "id", title: "Market benchmarks (section 2)", canAdd: false,
-    help: "Published market sizes in USD millions. Years between and after are estimated from these points and the CAGR. Tick \"Use for AI consulting market\" on the benchmarks to average: AI consulting market (TAM) = consulting share × average of the ticked markets.",
+    help: "Published market sizes in USD millions. Years between and after are estimated from these points and the CAGR. Shown as reference and cross-check; TAM is calculated from the Saudi consulting market in General inputs.",
     fields: [
       { name: "scope", label: "Market", type: "text", wide: true },
       { name: "startYear", label: "Start year", type: "int" },
@@ -14,7 +14,6 @@ export const tables = {
       { name: "endUsdM", label: "End value ($M)", type: "float" },
       { name: "cagr", label: "CAGR %", type: "float" },
       { name: "url", label: "Source URL", type: "text" },
-      { name: "inTam", label: "Use for AI consulting market", type: "bool" },
     ],
   },
   s2Package: {

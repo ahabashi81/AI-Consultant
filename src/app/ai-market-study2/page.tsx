@@ -1,5 +1,5 @@
 import { Fragment } from "react";
-import { trajectory, trajectoryTo, consultingSuggested as suggestedOf, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
+import { trajectory, trajectoryTo, usdText, sarText, pricingBenchmarks, pricingSources, sarK, usdK, annualCost as annualCostOf, swotThreatSources, type BenchmarkSource } from "@/lib/ai-market-study2";
 import { loadStudy } from "@/lib/study-db";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
@@ -17,26 +17,25 @@ export default function AiMarketStudy2() {
   const shareOf = study.shareByYear;
   const ON_DEMAND_UTILIZATION = study.util;
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
-  const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, shareOf);
-  const suggested = consultingSuggested(2027, 2030);
-  const tamChosen = benchmarkSources.filter((s) => s.inTam);
-  const tamMarkets = (tamChosen.length ? tamChosen : benchmarkSources.filter((s) => s.id !== "gov")).map((s) => s.scope);
+  // TAM: Saudi consulting market (Source Global Research, grown by year) × AI share of consulting.
+  const consMarketUsdM = (y: number) => { let v = study.consMarket2024; for (let t = 2025; t <= y; t++) v *= 1 + study.consGrowth(t) / 100; return v; };
+  const suggested = [2027, 2028, 2029, 2030].map((y) => ({ year: y, marketUsdM: consMarketUsdM(y), share: shareOf(y), usdM: (consMarketUsdM(y) * shareOf(y)) / 100 }));
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
-  // Market sizing (2027 and 2030) from the AI consulting market in section 1.
   const EXISTING_CLIENTS = study.clients;
-  const SAM_27_SAR_M = study.sam27; // SAR millions (Settings)
-  const SOM_27_SAR_M = study.som27; // SAR millions (Settings)
-  const SOM_30_DEALS = study.som30Deals; // engagements in 2030 (Settings)
-  const [c27, c30] = [consultingSuggested(2027, 2027)[0].usdM, consultingSuggested(2030, 2030)[0].usdM];
-  const tam27 = c27 * 3.75, tam30 = c30 * 3.75; // SAR millions
+  const tam27 = sugFirst.usdM * 3.75, tam30 = sugLast.usdM * 3.75; // SAR millions
+  const cons27 = consMarketUsdM(2027) * 3.75; // SAR millions
+  // SAM: target entities × share buying per year × engagements per buyer × market price.
+  const samOf = (y: number) => (study.samEntities * (study.buyRate[y] / 100) * study.engPerBuyer[y] * study.marketPriceK[y]) / 1000; // SAR millions
+  const SAM_27_SAR_M = samOf(2027), sam30 = samOf(2030);
   const samShare = SAM_27_SAR_M / tam27;
-  const sam30 = tam30 * samShare;
+  // SOM: engagements Nabeh wins × our average price.
   const avgDealK = packages.reduce((a, p) => a + (p.sarLowK + p.sarHighK) / 2, 0) / packages.length;
-  const deals27 = study.som27Deals; // engagements in 2027 (Settings)
+  const deals27 = study.som27Deals;
+  const SOM_30_DEALS = study.som30Deals;
+  const SOM_27_SAR_M = (deals27 * avgDealK) / 1000;
   const som30 = (SOM_30_DEALS * avgDealK) / 1000;
   const sarS = (m: number) => (m >= 1000 ? `SAR ${(m / 1000).toFixed(2)}B` : `SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
-  const tam26 = consultingSuggested(2026, 2026)[0].usdM * 3.75, sam26 = tam26 * samShare;
   const ringYears = [
     { year: 2027, caption: "Launch year", size: 260, tam: sarS(tam27), sam: sarS(SAM_27_SAR_M), som: sarS(SOM_27_SAR_M) },
     { year: 2030, caption: "Target year", size: 300, tam: sarS(tam30), sam: sarS(sam30), som: sarS(som30) },
@@ -148,9 +147,9 @@ export default function AiMarketStudy2() {
           <div className="bm-sug">
             <div className="bm-sug-stats">
               <div className="bm-sug-stat">
-                <span>Share of the AI market</span>
+                <span>AI share of consulting</span>
                 <b>{shareOf(2027)}% → {shareOf(2030)}%</b>
-                <small>of Saudi AI spend goes to consulting, 2027 to 2030</small>
+                <small>of Saudi consulting spend goes to AI, 2027 to 2030</small>
               </div>
               <div className="bm-sug-stat">
                 <span>Market size by 2030</span>
@@ -160,7 +159,7 @@ export default function AiMarketStudy2() {
             </div>
             <SuggestedBars data={suggested} />
           </div>
-          <p className="note">Consulting share by year (our assumption, set in Settings): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(", ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
+          <p className="note">Saudi consulting market: US$4.3B in 2024, +13% in 2025 and 2026 (<a href="https://www.consultancy-me.com/news/11464/consulting-market-of-gcc-to-grow-by-12-to-over-8-billion-in-2025" target="_blank" rel="noreferrer">Source Global Research via Consultancy-me</a>, <a href="https://www.semafor.com/article/02/20/2026/consulting-still-growing-in-saudi-despite-slowdown" target="_blank" rel="noreferrer">Semafor</a>), then +{study.consGrowth(2027)}% a year (our assumption, after the 2026 spending freeze). AI share of consulting (our assumption, below the &gt;30% GCC clients expect): {[2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Cross-check: 10–15% of Credence&apos;s software consulting market gives a similar range.</p>
         </div>
       </section>
 
@@ -196,9 +195,9 @@ export default function AiMarketStudy2() {
             </div>
           ))}
           <div className="sx-logic">
-            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>{shareOf(2027)}% of the Saudi AI market goes to consulting in 2027, {shareOf(2030)}% in 2030.</span></div>
-            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>SAM 2027 = {sarS(SAM_27_SAR_M)} (set in Settings), {Math.round(samShare * 100)}% of TAM: ~{study.samEntities} reachable large entities, backed by {EXISTING_CLIENTS} existing clients.</span></div>
-            <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>Engagements × average SAR {Math.round(avgDealK)}K from our service prices.</span></div>
+            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi consulting market {sarS(cons27)} × {shareOf(2027)}% AI share (2027); {shareOf(2030)}% by 2030.</span></div>
+            <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagements × SAR {study.marketPriceK[2027]}K (2027).</span></div>
+            <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K average price.</span></div>
           </div>
         </div>
       </section>
