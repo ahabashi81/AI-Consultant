@@ -4,7 +4,7 @@ import { loadSettings, type EntityRow } from "./data";
 import { benchmarkSources, packages as pkgDefaults, targetEntities, swot as swotDefaults, SAR_PER_USD, type BenchmarkSource, type Package, type TeamRole, type SwotItem } from "./ai-market-study2";
 
 // Everything on the "AI Consultation Market Study" page that can be edited from Settings.
-type MarketRow = { key: string; scope: string; startYear: number; startUsdM: number; endYear: number; endUsdM: number; cagr: number; url: string };
+type MarketRow = { inTam: number | boolean; key: string; scope: string; startYear: number; startUsdM: number; endYear: number; endUsdM: number; cagr: number; url: string };
 type PackageRow = { name: string; duration: string; sarLowK: number; sarHighK: number; target: string };
 type TeamRow = { role: string; allocation: string; monthlySar: number; kind: string };
 type SwotRow = { quadrant: string; chip: string; text: string; url: string };
@@ -24,7 +24,7 @@ export function loadStudy() {
     const r = marketRows.find((m) => m.key === b.id);
     if (!r) return b;
     return {
-      ...b, scope: r.scope, cagr: r.cagr, url: r.url || b.url,
+      ...b, inTam: Boolean(r.inTam), scope: r.scope, cagr: r.cagr, url: r.url || b.url,
       cagrPeriod: `${r.startYear}–${r.endYear}`,
       points: [{ year: r.startYear, usdM: r.startUsdM, published: true }, { year: r.endYear, usdM: r.endUsdM, published: true }],
     };

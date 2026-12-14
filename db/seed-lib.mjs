@@ -68,6 +68,11 @@ export function seedAll(db) {
 /** Upgrades databases created by earlier versions. Safe to run on every start. */
 export function migrate(db) {
   const hasCol = (table, col) => db.prepare(`PRAGMA table_info("${table}")`).all().some((c) => c.name === col);
+  // Dec 14: choose which benchmarks feed the AI consulting market
+  if (hasCol("s2Market", "key") && !hasCol("s2Market", "inTam")) {
+    db.exec(`ALTER TABLE "s2Market" ADD COLUMN inTam INTEGER NOT NULL DEFAULT 0`);
+    db.exec(`UPDATE "s2Market" SET inTam = 1 WHERE key IN ('imarc', 'mnm')`);
+  }
   for (const [table, key, rows] of [["entityStat", "subcategory", e.entityStats], ["entity", "name", e.entities]]) {
     if (hasCol(table, "included")) continue;
     db.exec(`ALTER TABLE "${table}" ADD COLUMN included INTEGER NOT NULL DEFAULT 1`);

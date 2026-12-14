@@ -26,7 +26,7 @@ export const db = (): DatabaseSync => (g.nabehDb ??= open());
 
 export const TABLES = ["setting", "segment", "role", "service", "yearPlan", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend", "s2Market", "s2Package", "s2Team", "s2Swot"] as const;
 export type Table = (typeof TABLES)[number];
-const BOOL_COLS = new Set(["permanent", "isNabeh", "included"]);
+const BOOL_COLS = new Set(["permanent", "isNabeh", "included", "inTam"]);
 
 type Row = Record<string, unknown>;
 const fromDb = (r: Row) => {

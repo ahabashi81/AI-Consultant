@@ -19,6 +19,7 @@ export type BenchmarkSource = {
   url: string;
   site: string;
   kind: "market" | "niche";
+  inTam?: boolean; // used to calculate the AI consulting market (Settings)
 };
 
 export const benchmarkSources: BenchmarkSource[] = [
@@ -190,11 +191,11 @@ export const CONSULTING_SHARE = 7;
 /** Suggested AI consulting market per year: CONSULTING_SHARE % of the average of the Core AI and Enterprise AI market sizes. */
 export function consultingSuggested(from: number, to: number, sources: BenchmarkSource[] = benchmarkSources, share: number | ((year: number) => number) = CONSULTING_SHARE) {
   const shareOf = (y: number) => (typeof share === "function" ? share(y) : share);
-  const pick = (id: string) => sources.find((s) => s.id === id)!;
-  const core = trajectoryTo(pick("imarc"), from, to);
-  const ent = trajectoryTo(pick("mnm"), from, to);
-  return core.map((c, i) => {
-    const marketUsdM = (c.usdM + ent[i].usdM) / 2;
+  const chosen = sources.filter((s) => s.inTam ?? (s.id === "imarc" || s.id === "mnm"));
+  const used = chosen.length ? chosen : sources.filter((s) => s.id === "imarc" || s.id === "mnm");
+  const paths = used.map((s) => trajectoryTo(s, from, to));
+  return paths[0].map((c, i) => {
+    const marketUsdM = paths.reduce((a, p) => a + p[i].usdM, 0) / paths.length;
     return { year: c.year, marketUsdM, share: shareOf(c.year), usdM: (marketUsdM * shareOf(c.year)) / 100 };
   });
 }

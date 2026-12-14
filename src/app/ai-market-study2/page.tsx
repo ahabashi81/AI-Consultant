@@ -19,6 +19,8 @@ export default function AiMarketStudy2() {
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
   const consultingSuggested = (a: number, b: number) => suggestedOf(a, b, benchmarkSources, shareOf);
   const suggested = consultingSuggested(2026, 2030);
+  const tamChosen = benchmarkSources.filter((s) => s.inTam);
+  const tamMarkets = (tamChosen.length ? tamChosen : benchmarkSources.filter((s) => s.id !== "gov")).map((s) => s.scope);
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
   // Market sizing (2027 and 2030) from the AI consulting market in section 1.
@@ -161,7 +163,7 @@ export default function AiMarketStudy2() {
             </div>
             <SuggestedBars data={suggested} />
           </div>
-          <p className="note">Consulting share by year (our assumption, set in Settings): {[2026, 2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to the average of the Core AI and Enterprise AI markets.</p>
+          <p className="note">Consulting share by year (our assumption, set in Settings): {[2026, 2027, 2028, 2029, 2030].map((y) => `${y} ${shareOf(y)}%`).join(" · ")}. Applied to {tamMarkets.length > 1 ? "the average of " : ""}{tamMarkets.join(" and ")}{tamMarkets.length > 1 ? " markets" : " market"}.</p>
         </div>
       </section>
 

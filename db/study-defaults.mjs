@@ -13,9 +13,9 @@ export const settings = [
 ];
 
 export const s2Market = [
-  { key: "imarc", scope: "Core AI software & services", startYear: 2026, startUsdM: 1429.0, endYear: 2034, endUsdM: 4374.5, cagr: 15.01, url: "https://www.imarcgroup.com/saudi-arabia-artificial-intelligence-market" },
-  { key: "mnm", scope: "Enterprise AI (hardware, software, services)", startYear: 2026, startUsdM: 3573.5, endYear: 2031, endUsdM: 21394.5, cagr: 29.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
-  { key: "gov", scope: "AI governance", startYear: 2024, startUsdM: 9.84, endYear: 2029, endUsdM: 67.71, cagr: 47.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
+  { inTam: true, key: "imarc", scope: "Core AI software & services", startYear: 2026, startUsdM: 1429.0, endYear: 2034, endUsdM: 4374.5, cagr: 15.01, url: "https://www.imarcgroup.com/saudi-arabia-artificial-intelligence-market" },
+  { inTam: true, key: "mnm", scope: "Enterprise AI (hardware, software, services)", startYear: 2026, startUsdM: 3573.5, endYear: 2031, endUsdM: 21394.5, cagr: 29.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/artificial-intelligence-market/SAUDI-ARABIA" },
+  { inTam: false, key: "gov", scope: "AI governance", startYear: 2024, startUsdM: 9.84, endYear: 2029, endUsdM: 67.71, cagr: 47.1, url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia" },
 ];
 
 export const s2Package = [

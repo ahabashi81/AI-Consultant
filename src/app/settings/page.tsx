@@ -7,6 +7,13 @@ import { tables, VISIBLE_TABLES, VISIBLE_GROUPS, type TableKey, type TableCfg } 
 
 export const dynamic = "force-dynamic";
 
+// General inputs, in the order they are used on the study page.
+const LAYOUT: { title: string; keys: string[]; years?: boolean }[] = [
+  { title: "AI consulting share of the AI market, by year (%)", keys: ["s2Share2026", "s2Share2027", "s2Share2028", "s2Share2029", "s2Share2030"], years: true },
+  { title: "Market sizing: SAM and SOM", keys: ["s2Sam27", "s2Som27", "s2Som30Deals"] },
+  { title: "Clients and team", keys: ["s2ExistingClients", "s2OnDemandUtil"] },
+];
+
 async function rowsFor(key: TableKey) {
   return all(tables[key].model as Table);
 }
@@ -74,7 +81,6 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
   }
 
   const settings = loadSettings().filter((s) => VISIBLE_GROUPS.includes(s.group));
-  const groups = [...new Set(settings.map((s) => s.group))];
   const keys = VISIBLE_TABLES;
   const allRows = await Promise.all(keys.map(rowsFor));
 
@@ -94,20 +100,24 @@ export default async function SettingsPage({ searchParams }: { searchParams: Pro
       <section id="general" style={{ scrollMarginTop: 20 }}>
         <Card title="General inputs" subtitle={<><Tag kind="study">Study</Tag> values come from the feasibility document; <Tag kind="planning">Planning</Tag> values are assumptions added to complete the business case.</>}>
           <form action={saveSettings}>
-            {groups.map((g) => (
-              <div key={g} style={{ marginBottom: 20 }}>
-                <h3 style={{ margin: "6px 0 10px", fontSize: 15, color: "var(--ink)" }}>{g}</h3>
-                <div className="form-grid">
-                  {settings.filter((s) => s.group === g).map((s) => (
-                    <div className="field" key={s.key}>
-                      <label htmlFor={s.key}>{s.label} <Tag kind={s.note === "study" ? "study" : "planning"}>{s.note === "study" ? "Study" : "Planning"}</Tag></label>
-                      <input id={s.key} type="number" step="any" name={`setting:${s.key}`} defaultValue={s.value} required />
-                      <span className="hint">{s.unit}</span>
-                    </div>
-                  ))}
+            {LAYOUT.map((sec) => {
+              const rows = sec.keys.map((k) => settings.find((x) => x.key === k)).filter((x): x is NonNullable<typeof x> => !!x);
+              if (!rows.length) return null;
+              return (
+                <div key={sec.title} style={{ marginBottom: 20 }}>
+                  <h3 style={{ margin: "6px 0 10px", fontSize: 15, color: "var(--ink)" }}>{sec.title}</h3>
+                  <div className={sec.years ? "form-grid form-grid-years" : "form-grid"}>
+                    {rows.map((s) => (
+                      <div className="field" key={s.key}>
+                        <label htmlFor={s.key}>{sec.years ? s.key.slice(-4) : s.label} {!sec.years && <Tag kind={s.note === "study" ? "study" : "planning"}>{s.note === "study" ? "Study" : "Planning"}</Tag>}</label>
+                        <input id={s.key} type="number" step="any" name={`setting:${s.key}`} defaultValue={s.value} required />
+                        <span className="hint">{s.unit}</span>
+                      </div>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
             <div className="form-actions"><button className="btn" type="submit">Save general inputs</button></div>
           </form>
         </Card>
