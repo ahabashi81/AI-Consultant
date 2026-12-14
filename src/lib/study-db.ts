@@ -61,6 +61,7 @@ export function loadStudy() {
     shareByYear: (y: number) => num(`s2Share${Math.min(2030, Math.max(2026, y))}`, 15),
     sam27: num("s2Sam27", 500),
     som27: num("s2Som27", 3.5),
+    som27Deals: num("s2Som27Deals", 19),
     som30Deals: num("s2Som30Deals", 57),
     clients: num("s2ExistingClients", 210),
     util: num("s2OnDemandUtil", 25) / 100,

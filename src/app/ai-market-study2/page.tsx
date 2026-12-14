@@ -33,7 +33,7 @@ export default function AiMarketStudy2() {
   const samShare = SAM_27_SAR_M / tam27;
   const sam30 = tam30 * samShare;
   const avgDealK = packages.reduce((a, p) => a + (p.sarLowK + p.sarHighK) / 2, 0) / packages.length;
-  const deals27 = Math.round((SOM_27_SAR_M * 1000) / avgDealK);
+  const deals27 = study.som27Deals; // engagements in 2027 (Settings)
   const som30 = (SOM_30_DEALS * avgDealK) / 1000;
   const sarS = (m: number) => (m >= 1000 ? `SAR ${(m / 1000).toFixed(2)}B` : `SAR ${m >= 100 ? m.toFixed(0) : m.toFixed(1)}M`);
   const tam26 = consultingSuggested(2026, 2026)[0].usdM * 3.75, sam26 = tam26 * samShare;
