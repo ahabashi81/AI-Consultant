@@ -18,15 +18,16 @@ export default function AiMarketStudy2() {
   const shareOf = study.shareByYear;
   const ON_DEMAND_UTILIZATION = study.util;
   const annualCost = (t: (typeof team)[number]) => annualCostOf(t, study.util);
-  // TAM: Saudi consulting market (Source Global Research, grown by year) × AI share of consulting.
-  const consMarketUsdM = (y: number) => { let v = study.consMarket2024; for (let t = 2025; t <= y; t++) v *= 1 + study.consGrowth(t) / 100; return v; };
-  const tamBaseUsdM = (consMarketUsdM(2027) * shareOf(2027)) / 100; // 2027 base
-  const suggested = [2027, 2028, 2029, 2030].map((y) => ({ year: y, marketUsdM: consMarketUsdM(y), share: shareOf(2027), usdM: tamBaseUsdM * Math.pow(1 + study.tamGrowth / 100, y - 2027) }));
+  // TAM: Saudi software consulting market (Credence, 2027) × AI share, then fixed growth a year.
+  const credence = benchmarkSources.find((x) => x.id === "credence");
+  const swMarketUsdM = (y: number) => (credence ? trajectoryTo(credence, y, y)[0]?.usdM ?? 0 : 0);
+  const tamBaseUsdM = (swMarketUsdM(2027) * study.aiShareSw) / 100; // 2027 base
+  const suggested = [2027, 2028, 2029, 2030].map((y) => ({ year: y, marketUsdM: swMarketUsdM(y), share: study.aiShareSw, usdM: tamBaseUsdM * Math.pow(1 + study.tamGrowth / 100, y - 2027) }));
   const sugFirst = suggested[0], sugLast = suggested[suggested.length - 1];
   const approxSar = (usdM: number) => `≈ SAR ${((usdM * 3.75) / 1000).toFixed(1)}B`;
   const EXISTING_CLIENTS = study.clients;
   const tam27 = sugFirst.usdM * 3.75, tam30 = sugLast.usdM * 3.75; // SAR millions
-  const cons27 = consMarketUsdM(2027) * 3.75; // SAR millions
+  const cons27 = swMarketUsdM(2027) * 3.75; // SAR millions
   // SAM: target entities × share buying per year × engagements per buyer × market price.
   const samOf = (y: number) => (study.samEntities * (study.buyRate[y] / 100) * study.engPerBuyer[y] * study.marketPriceK[y]) / 1000; // SAR millions
   const SAM_27_SAR_M = samOf(2027), sam30 = samOf(2030);
@@ -185,7 +186,7 @@ export default function AiMarketStudy2() {
             </div>
           ))}
           <div className="sx-logic">
-            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi consulting market {sarS(cons27)} × {shareOf(2027)}% AI share (2027), then +{study.tamGrowth}% a year (software consulting CAGR, Credence).</span></div>
+            <div><b style={{ color: "#6A85FF" }}>TAM</b><span>Saudi software consulting market {sarS(cons27)} (2027, Credence) × {study.aiShareSw}% AI share, then +{study.tamGrowth}% a year (Credence CAGR).</span></div>
             <div><b style={{ color: "#8A72FB" }}>SAM</b><span>{study.samEntities} entities × {study.buyRate[2027]}% buying × {study.engPerBuyer[2027]} engagements × SAR {study.marketPriceK[2027]}K (2027).</span></div>
             <div><b style={{ color: "#C4B5FD" }}>SOM</b><span>{deals27} engagements (~{Math.round((deals27 / EXISTING_CLIENTS) * 100)}% of our {EXISTING_CLIENTS} clients) × SAR {Math.round(avgDealK)}K average price.</span></div>
           </div>

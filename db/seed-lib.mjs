@@ -55,6 +55,8 @@ export function seedMissing(db) {
     const upd = db.prepare(`UPDATE setting SET label = ?, unit = ?, note = ? WHERE key = ?`);
     for (const [k, r] of Object.entries(labels)) upd.run(r.label, r.unit, r.note, k);
   }
+  // Dec 14 night: TAM now from Credence software consulting × AI share; TAM 2030 ≈ 2.2B
+  db.prepare(`UPDATE s2Swot SET chip = '1.6 → 2.2B' WHERE chip = '1.6 → 4.2B'`).run();
   // Settings added in later versions
   const has = new Set(db.prepare(`SELECT key FROM setting`).all().map((r) => r.key));
   const missing = ALL_SETTINGS.map((r, i) => ({ ...r, sort: i })).filter((r) => !has.has(r.key));

@@ -9,8 +9,7 @@ export const dynamic = "force-dynamic";
 
 // General inputs, in the order they are used on the study page.
 const LAYOUT: { title: string; keys: string[]; years?: boolean }[] = [
-  { title: "TAM: Saudi consulting market", keys: ["s2ConsMarket2024", "s2ConsGrowth2025", "s2ConsGrowth2026", "s2ConsGrowthLater"] },
-  { title: "TAM: AI consulting market", keys: ["s2Share2027", "s2TamGrowth"] },
+  { title: "TAM: AI consulting market (software consulting × AI share)", keys: ["s2AiShareSw", "s2TamGrowth"] },
   { title: "SAM: demand from target entities (2027)", keys: ["s2SamEntities", "s2BuyRate2027", "s2EngPerBuyer2027", "s2MarketPrice2027"] },
   { title: "SAM: demand from target entities (2030)", keys: ["s2BuyRate2030", "s2EngPerBuyer2030", "s2MarketPrice2030"] },
   { title: "SOM: engagements Nabeh wins", keys: ["s2Som27Deals", "s2Som30Deals"] },

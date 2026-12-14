@@ -466,7 +466,7 @@ export function SuggestedBars({ data, color = "#5B4BC4", height = 300 }: { data:
           <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const r = payload[0].payload as (typeof rows)[number];
-            return <Tip title={String(label)} lines={[`AI consulting: ≈ SAR ${r.v.toFixed(2)}B`, `Saudi consulting market: SAR ${r.m.toFixed(1)}B`]} />;
+            return <Tip title={String(label)} lines={[`AI consulting: ≈ SAR ${r.v.toFixed(2)}B`, `Software consulting market: SAR ${r.m.toFixed(1)}B`]} />;
           }} />
           <Bar dataKey="v" fill={color} radius={[6, 6, 0, 0]} barSize={52} isAnimationActive={false}>
             <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `≈ ${Number(v).toFixed(1)}B`} style={{ fontSize: 13.5, fill: "#2B2547", fontWeight: 800 }} />
