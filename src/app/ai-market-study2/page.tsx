@@ -3,7 +3,7 @@ import { benchmarkSources, trajectory, trajectoryTo, CONSULTING_SHARE, consultin
 import { namedEntities } from "@/lib/target-entities";
 import { TrendBars, SuggestedBars, SectorDonut, TeamCostBars } from "@/components/study2-charts";
 
-export const metadata = { title: "AI Consultation Market Study 2" };
+export const metadata = { title: "AI Consultation Market Study" };
 
 const sections = [{ id: "summary", label: "Executive summary" }, { id: "benchmarks", label: "KSA AI market benchmarks" }, { id: "sizing", label: "Market sizing: TAM, SAM, SOM" }, { id: "entities", label: "Target entities by sector" }, { id: "offerings", label: "AI consulting offerings" }, { id: "team", label: "Team & operating costs" }, { id: "swot", label: "SWOT" }];
 
