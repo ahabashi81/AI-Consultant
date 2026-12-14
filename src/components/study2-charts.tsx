@@ -426,25 +426,25 @@ export function CostDonut({ data }: { data: { role: string; value: number; kind:
 }
 
 /** Year-by-year market size (SAR) as bars in the market's colour, with a dashed trend line. */
-export function TrendBars({ data, color, line = "#E07B39", height = 260 }: { data: YearPoint[]; color: string; line?: string; height?: number }) {
+export function TrendBars({ data, color, line = "#E07B39", height = 260, compact = false }: { data: YearPoint[]; color: string; line?: string; height?: number; compact?: boolean }) {
   const big = data[data.length - 1].usdM * RATE >= 1000;
   const unit = big ? "B" : "M";
   const rows = data.map((d) => ({ ...d, v: big ? (d.usdM * RATE) / 1000 : d.usdM * RATE }));
-  const many = rows.length > 7;
+  const many = rows.length > 7 || compact;
   return (
     <div style={{ width: "100%", height }}>
       <ResponsiveContainer>
         <ComposedChart data={rows} margin={{ top: 22, right: 6, left: 0, bottom: 0 }}>
           <CartesianGrid vertical={false} stroke={GRID} />
-          <XAxis dataKey="year" tick={{ ...AXIS, fontSize: many ? 10 : 12 }} axisLine={false} tickLine={false} interval={0} />
-          <YAxis tick={{ ...AXIS, fontSize: 11 }} axisLine={false} tickLine={false} width={40} tickFormatter={(v) => `${v}${unit}`} />
+          <XAxis dataKey="year" tick={{ ...AXIS, fontSize: many ? 10.5 : 12 }} axisLine={false} tickLine={false} interval={0} />
+          <YAxis tick={{ ...AXIS, fontSize: 11 }} axisLine={false} tickLine={false} width={compact && big ? 34 : 42} tickFormatter={(v) => `${v}${unit}`} />
           <Tooltip cursor={{ fill: "rgba(91,75,196,.06)" }} content={({ active, payload, label }) => {
             if (!active || !payload?.length) return null;
             const d = payload[0].payload as (typeof rows)[number];
             return <Tip title={String(label)} lines={[sarText(d.usdM), `${usdText(d.usdM)} (USD)`, d.published ? "Published value" : "Estimate between published values"]} />;
           }} />
-          <Bar dataKey="v" fill={color} fillOpacity={0.45} radius={[5, 5, 0, 0]} barSize={many ? 20 : 34} isAnimationActive={false}>
-            <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `${Number(v).toFixed(big && !many ? 2 : 1)}${unit}`} style={{ fontSize: many ? 9.5 : 11, fill: "#2B2547", fontWeight: 700 }} />
+          <Bar dataKey="v" fill={color} fillOpacity={0.45} radius={[5, 5, 0, 0]} barSize={compact ? 22 : many ? 20 : 34} isAnimationActive={false}>
+            <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `${Number(v).toFixed(big && !many ? 2 : 1)}${unit}`} style={{ fontSize: compact ? 10 : many ? 9.5 : 11, fill: "#2B2547", fontWeight: 700 }} />
           </Bar>
           <Line dataKey="v" stroke={line} strokeWidth={2.6} strokeDasharray="6 4" dot={{ r: 3.5, fill: line, stroke: "#fff", strokeWidth: 1 }} isAnimationActive={false} />
         </ComposedChart>
@@ -468,7 +468,7 @@ export function SuggestedBars({ data, color = "#5B4BC4", height = 300 }: { data:
             const r = payload[0].payload as (typeof rows)[number];
             return <Tip title={String(label)} lines={[`AI consulting: ≈ SAR ${r.v.toFixed(2)}B`, `Saudi consulting market: SAR ${r.m.toFixed(1)}B`]} />;
           }} />
-          <Bar dataKey="v" fill={color} radius={[6, 6, 0, 0]} barSize={64} isAnimationActive={false}>
+          <Bar dataKey="v" fill={color} radius={[6, 6, 0, 0]} barSize={52} isAnimationActive={false}>
             <LabelList dataKey="v" position="top" offset={8} formatter={(v) => `≈ ${Number(v).toFixed(1)}B`} style={{ fontSize: 13.5, fill: "#2B2547", fontWeight: 800 }} />
           </Bar>
         </BarChart>

@@ -115,30 +115,38 @@ export default function AiMarketStudy2() {
           const featPath = feat ? trajectoryTo(feat, 2026, 2030) : [];
           return (
             <>
-              {feat && (
-                <div className="bm-feat" style={{ "--bm-c": feat.color } as React.CSSProperties}>
-                  <div className="bm-feat-chart">
-                    <span className="bm-feat-k">Consulting market · our market</span>
-                    <h3>{feat.scope} in Saudi Arabia</h3>
-                    <TrendBars data={featPath} color={feat.color} line={feat.color} height={260} />
+              <div className="bm-top">
+                {feat && (
+                  <div className="bm-feat" style={{ "--bm-c": feat.color } as React.CSSProperties}>
+                    <div className="bm-feat-head">
+                      <span className="bm-feat-k">Consulting market</span>
+                      <h3>{feat.scope} in Saudi Arabia</h3>
+                    </div>
+                    <div className="bm-feat-facts">
+                      <div className="bm-fact"><span>Growth</span><b>{feat.cagr.toFixed(2)}%</b><small>CAGR {feat.cagrPeriod}</small></div>
+                      <div className="bm-fact"><span>Size 2026 → 2030</span><b>{sarText(featPath[0].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")} → {sarText(featPath[featPath.length - 1].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B").replace("SAR ", "")}</b><small>SAR</small></div>
+                      <div className="bm-fact bm-fact-hi"><span>Fastest-growing</span><b>AI &amp; data</b><small>13.75% CAGR</small></div>
+                      <div className="bm-fact"><span>Who buys</span><b>Gov 33%</b><small>Large firms 71% · Riyadh 57%</small></div>
+                    </div>
+                    <TrendBars data={featPath} color={feat.color} line={feat.color} height={190} compact />
                     <a className="bm-link" href={feat.url} target="_blank" rel="noreferrer">{feat.site} · {feat.published}</a>
                   </div>
-                  <div className="bm-feat-facts">
-                    <div className="bm-fact"><span>Growth</span><b>{feat.cagr.toFixed(2)}%</b><small>CAGR {feat.cagrPeriod}</small></div>
-                    <div className="bm-fact"><span>Market size</span><b>{sarText(featPath[0].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")} → {sarText(featPath[featPath.length - 1].usdM).replace(/\.\d+B/, (x) => x.slice(0, 2) + "B")}</b><small>2026 → 2030</small></div>
-                    <div className="bm-fact bm-fact-hi"><span>Fastest-growing service</span><b>AI &amp; data consulting</b><small>13.75% CAGR</small></div>
-                    <div className="bm-fact"><span>Who buys</span><b>Gov 33% · Large firms 71%</b><small>Riyadh region 57% of spend</small></div>
-                  </div>
+                )}
+                <div className="bm-ai">
+                  <span className="bm-ai-k">Our market</span>
+                  <h3>AI consulting market in Saudi Arabia, 2027–2030</h3>
+                  <small className="bm-ai-sub">+{study.tamGrowth}% a year</small>
+                  <SuggestedBars data={suggested} height={262} />
                 </div>
-              )}
-              <div className="bm-sources bm-sources-3 bm-sources-4">
+              </div>
+              <div className="bm-mini-row">
                 {rest.map((s) => (
-                  <div key={s.id} className={`bm-card bm-card-chart${s.kind === "niche" ? " bm-niche" : ""}`} style={{ "--bm-c": s.color } as React.CSSProperties}>
-                    <span className="bm-scope">{s.scope}</span>
-                    <div className="bm-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR <span>{s.cagrPeriod}</span></div>
-                    <div className="bm-chart-in">
-                      <TrendBars data={trajectoryTo(s, 2026, 2030)} color={s.color} line={s.color} height={250} />
+                  <div key={s.id} className="bm-mini" style={{ "--bm-c": s.color } as React.CSSProperties}>
+                    <div className="bm-mini-head">
+                      <span className="bm-scope">{s.scope}</span>
+                      <span className="bm-mini-cagr"><b>{s.cagr.toFixed(1)}%</b> CAGR</span>
                     </div>
+                    <TrendBars data={trajectoryTo(s, 2026, 2030)} color={s.color} line={s.color} height={150} compact />
                     <a className="bm-link" href={s.url} target="_blank" rel="noreferrer">{s.site} · {s.published}</a>
                   </div>
                 ))}
@@ -146,13 +154,6 @@ export default function AiMarketStudy2() {
             </>
           );
         })()}
-
-        <div className="card bm-blend">
-          <div className="bm-outlook-head">
-            <h3 className="bm-blend-title">AI consulting market in Saudi Arabia, 2027–2030</h3>
-          </div>
-          <SuggestedBars data={suggested} />
-        </div>
       </section>
 
       <section id="sizing" className="cco-section">

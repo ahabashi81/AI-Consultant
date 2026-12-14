@@ -946,3 +946,32 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sx-scale-row b{font-size:22px;font-weight:800;color:#5B47D6;line-height:1.1}
 .sx-scale-row span{font-size:11px;text-transform:uppercase;letter-spacing:.1em;color:#7A7499;font-weight:700}
 .sx-scale .sx-link-arrow{margin-top:6px}
+
+/* ---- Dec 14 night: benchmarks as one-screen dashboard ---- */
+.bm-top{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-bottom:14px}
+.bm-top .bm-feat{display:flex;flex-direction:column;gap:10px;margin:0;padding:16px 18px;border-top-width:5px}
+.bm-feat-head{display:flex;align-items:center;gap:10px}
+.bm-feat-head h3{margin:0;font-size:17px}
+.bm-top .bm-feat-k{font-size:10px;padding:2px 9px}
+.bm-top .bm-feat-facts{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.bm-top .bm-fact{padding:8px 10px;gap:1px;border-radius:10px}
+.bm-top .bm-fact span{font-size:9.5px}
+.bm-top .bm-fact b{font-size:15px;white-space:nowrap}
+.bm-top .bm-fact small{font-size:10.5px}
+.bm-top .bm-link{font-size:11px}
+.bm-ai{background:#fff;border:1px solid #DCD6F5;border-top:5px solid #5B4BC4;border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:2px}
+.bm-ai-k{align-self:flex-start;font-size:10px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:#5B4BC4;background:#EEEBFD;border-radius:99px;padding:2px 9px}
+.bm-ai h3{margin:6px 0 0;font-size:17px;color:#2B2547}
+.bm-ai-sub{font-size:11.5px;color:var(--muted);margin-bottom:2px}
+.bm-mini-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bm-mini{background:#fff;border:1px solid #ECE9F6;border-top:4px solid var(--bm-c);border-radius:var(--radius);padding:12px 14px 10px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:4px}
+.bm-mini-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.bm-mini .bm-scope{font-size:11px;line-height:1.25}
+.bm-mini-cagr{font-size:11px;color:var(--muted);white-space:nowrap}
+.bm-mini-cagr b{font-size:16px;color:var(--bm-c)}
+.bm-mini .bm-link{font-size:10.5px}
+@media (max-width:1100px){.bm-top{grid-template-columns:1fr}.bm-mini-row{grid-template-columns:1fr 1fr}}
+.bm-ai h3{font-size:16px;white-space:nowrap}
+.bm-mini-head{flex-direction:column;align-items:flex-start;gap:2px}
+.bm-mini .bm-scope{min-height:28px;display:flex;align-items:flex-end}
+.bm-mini-cagr b{font-size:17px}
