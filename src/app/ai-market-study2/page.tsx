@@ -377,7 +377,7 @@ export default function AiMarketStudy2() {
               <span className="cm-grp-k"><i className="cm-us-dot" />Nabeh: the open gap</span>
               <p>Specialist AI advisory with enterprise credibility at market price (SAR {avgDealK}K per engagement), well below the global firms. Vendor-neutral, NAII-focused.</p>
             </div>
-            <small className="cm-note">Placement is a qualitative reading, not measured data.</small>
+            <small className="cm-note">Closer ring = more direct competitor (our reading).</small>
           </div>
         </div>
         <a className="ls-src" href={landscapeSource.url} target="_blank" rel="noreferrer">Source: {landscapeSource.label}</a>

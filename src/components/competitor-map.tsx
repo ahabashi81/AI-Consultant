@@ -1,52 +1,43 @@
 import { competitorMap, competitorMapGroups } from "@/lib/ai-market-study2";
 
-const W = 640, H = 460, P = 34;
-const px = (x: number) => P + (x / 100) * (W - 2 * P);
-const py = (y: number) => H - P - (y / 100) * (H - 2 * P);
+const W = 640, H = 470, CX = W / 2, CY = H / 2;
+// Ring per group: closest competitors (AI & NAII specialists) nearest to Nabeh.
+const RING: Record<string, { r: number; start: number }> = {
+  naii: { r: 92, start: -90 },
+  saudi: { r: 158, start: 0 },
+  global: { r: 218, start: 45 },
+};
 
-export function CompetitorMap({ us = { x: 84, y: 52 } }: { us?: { x: number; y: number } }) {
+export function CompetitorMap() {
   const col = Object.fromEntries(competitorMapGroups.map((g) => [g.id, g.c]));
+  const order = ["global", "saudi", "naii"];
   return (
-    <svg viewBox={`0 0 ${W} ${H}`} className="cm-svg" role="img" aria-label="Competitor positioning map">
+    <svg viewBox={`0 0 ${W} ${H}`} className="cm-svg" role="img" aria-label="Competitors around Nabeh">
       <defs>
-        <radialGradient id="cmGlow"><stop offset="0%" stopColor="#FFD66B" stopOpacity=".55" /><stop offset="100%" stopColor="#FFD66B" stopOpacity="0" /></radialGradient>
+        <radialGradient id="cmGlow"><stop offset="0%" stopColor="#FFD66B" stopOpacity=".6" /><stop offset="100%" stopColor="#FFD66B" stopOpacity="0" /></radialGradient>
       </defs>
-      {/* plot area + quadrant tags */}
-      <rect x={P} y={P} width={W - 2 * P} height={H - 2 * P} fill="#FAF9FE" stroke="#ECE9F6" rx="16" />
-      {[
-        { t: "Scale IT & transformation", x: P + 12, y: P + 12, a: "start" },
-        { t: "Premium strategy & AI", x: W - P - 12, y: P + 12, a: "end" },
-        { t: "Local IT services", x: P + 12, y: H - P - 34, a: "start" },
-        { t: "Niche AI specialists", x: W - P - 12, y: H - P - 34, a: "end" },
-      ].map((q) => {
-        const w = q.t.length * 6.6 + 20;
-        const x0 = q.a === "start" ? q.x : q.x - w;
-        return (
-          <g key={q.t}>
-            <rect x={x0} y={q.y} width={w} height={22} rx={11} fill="#fff" stroke="#DCD6F5" />
-            <text x={x0 + w / 2} y={q.y + 15} textAnchor="middle" className="cm-q">{q.t}</text>
-          </g>
-        );
+      {order.map((g) => (
+        <circle key={g} cx={CX} cy={CY} r={RING[g].r} fill={g === "naii" ? "#FFF6EE" : g === "saudi" ? "#F1FAFA" : "#F6F4FD"} stroke={col[g]} strokeOpacity=".35" strokeWidth="1.5" />
+      ))}
+      {order.map((g) => {
+        const items = competitorMap.filter((c) => c.g === g);
+        const { r, start } = RING[g];
+        return items.map((c, i) => {
+          const a = ((start + (360 / items.length) * i) * Math.PI) / 180;
+          const x = CX + r * Math.cos(a), y = CY + r * Math.sin(a);
+          const w = c.n.length * 7 + 34;
+          return (
+            <g key={c.n}>
+              <rect x={x - w / 2} y={y - 13} width={w} height={26} rx={13} fill="#fff" stroke={col[g]} strokeWidth="1.6" />
+              <circle cx={x - w / 2 + 13} cy={y} r="4" fill={col[g]} />
+              <text x={x + 7} y={y + 4} textAnchor="middle" className="cm-n">{c.n}</text>
+            </g>
+          );
+        });
       })}
-      {/* axes */}
-      <line x1={W / 2} y1={P - 6} x2={W / 2} y2={H - P + 6} stroke="#CFC8EE" strokeDasharray="4 4" />
-      <line x1={P - 6} y1={H / 2} x2={W - P + 6} y2={H / 2} stroke="#CFC8EE" strokeDasharray="4 4" />
-      <text x={W / 2} y={H - 8} textAnchor="middle" className="cm-ax">Generalist IT  →  Specialist AI advisory</text>
-      <text x={12} y={H / 2} textAnchor="middle" className="cm-ax" transform={`rotate(-90 12 ${H / 2})`}>Local · lower price  →  Global · premium</text>
-      {/* points */}
-      {competitorMap.map((c) => {
-        const right = c.x > 78;
-        return (
-          <g key={c.n}>
-            <circle cx={px(c.x)} cy={py(c.y)} r="7" fill={col[c.g]} stroke="#fff" strokeWidth="2.5" />
-            <text x={px(c.x) + (right ? -12 : 12)} y={py(c.y) + 4} textAnchor={right ? "end" : "start"} className="cm-n">{c.n}</text>
-          </g>
-        );
-      })}
-      {/* Nabeh */}
-      <circle cx={px(us.x)} cy={py(us.y)} r="34" fill="url(#cmGlow)" />
-      <circle cx={px(us.x)} cy={py(us.y)} r="11" fill="#F2B705" stroke="#382E68" strokeWidth="3" />
-      <text x={px(us.x) - 18} y={py(us.y) + 5} textAnchor="end" className="cm-us">Nabeh</text>
+      <circle cx={CX} cy={CY} r="52" fill="url(#cmGlow)" />
+      <circle cx={CX} cy={CY} r="34" fill="#382E68" stroke="#F2B705" strokeWidth="4" />
+      <text x={CX} y={CY + 5} textAnchor="middle" className="cm-us">Nabeh</text>
     </svg>
   );
 }
