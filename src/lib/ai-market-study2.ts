@@ -46,14 +46,6 @@ export const benchmarkSources: BenchmarkSource[] = [
     cagr: 47.1, cagrPeriod: "2024–2029", published: "Aug 2026",
     url: "https://www.marketsandmarkets.com/Market-Reports/geography/ai-governance-market/saudi-arabia", site: "marketsandmarkets.com", kind: "niche",
   },
-  {
-    id: "mordor", publisher: "Mordor Intelligence", report: "Saudi Arabia Big Data and Artificial Intelligence Market (2026–2031)",
-    scope: "Big data & AI", scopeNote: "Big data and AI hardware, software and services",
-    color: "#E07B39",
-    points: [{ year: 2026, usdM: 680, published: true }, { year: 2031, usdM: 2810, published: true }],
-    cagr: 32.87, cagrPeriod: "2026–2031", published: "Aug 2026",
-    url: "https://www.mordorintelligence.com/industry-reports/saudi-arabia-big-data-and-artificial-intelligence-market", site: "mordorintelligence.com", kind: "market",
-  },
 ];
 
 /** Year-by-year path between published points (geometric interpolation). Points between published years are estimates. */

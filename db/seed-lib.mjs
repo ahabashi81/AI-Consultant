@@ -32,7 +32,7 @@ export function seedMissing(db) {
     const n = db.prepare(`SELECT COUNT(*) AS n FROM "${table}"`).get().n;
     if (n === 0) insertRows(db, table, rows);
   }
-  // Benchmark markets added in later versions (Dec 14: Mordor Intelligence)
+  // Benchmark markets added in later versions
   const mk = new Set(db.prepare(`SELECT key FROM s2Market`).all().map((r) => r.key));
   const start = db.prepare(`SELECT COALESCE(MAX(sort), 0) AS m FROM s2Market`).get().m + 1;
   s2.s2Market.filter((r) => !mk.has(r.key)).forEach((r, i) => {
