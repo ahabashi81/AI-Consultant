@@ -875,3 +875,21 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .sx-light .sx-logic div{background:#F7F6FC;border-color:#ECEAF6}
 .sx-light .sx-logic span{color:#4A4470}
 .sx-light .sx-logic div:nth-child(3) b{color:#7C5CF0 !important}
+
+/* study2 executive summary, light (Dec 14) */
+.ex-card.ex-compact{background:linear-gradient(135deg,#F6F4FF 0%,#EEF3FF 100%);color:#221B45;border:1px solid #E3DFF7;box-shadow:0 2px 10px rgba(40,30,90,.06)}
+.ex-compact .ex-lbl{color:#6A5BD8}
+.ex-compact .ex-t{background:#fff;border-color:#E6E2F5}
+.ex-compact .ex-top{color:#5F5986}
+.ex-compact .ex-tag{background:#382E68;color:#fff}
+.ex-compact .ex-t small{color:#7A7499}
+.ex-compact .ex-t.ex-gold{border-color:#F2C14E;background:#FFFBEF}
+.ex-compact .ex-gold .ex-tag{background:#F2C14E;color:#382E68}
+.ex-compact .ex-gold b{color:#B7791F}
+.ex-compact .ex-t.ex-p{background:#EFFAF4;border-color:#9FDDBF}
+.ex-compact .ex-p b{color:#1E7D50}
+.ex-compact .ex-chart{background:#fff;border-color:#E6E2F5}
+.ex-compact .ex-chart text{fill:#221B45}
+.ex-compact .ex-chart line{stroke:#DAD6EC}
+.ex-compact .ex-legend{color:#5F5986}
+.ex-compact .ex-note{color:#7A7499}

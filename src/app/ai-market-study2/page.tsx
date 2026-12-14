@@ -57,7 +57,7 @@ export default function AiMarketStudy2() {
     { year: 2030, v: [rev30, cost30, profit30] },
   ];
   const barMax = rev30;
-  const barCol = ["#A99BFF", "#F29B6B", "#5ED6A0"];
+  const barCol = ["#7C6BF0", "#F29B6B", "#3DBE87"];
 
   return (
     <div className="cco">
