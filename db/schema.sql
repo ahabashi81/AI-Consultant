@@ -71,3 +71,14 @@ CREATE TABLE IF NOT EXISTS s2Team (
 CREATE TABLE IF NOT EXISTS s2Swot (
   id INTEGER PRIMARY KEY AUTOINCREMENT, quadrant TEXT NOT NULL, chip TEXT NOT NULL, text TEXT NOT NULL, url TEXT NOT NULL DEFAULT '', sort INTEGER NOT NULL DEFAULT 0
 );
+
+-- NAII assessment tab (official SDAIA annex questions; the framework itself is in src/lib/naii/framework.json)
+CREATE TABLE IF NOT EXISTS naiiAssessment (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entity TEXT NOT NULL, title TEXT NOT NULL, cycle TEXT NOT NULL DEFAULT '',
+  status TEXT NOT NULL DEFAULT 'DRAFT', createdAt TEXT NOT NULL DEFAULT (datetime('now')), updatedAt TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS naiiAnswer (
+  assessmentId INTEGER NOT NULL REFERENCES naiiAssessment(id) ON DELETE CASCADE, questionCode TEXT NOT NULL,
+  score INTEGER, currentState TEXT NOT NULL DEFAULT '', owner TEXT NOT NULL DEFAULT '', evidence TEXT NOT NULL DEFAULT '',
+  updatedAt TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (assessmentId, questionCode)
+);
