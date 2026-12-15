@@ -54,10 +54,12 @@ export default function AssessmentForm({ action, entity = "", cycle = "", ans, n
                           <input type="radio" name={`score_${q.code}`} value={o.level} defaultChecked={a?.score === o.level} />
                           <span className="nf-opt-h"><em>{o.level}</em>{L?.name}</span>
                           <span className="nf-opt-d">{o.description}</span>
-                          {o.evidence && <span className="nf-opt-ev"><b>الأدلة الداعمة المطلوبة</b>{o.evidence}</span>}
                         </label>); })}
                       <label className="nf-opt nf-none"><input type="radio" name={`score_${q.code}`} value="" defaultChecked={a?.score == null} /><span className="nf-opt-h">بدون تقييم</span></label>
                     </div>
+                    <details className="nf-ev-req"><summary><i>+</i>الأدلة الداعمة المطلوبة لكل مستوى</summary>
+                      <table><tbody>{q.levels.map((o) => <tr key={o.level}><td><b>المستوى {o.level}</b></td><td style={{ whiteSpace: "pre-line" }}>{o.evidence || "—"}</td></tr>)}</tbody></table>
+                    </details>
                     <div className="nf-fields">
                       <label><span className="n-lbl">الأدلة ({evs.length}) · دليل في كل سطر</span><textarea name={`evidence_${q.code}`} defaultValue={a?.evidence ?? ""} /></label>
                       <label><span className="n-lbl">الوضع الحالي / ملاحظات</span><textarea name={`state_${q.code}`} defaultValue={a?.currentState ?? ""} /></label>

@@ -218,3 +218,21 @@
 @media print { .naii .nf-save, .naii .nf-nav { display: none; } }
 .naii .nf-opt-ev { margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--nline); font-size: 11.5px; color: #3b3857; line-height: 1.55; white-space: pre-line; }
 .naii .nf-opt-ev b { display: block; font-size: 10.5px; color: var(--lc, var(--purple)); font-weight: 800; margin-bottom: 2px; }
+/* evidence toggle with + */
+.naii .nf-ev-req summary { list-style: none; display: inline-flex; align-items: center; gap: 8px; }
+.naii .nf-ev-req summary::-webkit-details-marker { display: none; }
+.naii .nf-ev-req summary i { font-style: normal; width: 22px; height: 22px; border-radius: 50%; background: var(--lav2); color: var(--purple); font-weight: 800; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; transition: .2s; }
+.naii .nf-ev-req[open] summary i { transform: rotate(45deg); background: var(--purple); color: #fff; }
+.naii .nf-ev-req table { width: 100%; border-collapse: collapse; }
+.naii .nf-ev-req td { border-bottom: 1px solid var(--nline); padding: 8px 10px; font-size: 13px; }
+.naii .nf-ev-req td:first-child { width: 110px; white-space: nowrap; }
+/* staircase levels */
+.naii .nx-stairs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-items: end; }
+.naii .nx-stairs div { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.naii .nx-stairs span { font-size: 20px; font-weight: 800; color: var(--navy); }
+.naii .nx-stairs i { display: block; width: 100%; background: var(--lc); border-radius: 4px 4px 0 0; }
+.naii .nx-levels { align-items: stretch; margin-top: 12px; }
+.naii .nx-arrow { margin-top: 10px; position: relative; }
+.naii .nx-arrow::after { content: ""; position: absolute; top: -5px; border: 8px solid transparent; }
+.naii .nx:not(.nx-en) .nx-arrow::after { left: -12px; border-right-color: #5DAE52; }
+.naii .nx-en .nx-arrow::after { right: -12px; border-left-color: #5DAE52; }

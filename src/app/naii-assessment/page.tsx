@@ -47,11 +47,17 @@ export default async function NaiiIntro({ searchParams }: { searchParams: Promis
 
       <section className="nx-sec">
         <h2 className="nx-h2">{t.levelsTitle}</h2>
+        <div className="nx-stairs">
+          {levels.map((l) => (
+            <div key={l.level} style={{ "--lc": l.color } as React.CSSProperties}>
+              <span>{l.level}</span><i style={{ height: 8 + l.level * 12 }} />
+            </div>
+          ))}
+        </div>
+        <div className="nx-arrow" />
         <div className="nx-levels">
           {levels.map((l) => (
             <div key={l.level} className="nx-lv" style={{ "--lc": l.color } as React.CSSProperties}>
-              <div className="nx-lv-bar" style={{ height: 8 + l.level * 9 }} />
-              <div className="nx-lv-n">{l.level}</div>
               <div className="nx-lv-name">{en ? LEVEL_EN[l.level].name : l.name}</div>
               <div className="nx-lv-score">{l.minPct}% – {l.maxPct}%</div>
               <p>{en ? LEVEL_EN[l.level].description : l.description}</p>
@@ -59,7 +65,6 @@ export default async function NaiiIntro({ searchParams }: { searchParams: Promis
             </div>
           ))}
         </div>
-        <div className="nx-arrow" />
       </section>
 
       <div className="nx-src">{t.source}</div>
