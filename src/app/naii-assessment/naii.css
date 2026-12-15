@@ -254,3 +254,17 @@
 .naii .nf-btns { display: flex; gap: 10px; align-items: center; }
 .naii .nf-btn-save { background: #fff; color: var(--navy); border: 1.5px solid var(--navy) !important; border-radius: 12px; padding: 10px 26px; font-size: 15px; }
 .naii .nf-ok { color: #1F9D63; font-size: 14px; }
+
+/* AI maturity index (framework preview) */
+.naii .mx-legend { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+.naii .mx-tag { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; color: var(--navy); background: #fff; border: 1px solid var(--nline); border-radius: 999px; padding: 4px 12px; }
+.naii .mx-tag i { width: 12px; height: 12px; border-radius: 4px; }
+.naii .mx-tag.mx-naii i { background: #fff; border: 1.5px solid #C9CCE0; }
+.naii .mx-tag.mx-adapted i { background: #E6F4EE; border: 1.5px dashed #1F9D63; }
+.naii .mx-tag.mx-new i { background: #FFD66B; }
+.naii .nx-doms span.mx-d { position: relative; }
+.naii .nx-doms span.mx-adapted { background: #E6F4EE !important; border: 1.5px dashed #1F9D63 !important; color: #145F3E !important; }
+.naii .nx-doms span.mx-new { background: #FFD66B !important; color: #2B2350 !important; font-weight: 800; }
+.naii .nx-doms span.mx-d em { font-style: normal; font-size: 9px; opacity: .6; margin-inline-start: 6px; }
+.naii .mx-axis-new .nx-axis-h { background: #FFD66B !important; color: #2B2350 !important; }
+.naii .mx-note { font-size: 12px; color: var(--mute); margin-top: 8px; }
