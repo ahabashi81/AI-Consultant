@@ -1,8 +1,8 @@
 import { EVIDENCE_FROM, evidenceList, framework, levels, type AnswerMap } from "@/lib/naii/scoring";
 
 // One page: entity name, then every NAII question with its level, evidence, current state and owner.
-export default function AssessmentForm({ action, entity = "", cycle = "", ans, names, submitLabel }: {
-  action: (form: FormData) => Promise<void>; entity?: string; cycle?: string; ans: AnswerMap; names: string[]; submitLabel: string;
+export default function AssessmentForm({ action, entity = "", cycle = "", ans, names, saved = false }: {
+  action: (form: FormData) => Promise<void>; entity?: string; cycle?: string; ans: AnswerMap; names: string[]; saved?: boolean;
 }) {
   const domains = framework.flatMap((p) => p.axes.flatMap((a) => a.domains.map((d) => ({ ...d, axis: a.name, pillar: p.name }))));
   const totalQ = domains.reduce((s, d) => s + d.questions.length, 0);
@@ -73,7 +73,13 @@ export default function AssessmentForm({ action, entity = "", cycle = "", ans, n
         </div>
       </div>
 
-      <div className="nf-save"><span>تُحفظ كل الإجابات دفعة واحدة، ثم تُعرض النتائج.</span><button className="nx-cta nf-btn">{submitLabel} ←</button></div>
+      <div className="nf-save">
+        <span>{saved ? <b className="nf-ok">✓ تم الحفظ</b> : "احفظ إجاباتك في أي وقت، ثم اعرض النتائج."}</span>
+        <div className="nf-btns">
+          <button className="nf-btn nf-btn-save" name="go" value="save">حفظ</button>
+          <button className="nx-cta nf-btn" name="go" value="results">عرض النتائج ←</button>
+        </div>
+      </div>
     </form>
   );
 }

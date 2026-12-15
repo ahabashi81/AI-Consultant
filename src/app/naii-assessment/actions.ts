@@ -37,7 +37,7 @@ export async function createWithAnswersAction(form: FormData) {
   const id = store.createAssessment(entity, "تقييم المؤشر الوطني للذكاء الاصطناعي", String(form.get("cycle") ?? "").trim());
   store.saveAnswers(id, rowsFrom(form));
   revalidatePath("/naii-assessment");
-  redirect(`/naii-assessment/${id}`);
+  redirect(form.get("go") === "save" ? `/naii-assessment/${id}/entry?saved=1` : `/naii-assessment/${id}`);
 }
 
 export async function saveAllAction(id: number, form: FormData) {
@@ -45,7 +45,8 @@ export async function saveAllAction(id: number, form: FormData) {
   if (entity) store.updateAssessment(id, entity, String(form.get("cycle") ?? "").trim());
   store.saveAnswers(id, rowsFrom(form));
   revalidatePath(`/naii-assessment/${id}`, "layout");
-  redirect(`/naii-assessment/${id}`);
+  revalidatePath("/naii-assessment");
+  redirect(form.get("go") === "save" ? `/naii-assessment/${id}/entry?saved=1` : `/naii-assessment/${id}`);
 }
 
 export async function saveAnswersAction(id: number, back: string, form: FormData) {

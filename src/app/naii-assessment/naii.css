@@ -236,3 +236,21 @@
 .naii .nx-arrow::after { content: ""; position: absolute; top: -5px; border: 8px solid transparent; }
 .naii .nx:not(.nx-en) .nx-arrow::after { left: -12px; border-right-color: #5DAE52; }
 .naii .nx-en .nx-arrow::after { right: -12px; border-left-color: #5DAE52; }
+
+.naii .nx-saved { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.naii .nx-sv { background: #fff; border: 1px solid var(--nline); border-top: 4px solid var(--lc); border-radius: 14px; padding: 14px 16px; }
+.naii .nx-sv-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.naii .nx-sv-top b { display: block; color: var(--navy); font-size: 16px; }
+.naii .nx-sv-top span { font-size: 12px; color: var(--mute); }
+.naii .nx-sv-pct { font-size: 24px; font-weight: 800; color: var(--navy); }
+.naii .nx-sv-lv { display: inline-block; margin: 6px 0 10px; font-size: 12px; font-weight: 700; color: #fff; background: var(--lc); border-radius: 999px; padding: 2px 10px; }
+.naii .nx-sv-bar { height: 6px; background: #ECEBF5; border-radius: 4px; overflow: hidden; }
+.naii .nx-sv-bar i { display: block; height: 100%; background: #6A85FF; }
+.naii .nx-sv-meta { font-size: 12px; color: var(--mute); margin: 6px 0 10px; }
+.naii .nx-sv-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.naii .nx-sv-links a { font-size: 12px; font-weight: 700; border: 1px solid var(--nline); border-radius: 8px; padding: 5px 10px; color: var(--navy); }
+.naii .nx-sv-links a.p { background: var(--navy); color: #fff; border-color: var(--navy); }
+
+.naii .nf-btns { display: flex; gap: 10px; align-items: center; }
+.naii .nf-btn-save { background: #fff; color: var(--navy); border: 1.5px solid var(--navy) !important; border-radius: 12px; padding: 10px 26px; font-size: 15px; }
+.naii .nf-ok { color: #1F9D63; font-size: 14px; }

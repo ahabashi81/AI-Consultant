@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { framework, levels } from "@/lib/naii/scoring";
+import { compute, fmt, framework, levelOf, levels } from "@/lib/naii/scoring";
+import { listAssessments, loadAnswers } from "@/lib/naii/store";
 import { AXIS_EN, DOMAIN_EN, LEVEL_EN, PILLAR_EN, T, type Lang } from "@/lib/naii/i18n";
 
 export const dynamic = "force-dynamic";
@@ -13,6 +14,10 @@ export default async function NaiiIntro({ searchParams }: { searchParams: Promis
   const lang: Lang = (await searchParams).lang === "en" ? "en" : "ar";
   const t = T[lang], en = lang === "en";
   const nums = [framework.length, nAxes, nDomains, totalQ, levels.length];
+  const saved = listAssessments().map((a) => {
+    const r = compute(loadAnswers(a.id));
+    return { ...a, r, lv: levelOf(r.overall) };
+  });
   return (
     <div dir={en ? "ltr" : "rtl"} className={en ? "nx nx-en" : "nx"}>
       <header className="nx-hero">
@@ -25,6 +30,30 @@ export default async function NaiiIntro({ searchParams }: { searchParams: Promis
         <div className="nx-stats">{nums.map((n, i) => <div key={i}><b>{n}</b><span>{t.stats[i]}</span></div>)}</div>
         <Link className="nx-cta" href="/naii-assessment/new">{t.start} {en ? "→" : "←"}</Link>
       </header>
+
+      {saved.length > 0 && (
+        <section className="nx-sec">
+          <h2 className="nx-h2">{t.prev}</h2>
+          <div className="nx-saved">
+            {saved.map((a) => (
+              <div key={a.id} className="nx-sv" style={{ "--lc": a.lv?.color ?? "#C9CCE0" } as React.CSSProperties}>
+                <div className="nx-sv-top">
+                  <div><b>{a.entity}</b><span>{a.cycle}</span></div>
+                  <div className="nx-sv-pct">{a.r.overall === null ? "—" : fmt(a.r.overall) + "%"}</div>
+                </div>
+                <div className="nx-sv-lv">{a.lv ? (en ? LEVEL_EN[a.lv.level].name : a.lv.name) : "—"}</div>
+                <div className="nx-sv-bar"><i style={{ width: `${(a.r.answered / a.r.total) * 100}%` }} /></div>
+                <div className="nx-sv-meta">{a.r.answered}/{a.r.total} {en ? "questions answered" : "سؤالًا مُجابًا"} · {a.updatedAt.slice(0, 10)}</div>
+                <div className="nx-sv-links">
+                  <Link href={`/naii-assessment/${a.id}/entry`}>{en ? "Edit" : "تعديل الإدخال"}</Link>
+                  <Link href={`/naii-assessment/${a.id}`}>{en ? "Results" : "النتائج"}</Link>
+                  <Link className="p" href={`/naii-assessment/${a.id}/executive`}>{en ? "Executive report" : "التقرير التنفيذي"}</Link>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       <section className="nx-sec">
         <h2 className="nx-h2">{t.frameTitle}</h2>
