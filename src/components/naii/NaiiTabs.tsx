@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const T = [["/entry", "إدخال التقييم"], ["", "النتائج"], ["/report", "التقرير التفصيلي"], ["/executive", "التقرير التنفيذي"]];
+const T = [["/entry", "إدخال التقييم"], ["", "النتائج"], ["/executive", "التقرير التنفيذي"]];
 
 export default function NaiiTabs({ id }: { id: number }) {
   const p = usePathname();

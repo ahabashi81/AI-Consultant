@@ -216,3 +216,5 @@
 .naii .ne-step b { color: var(--navy); }
 .naii .ne-step small { display: block; color: #3b3857; font-size: 13px; line-height: 1.6; }
 @media print { .naii .nf-save, .naii .nf-nav { display: none; } }
+.naii .nf-opt-ev { margin-top: 4px; padding-top: 6px; border-top: 1px dashed var(--nline); font-size: 11.5px; color: #3b3857; line-height: 1.55; white-space: pre-line; }
+.naii .nf-opt-ev b { display: block; font-size: 10.5px; color: var(--lc, var(--purple)); font-weight: 800; margin-bottom: 2px; }

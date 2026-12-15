@@ -15,7 +15,7 @@ export default async function General({ params }: { params: Promise<{ id: string
   const base = `/naii-assessment/${id}`;
   return (
     <>
-      <Header title="التقييم العام"><PrintButton /><Link className="n-btn" href={`${base}/report`}>التقرير التفصيلي</Link><Link className="n-btn p" href={`${base}/executive`}>التقرير التنفيذي</Link></Header>
+      <Header title="التقييم العام"><PrintButton /><Link className="n-btn p" href={`${base}/executive`}>التقرير التنفيذي</Link></Header>
       {r.answered === 0 && <div className="n-alert" style={{ marginBottom: 14 }}>لم تُدخل أي إجابة بعد. <Link href={`${base}/entry`}><b>ابدأ الإدخال</b></Link></div>}
       <div className="n-grid" style={{ gridTemplateColumns: "320px 1fr" }}>
         <div className="n-card" style={{ textAlign: "center" }}>

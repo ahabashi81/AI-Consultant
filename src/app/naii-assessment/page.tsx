@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { framework, levels } from "@/lib/naii/scoring";
-import { listAssessments } from "@/lib/naii/store";
 import { AXIS_EN, DOMAIN_EN, LEVEL_EN, PILLAR_EN, T, type Lang } from "@/lib/naii/i18n";
 
 export const dynamic = "force-dynamic";
@@ -13,7 +12,6 @@ const nDomains = framework.reduce((s, p) => s + p.axes.reduce((x, a) => x + a.do
 export default async function NaiiIntro({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
   const lang: Lang = (await searchParams).lang === "en" ? "en" : "ar";
   const t = T[lang], en = lang === "en";
-  const list = listAssessments();
   const nums = [framework.length, nAxes, nDomains, totalQ, levels.length];
   return (
     <div dir={en ? "ltr" : "rtl"} className={en ? "nx nx-en" : "nx"}>
@@ -64,22 +62,6 @@ export default async function NaiiIntro({ searchParams }: { searchParams: Promis
         <div className="nx-arrow" />
       </section>
 
-      <section className="nx-sec nx-split">
-        <div className="nx-card">
-          <h3>{t.howTitle}</h3>
-          <ol className="nx-how">{t.how.map((s, i) => <li key={i}><em>{i + 1}</em>{s}</li>)}</ol>
-        </div>
-        <div className="nx-card">
-          <h3>{t.prev}</h3>
-          {list.length === 0 ? <p className="nx-muted">{t.none}</p> : (
-            <ul className="nx-prev">
-              {list.slice(0, 6).map((a) => (
-                <li key={a.id}><Link href={`/naii-assessment/${a.id}`}><b>{a.entity}</b><span>{a.answered}/{totalQ} · {a.updatedAt.slice(0, 10)}</span></Link></li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </section>
       <div className="nx-src">{t.source}</div>
     </div>
   );
