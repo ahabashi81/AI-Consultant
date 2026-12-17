@@ -13,7 +13,7 @@ async function guard() {
 
 const done = (section: string) => {
   revalidatePath("/", "layout");
-  redirect(`/settings?saved=${section}#${section}`);
+  redirect(section === "entity" ? "/settings/entities?saved=1#entity" : `/settings?saved=${section}#${section}`);
 };
 
 export async function login(form: FormData) {

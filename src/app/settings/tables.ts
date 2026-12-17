@@ -220,5 +220,5 @@ export const tables = {
 
 export type TableKey = keyof typeof tables;
 /** Tables shown in Settings (the site now has only the study and entities pages). */
-export const VISIBLE_TABLES: TableKey[] = ["s2Market", "s2Package", "s2Team", "s2Swot", "entity"];
+export const VISIBLE_TABLES: TableKey[] = ["s2Market", "s2Package", "s2Team", "s2Swot"];
 export const VISIBLE_GROUPS = ["AI Consultation Market Study"];

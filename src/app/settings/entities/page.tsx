@@ -4,10 +4,15 @@ import { sectorEn, priorityEn } from "@/lib/entity-labels";
 import EntityDirectory from "@/components/EntityDirectory";
 import { HBar } from "@/components/charts";
 import { Card, Stat, PageHeader, Note } from "@/components/ui";
+import { all, type Table } from "@/lib/db";
+import { isAuthed } from "@/lib/auth";
+import EditTable from "../EditTable";
 
 export const dynamic = "force-dynamic";
 
-export default async function Entities() {
+export default async function Entities({ searchParams }: { searchParams: Promise<{ saved?: string }> }) {
+  const sp = await searchParams;
+  const authed = await isAuthed();
   const [entities, stats] = await Promise.all([loadEntities(true), loadEntityStats(true).then((rs) => rs.map((r) => (r.sector === "Telecom" ? { ...r, sector: "Telecom & technology" } : r)))]);
   const sectors = [...new Set(entities.map((e) => e.sector))];
   const priorities = [...new Set(entities.map((e) => e.priority))];
@@ -54,8 +59,12 @@ export default async function Entities() {
             </tbody>
           </table>
         </div>
-        <Note>Source: Nabeh&apos;s Saudi AI market target summary and entities directory (2026), compiled from the official references listed. Edit in Settings.</Note>
+        <Note>Source: Nabeh&apos;s Saudi AI market target summary and entities directory (2026), compiled from the official references listed. Edit in the table below.</Note>
       </Card>
+
+      <div style={{ height: 18 }} />
+      {sp.saved && <div className="flash">Saved.</div>}
+      {authed ? <EditTable k="entity" rows={all("entity" as Table)} /> : <Card title="Edit the entities"><p style={{ margin: 0 }}>Sign in on the <a href="/settings">Model inputs</a> tab to add or edit entities.</p></Card>}
     </>
   );
 }

@@ -4,7 +4,6 @@ import { usePathname } from "next/navigation";
 
 const items = [
   { href: "/ai-market-study2", label: "AI Consultation Market Study" },
-  { href: "/entities", label: "Entities in Saudi Arabia" },
   { href: "/naii-assessment", label: "NAII assessment" },
 ];
 

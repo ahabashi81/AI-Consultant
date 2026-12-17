@@ -219,7 +219,7 @@ export default function AiMarketStudy2() {
         </div>
         <details className="card pk-fold te-fold">
           <summary><span className="card-title">Full list of {namedEntities.length} named entities by sector</span><i aria-hidden /></summary>
-          <p className="pk-src-sub">Highlighted = in Nabeh&apos;s own 92-entity priority list. Every entity links to the public list it comes from. Full details on the <a href="/entities">Entities in Saudi Arabia</a> page.</p>
+          <p className="pk-src-sub">Highlighted = in Nabeh&apos;s own 92-entity priority list. Every entity links to the public list it comes from. Full details on the <a href="/settings/entities">Entities in Saudi Arabia</a> page (Settings).</p>
           <div className="te-groups">
             {targetEntities.map((g) => {
               const list = namedEntities.filter((e) => e.sector === g.key);

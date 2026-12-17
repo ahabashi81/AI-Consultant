@@ -1077,3 +1077,8 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .ls-target2 .ls-who-i span{font-size:14px}
 .cm-svg .cm-us{fill:#fff;stroke:none;font-size:14px}
 .cm-svg .cm-n{stroke:none;font-size:11.5px}
+
+/* Settings: two pages as tabs */
+.settings-tabs { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 18px; }
+.settings-tabs a { padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted, #6B6788); }
+.settings-tabs a.on { background: #382E68; color: #fff; }
