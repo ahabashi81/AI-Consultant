@@ -1,7 +1,7 @@
 import { CAPS, type Lang } from "@/lib/maturity/model";
 
 export default function Wheel({ lang, center }: { lang: Lang; center: string[] }) {
-  const cx = 200, cy = 200, r0 = 70, r1 = 150, r2 = 190, n = CAPS.length;
+  const cx = 200, cy = 200, r0 = 70, r1 = 142, r2 = 196, n = CAPS.length;
   const p = (r: number, a: number) => [cx + r * Math.sin(a), cy - r * Math.cos(a)];
   const seg = (ra: number, rb: number, a0: number, a1: number) => {
     const [x0, y0] = p(rb, a0), [x1, y1] = p(rb, a1), [x2, y2] = p(ra, a1), [x3, y3] = p(ra, a0);
@@ -18,14 +18,13 @@ export default function Wheel({ lang, center }: { lang: Lang; center: string[] }
       })}
       {CAPS.map((c, i) => {
         const m = dir * ((i + 0.5) * 2 * Math.PI / n);
-        const [tx, ty] = p((r0 + r1) / 2, m), [lx, ly] = p((r1 + r2) / 2 + 2, m);
+        const [tx, ty] = p((r0 + r1) / 2, m), [lx, ly] = p((r1 + r2) / 2 + 1, m);
         let dg = (((m * 180) / Math.PI) % 360 + 360) % 360; if (dg > 90 && dg < 270) dg += 180;
         return (
           <g key={c.id}>
-            <circle cx={tx} cy={ty - 6} r={17} fill={c.color} />
-            <text x={tx} y={ty - 1} textAnchor="middle" fill="#fff" fontSize="15" fontWeight="800">{c.id}</text>
-            <text x={tx} y={ty + 26} textAnchor="middle" fontSize="10.5" fontWeight="700" fill="#2B2350">{c.short[lang]}</text>
-            <text transform={`rotate(${dg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})`} x={lx} y={ly + 4} textAnchor="middle" fontSize="10" fontWeight="800" fill="#fff">{lang === "en" ? c.short.en.toUpperCase() : c.short.ar}</text>
+            <circle cx={tx} cy={ty} r={21} fill={c.color} />
+            <text x={tx} y={ty + 6.5} textAnchor="middle" fill="#fff" fontSize="18" fontWeight="800">{c.id}</text>
+            <text transform={`rotate(${dg.toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})`} x={lx} y={ly + 5} textAnchor="middle" fontSize="14" fontWeight="800" fill="#fff">{lang === "en" ? c.short.en.toUpperCase() : c.short.ar}</text>
           </g>
         );
       })}
