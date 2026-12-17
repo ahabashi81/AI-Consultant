@@ -82,3 +82,14 @@ CREATE TABLE IF NOT EXISTS naiiAnswer (
   score INTEGER, currentState TEXT NOT NULL DEFAULT '', owner TEXT NOT NULL DEFAULT '', evidence TEXT NOT NULL DEFAULT '',
   updatedAt TEXT NOT NULL DEFAULT (datetime('now')), PRIMARY KEY (assessmentId, questionCode)
 );
+
+-- Nabeh AI Maturity Index (framework in src/lib/maturity/model.ts)
+CREATE TABLE IF NOT EXISTS maturityAssessment (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entity TEXT NOT NULL, cycle TEXT NOT NULL DEFAULT '',
+  createdAt TEXT NOT NULL DEFAULT (datetime('now')), updatedAt TEXT NOT NULL DEFAULT (datetime('now'))
+);
+CREATE TABLE IF NOT EXISTS maturityAnswer (
+  assessmentId INTEGER NOT NULL REFERENCES maturityAssessment(id) ON DELETE CASCADE, code TEXT NOT NULL,
+  current INTEGER, target INTEGER, importance INTEGER, updatedAt TEXT NOT NULL DEFAULT (datetime('now')),
+  PRIMARY KEY (assessmentId, code)
+);

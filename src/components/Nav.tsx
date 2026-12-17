@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 const items = [
   { href: "/ai-market-study2", label: "AI Consultation Market Study" },
   { href: "/naii-assessment", label: "NAII assessment" },
+  { href: "/ai-maturity", label: "AI maturity index" },
 ];
 
 export default function Nav() {
