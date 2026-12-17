@@ -26,7 +26,7 @@ export default async function Entities({ searchParams }: { searchParams: Promise
 
   return (
     <>
-      <PageHeader eyebrow="Saudi market" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026): Nabeh's 92 priority entities plus entities from public lists (ministries, authorities, PIF portfolio, banks, insurers and Tadawul-listed companies), each with its source." />
+      <PageHeader eyebrow="Settings" title="Entities in Saudi Arabia" lead="Named target entities for Nabeh's AI consulting services in the Saudi market (2026): Nabeh's 92 priority entities plus entities from public lists (ministries, authorities, PIF portfolio, banks, insurers and Tadawul-listed companies), each with its source." />
 
       <div className="grid g4">
         <Stat label="Named entities" value={num(entities.length)} sub={`Across ${sectors.length} sectors`} />

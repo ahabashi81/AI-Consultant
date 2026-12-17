@@ -18,9 +18,9 @@ export default function Nav() {
         </Link>
       ))}
       <div className="nav-sep" />
-      <Link href="/settings" className={path.startsWith("/settings") ? "active" : ""}>
-        <span className="nav-num">⚙</span>Settings
-      </Link>
+      <div className="nav-group"><span className="nav-num">⚙</span>Settings</div>
+      <Link href="/settings" className={"nav-sub" + (path === "/settings" ? " active" : "")}>Model inputs</Link>
+      <Link href="/settings/entities" className={"nav-sub" + (path === "/settings/entities" ? " active" : "")}>Entities in Saudi Arabia</Link>
     </nav>
   );
 }

@@ -1082,3 +1082,5 @@ td[dir="auto"] { text-align: start; unicode-bidi: plaintext; }
 .settings-tabs { display: inline-flex; gap: 4px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 4px; margin-bottom: 18px; }
 .settings-tabs a { padding: 9px 18px; border-radius: 10px; font-weight: 700; font-size: 14px; color: var(--muted, #6B6788); }
 .settings-tabs a.on { background: #382E68; color: #fff; }
+.nav-group { display: flex; align-items: center; gap: 10px; padding: 10px 12px 4px; font-size: 14px; font-weight: 700; color: var(--ink); }
+.nav a.nav-sub { padding-inline-start: 40px; font-size: 13.5px; }
