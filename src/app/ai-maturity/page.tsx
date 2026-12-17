@@ -6,14 +6,14 @@ import Wheel from "@/components/maturity/Wheel";
 export const dynamic = "force-dynamic";
 
 export default async function MaturityIntro({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang: Lang = (await searchParams).lang === "en" ? "en" : "ar";
-  const t = UI[lang], en = lang === "en", q = en ? "?lang=en" : "";
+  const lang: Lang = (await searchParams).lang === "ar" ? "ar" : "en";
+  const t = UI[lang], en = lang === "en", q = !en ? "?lang=ar" : "";
   const saved = listM().map((x) => ({ ...x, r: computeMaturity(loadM(x.id)) }));
   return (
     <div dir={en ? "ltr" : "rtl"}>
       <div className="mq-card mq-hero">
         <div>
-          <div className="mq-top"><span className="mq-eb">{t.eyebrow}</span><Link className="mq-lang" href={en ? "/ai-maturity" : "/ai-maturity?lang=en"}>{t.switch}</Link></div>
+          <div className="mq-top"><span className="mq-eb">{t.eyebrow}</span><Link className="mq-lang" href={!en ? "/ai-maturity" : "/ai-maturity?lang=ar"}>{t.switch}</Link></div>
           <h1>{t.title}</h1>
           <p className="mq-sub" style={{ fontSize: 14 }}>{t.lead}</p>
           <div className="mq-how">{t.how.map((h, i) => <div key={i}><b>{i + 1}</b>{h}</div>)}</div>
@@ -38,7 +38,7 @@ export default async function MaturityIntro({ searchParams }: { searchParams: Pr
                   <span className="mq-chip">{lv ? lv.name[lang] : "—"}</span>
                   <div className="mq-meta">{x.r.answered}/{x.r.total} {t.answered} · {t.gap} {f1(x.r.gap)} · {x.updatedAt.slice(0, 10)}</div>
                   <div className="mq-links">
-                    <Link href={`/ai-maturity/${x.id}/entry?cap=1${en ? "&lang=en" : ""}`}>{t.edit}</Link>
+                    <Link href={`/ai-maturity/${x.id}/entry?cap=1${!en ? "&lang=ar" : ""}`}>{t.edit}</Link>
                     <Link className="p" href={`/ai-maturity/${x.id}${q}`}>{t.results}</Link>
                   </div>
                 </div>

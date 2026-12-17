@@ -1,4 +1,4 @@
-// Nabeh AI Maturity Index. Structure follows common consulting maturity models (7 capabilities, 5 levels,
+// Nabeh AI Maturity Assessment. Structure follows common consulting maturity models (7 capabilities, 5 levels,
 // current vs 12-month target per activity, plus importance). All wording is Nabeh's own.
 export type Lang = "ar" | "en";
 export type Txt = { ar: string; en: string };
@@ -89,9 +89,9 @@ export const f1 = (v: number | null) => (v === null ? "—" : v.toFixed(1));
 
 export const UI = {
   ar: {
-    eyebrow: "نبيه · وحدة استشارات الذكاء الاصطناعي", title: "مؤشر نبيه لنضج الذكاء الاصطناعي", switch: "English",
+    eyebrow: "نبيه · وحدة استشارات الذكاء الاصطناعي", title: "تقييم نبيه لنضج الذكاء الاصطناعي", switch: "English",
     lead: "يقيس أين تقف الجهة اليوم في 7 قدرات للذكاء الاصطناعي، وأين تريد أن تكون بعد 12 شهرًا، وما الفجوة بينهما. للشركات والمنظمات والجهات الحكومية.",
-    how: ["تقيّم الجهة كل نشاط: مستواه الحالي، والمستوى المستهدف بعد 12 شهرًا، وأهميته.", "يحسب المؤشر النضج الحالي والمستهدف والفجوة لكل قدرة.", "تحصل الجهة على توصيات تأسيسية ومتقدمة لكل قدرة."],
+    how: ["تقيّم الجهة كل نشاط: مستواه الحالي، والمستوى المستهدف بعد 12 شهرًا، وأهميته.", "يحسب التقييم النضج الحالي والمستهدف والفجوة لكل قدرة.", "تحصل الجهة على توصيات تأسيسية ومتقدمة لكل قدرة."],
     levels: "مستويات النضج", start: "ابدأ التقييم", prev: "التقييمات السابقة", center: ["نضج", "الذكاء الاصطناعي"],
     caps: "القدرات السبع", activities: "أنشطة", answered: "نشاطًا مُقيّمًا", edit: "تعديل الإدخال", results: "النتائج",
     entity: "اسم الجهة", entityPh: "اكتب اسم الجهة", cycle: "الدورة", create: "ابدأ ←", newTitle: "تقييم جديد",
@@ -102,12 +102,12 @@ export const UI = {
     overall: "نضج الجهة الإجمالي", overallSub: "المستوى الحالي مقابل المستهدف بعد 12 شهرًا، من 0 إلى 5.", overallGap: "الفجوة الإجمالية",
     byCap: "النضج حسب القدرة", byCapSub: "كم تبعد الجهة عن هدفها في كل قدرة.", bigGap: "الأحمر = فجوة كبيرة (1.5 أو أكثر)",
     capability: "القدرة", foundational: "توصيات تأسيسية", progressive: "توصيات متقدمة", noData: "لم يُقيَّم بعد.",
-    curLevel: "المستوى الحالي", back: "مؤشر النضج",
+    curLevel: "المستوى الحالي", back: "تقييم النضج",
   },
   en: {
-    eyebrow: "Nabeh · AI Consulting Unit", title: "Nabeh AI Maturity Index", switch: "عربي",
+    eyebrow: "Nabeh · AI Consulting Unit", title: "Nabeh AI Maturity Assessment", switch: "عربي",
     lead: "Measures where an entity stands today across 7 AI capabilities, where it wants to be in 12 months, and the gap between them. For companies, organizations and government entities.",
-    how: ["The entity rates each activity: current level, 12-month target and importance.", "The index calculates current maturity, target and gap for each capability.", "The entity receives foundational and progressive recommendations for each capability."],
+    how: ["The entity rates each activity: current level, 12-month target and importance.", "The assessment calculates current maturity, target and gap for each capability.", "The entity receives foundational and progressive recommendations for each capability."],
     levels: "Maturity levels", start: "Start an assessment", prev: "Previous assessments", center: ["AI", "Maturity"],
     caps: "Seven capabilities", activities: "activities", answered: "activities rated", edit: "Edit input", results: "Results",
     entity: "Entity name", entityPh: "Type the entity name", cycle: "Cycle", create: "Start →", newTitle: "New assessment",
@@ -118,6 +118,6 @@ export const UI = {
     overall: "Overall maturity", overallSub: "Current level vs 12-month target, on a 0–5 scale.", overallGap: "Overall gap",
     byCap: "Maturity by capability", byCapSub: "How far the entity is from its target in each capability.", bigGap: "Red = large gap (1.5 or more)",
     capability: "Capability", foundational: "Foundational recommendations", progressive: "Progressive recommendations", noData: "Not rated yet.",
-    curLevel: "Current level", back: "Maturity index",
+    curLevel: "Current level", back: "Maturity assessment",
   },
 };

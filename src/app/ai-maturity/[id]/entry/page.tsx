@@ -9,8 +9,8 @@ export const dynamic = "force-dynamic";
 export default async function EntryM({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lang?: string; cap?: string; saved?: string }> }) {
   const id = Number((await params).id), sp = await searchParams;
   const m = getM(id); if (!m) notFound();
-  const lang: Lang = sp.lang === "en" ? "en" : "ar";
-  const t = UI[lang], en = lang === "en", lq = en ? "&lang=en" : "";
+  const lang: Lang = sp.lang === "ar" ? "ar" : "en";
+  const t = UI[lang], en = lang === "en", lq = !en ? "&lang=ar" : "";
   const capN = Math.min(CAPS.length, Math.max(1, Number(sp.cap) || 1));
   const cap = CAPS[capN - 1], ans = loadM(id);
   const done = (codes: string[]) => codes.filter((c) => ans.get(c)?.current != null).length;
@@ -19,8 +19,8 @@ export default async function EntryM({ params, searchParams }: { params: Promise
   const nums = [1, 2, 3, 4, 5];
   return (
     <div dir={en ? "ltr" : "rtl"}>
-      <div className="mq-crumb"><Link href={en ? "/ai-maturity?lang=en" : "/ai-maturity"}>{t.title}</Link> › {m.entity} {m.cycle && `· ${m.cycle}`}
-        <Link className="mq-lang" style={{ marginInlineStart: 12 }} href={`/ai-maturity/${id}/entry?cap=${capN}${en ? "" : "&lang=en"}`}>{t.switch}</Link></div>
+      <div className="mq-crumb"><Link href={!en ? "/ai-maturity?lang=ar" : "/ai-maturity"}>{t.title}</Link> › {m.entity} {m.cycle && `· ${m.cycle}`}
+        <Link className="mq-lang" style={{ marginInlineStart: 12 }} href={`/ai-maturity/${id}/entry?cap=${capN}${!en ? "" : "&lang=ar"}`}>{t.switch}</Link></div>
       <div className="mq-entry">
         <div className="mq-card mq-side">
           <div style={{ fontWeight: 800, marginBottom: 8 }}>{t.caps}</div>

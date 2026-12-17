@@ -9,16 +9,16 @@ export const dynamic = "force-dynamic";
 export default async function ResultsM({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ lang?: string }> }) {
   const id = Number((await params).id);
   const m = getM(id); if (!m) notFound();
-  const lang: Lang = (await searchParams).lang === "en" ? "en" : "ar";
+  const lang: Lang = (await searchParams).lang === "ar" ? "ar" : "en";
   const t = UI[lang], en = lang === "en";
   const r = computeMaturity(loadM(id));
   const lv = levelOf(r.current);
   const legend = <div className="mq-lg"><span><i style={{ background: "#382E68" }} />{t.current}</span><span><i style={{ background: "#4A9BE8" }} />{t.target}</span><span><i style={{ background: "#E9853A" }} />{t.gap} · {t.bigGap}</span></div>;
   return (
     <div dir={en ? "ltr" : "rtl"}>
-      <div className="mq-crumb mq-noprint"><Link href={en ? "/ai-maturity?lang=en" : "/ai-maturity"}>{t.title}</Link> › {m.entity}
-        <Link className="mq-lang" style={{ marginInlineStart: 12 }} href={`/ai-maturity/${id}${en ? "" : "?lang=en"}`}>{t.switch}</Link>
-        <Link className="mq-lang" style={{ marginInlineStart: 6 }} href={`/ai-maturity/${id}/entry?cap=1${en ? "&lang=en" : ""}`}>{t.edit}</Link></div>
+      <div className="mq-crumb mq-noprint"><Link href={!en ? "/ai-maturity?lang=ar" : "/ai-maturity"}>{t.title}</Link> › {m.entity}
+        <Link className="mq-lang" style={{ marginInlineStart: 12 }} href={`/ai-maturity/${id}${!en ? "" : "?lang=ar"}`}>{t.switch}</Link>
+        <Link className="mq-lang" style={{ marginInlineStart: 6 }} href={`/ai-maturity/${id}/entry?cap=1${!en ? "&lang=ar" : ""}`}>{t.edit}</Link></div>
 
       <div className="mq-card">
         <h2>{t.overall}: {m.entity}</h2>

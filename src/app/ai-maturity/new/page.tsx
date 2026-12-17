@@ -6,11 +6,11 @@ import { createMAction } from "../actions";
 export const dynamic = "force-dynamic";
 
 export default async function NewM({ searchParams }: { searchParams: Promise<{ lang?: string }> }) {
-  const lang: Lang = (await searchParams).lang === "en" ? "en" : "ar";
+  const lang: Lang = (await searchParams).lang === "ar" ? "ar" : "en";
   const t = UI[lang], en = lang === "en";
   return (
     <div dir={en ? "ltr" : "rtl"}>
-      <div className="mq-crumb"><Link href={en ? "/ai-maturity?lang=en" : "/ai-maturity"}>{t.title}</Link> › {t.newTitle}</div>
+      <div className="mq-crumb"><Link href={!en ? "/ai-maturity?lang=ar" : "/ai-maturity"}>{t.title}</Link> › {t.newTitle}</div>
       <div className="mq-card">
         <h2>{t.newTitle}</h2>
         <form action={createMAction} className="mq-form" style={{ marginTop: 14 }}>
