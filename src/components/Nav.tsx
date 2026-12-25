@@ -6,6 +6,7 @@ const items = [
   { href: "/ai-market-study2", label: "AI Consultation Market Study" },
   { href: "/naii-assessment", label: "NAII assessment" },
   { href: "/ai-maturity", label: "Nabeh AI Maturity Assessment" },
+  { href: "/ai-roadmap", label: "AI Roadmap Builder" },
 ];
 
 export default function Nav() {

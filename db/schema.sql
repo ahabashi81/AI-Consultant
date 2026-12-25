@@ -93,3 +93,22 @@ CREATE TABLE IF NOT EXISTS maturityAnswer (
   current INTEGER, target INTEGER, importance INTEGER, updatedAt TEXT NOT NULL DEFAULT (datetime('now')),
   PRIMARY KEY (assessmentId, code)
 );
+
+-- AI Roadmap Builder (library in src/lib/roadmap/library.ts, calculations in src/lib/roadmap/model.ts)
+CREATE TABLE IF NOT EXISTS roadmap (
+  id INTEGER PRIMARY KEY AUTOINCREMENT, entity TEXT NOT NULL, sector TEXT NOT NULL DEFAULT 'gov', year INTEGER NOT NULL DEFAULT 2027,
+  budget REAL, goals TEXT NOT NULL DEFAULT '[]', otherGoal TEXT NOT NULL DEFAULT '',
+  source TEXT NOT NULL DEFAULT 'manual', sourceId INTEGER, weights TEXT, picked INTEGER NOT NULL DEFAULT 0,
+  createdAt TEXT NOT NULL DEFAULT (datetime('now')), updatedAt TEXT NOT NULL DEFAULT (datetime('now'))
+);
+-- Levels typed by the user: all three for source 'manual'; target and importance for 'naii'.
+CREATE TABLE IF NOT EXISTS roadmapGap (
+  roadmapId INTEGER NOT NULL REFERENCES roadmap(id) ON DELETE CASCADE, source TEXT NOT NULL, axis INTEGER NOT NULL,
+  current REAL, target REAL, importance REAL, PRIMARY KEY (roadmapId, source, axis)
+);
+-- NULL means "use the suggested value". key: L<id> = library, C<n> = added by the user.
+CREATE TABLE IF NOT EXISTS roadmapItem (
+  roadmapId INTEGER NOT NULL REFERENCES roadmap(id) ON DELETE CASCADE, key TEXT NOT NULL, name TEXT, selected INTEGER NOT NULL DEFAULT 1, keep INTEGER,
+  impact INTEGER, effort INTEGER, data INTEGER, risk INTEGER, quarter INTEGER, duration INTEGER, cost REAL, owner TEXT, kpi TEXT,
+  PRIMARY KEY (roadmapId, key)
+);

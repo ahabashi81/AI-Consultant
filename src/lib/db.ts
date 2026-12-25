@@ -22,6 +22,9 @@ function open(): DatabaseSync {
   return db;
 }
 
+// In live-reload mode the connection outlives code changes, so tables added since it was opened are created here.
+if (g.nabehDb) g.nabehDb.exec(readFileSync(resolve(process.cwd(), "db", "schema.sql"), "utf8"));
+
 export const db = (): DatabaseSync => (g.nabehDb ??= open());
 
 export const TABLES = ["setting", "segment", "role", "service", "yearPlan", "scenario", "risk", "kpi", "competitor", "offering", "entityStat", "samCore", "entity", "sectorSpend", "s2Market", "s2Package", "s2Team", "s2Swot"] as const;
